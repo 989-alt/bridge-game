@@ -1,0 +1,180 @@
+{
+ "note": "P4(TDD 6.4절): 여덟 방향(S+D, W+A, W+D, S+A, D, A, W, S)을 60초씩 민다. 방향마다 뒤 30초는 Shift 로 뛴다. 걷는 범위 밖으로 나가지 않고 겹침이 없다",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "press": "move_down"
+  },
+  {
+   "frame": 30,
+   "press": "move_right"
+  },
+  {
+   "frame": 1830,
+   "press": "run"
+  },
+  {
+   "frame": 3630,
+   "release": "move_down"
+  },
+  {
+   "frame": 3630,
+   "release": "move_right"
+  },
+  {
+   "frame": 3630,
+   "release": "run"
+  },
+  {
+   "frame": 3630,
+   "press": "move_up"
+  },
+  {
+   "frame": 3630,
+   "press": "move_left"
+  },
+  {
+   "frame": 5430,
+   "press": "run"
+  },
+  {
+   "frame": 7230,
+   "release": "move_up"
+  },
+  {
+   "frame": 7230,
+   "release": "move_left"
+  },
+  {
+   "frame": 7230,
+   "release": "run"
+  },
+  {
+   "frame": 7230,
+   "press": "move_up"
+  },
+  {
+   "frame": 7230,
+   "press": "move_right"
+  },
+  {
+   "frame": 9030,
+   "press": "run"
+  },
+  {
+   "frame": 10830,
+   "release": "move_up"
+  },
+  {
+   "frame": 10830,
+   "release": "move_right"
+  },
+  {
+   "frame": 10830,
+   "release": "run"
+  },
+  {
+   "frame": 10830,
+   "press": "move_down"
+  },
+  {
+   "frame": 10830,
+   "press": "move_left"
+  },
+  {
+   "frame": 12630,
+   "press": "run"
+  },
+  {
+   "frame": 14430,
+   "release": "move_down"
+  },
+  {
+   "frame": 14430,
+   "release": "move_left"
+  },
+  {
+   "frame": 14430,
+   "release": "run"
+  },
+  {
+   "frame": 14430,
+   "press": "move_right"
+  },
+  {
+   "frame": 16230,
+   "press": "run"
+  },
+  {
+   "frame": 18030,
+   "release": "move_right"
+  },
+  {
+   "frame": 18030,
+   "release": "run"
+  },
+  {
+   "frame": 18030,
+   "press": "move_left"
+  },
+  {
+   "frame": 19830,
+   "press": "run"
+  },
+  {
+   "frame": 21630,
+   "release": "move_left"
+  },
+  {
+   "frame": 21630,
+   "release": "run"
+  },
+  {
+   "frame": 21630,
+   "press": "move_up"
+  },
+  {
+   "frame": 23430,
+   "press": "run"
+  },
+  {
+   "frame": 25230,
+   "release": "move_up"
+  },
+  {
+   "frame": 25230,
+   "release": "run"
+  },
+  {
+   "frame": 25230,
+   "press": "move_down"
+  },
+  {
+   "frame": 27030,
+   "press": "run"
+  },
+  {
+   "frame": 28830,
+   "release": "move_down"
+  },
+  {
+   "frame": 28830,
+   "release": "run"
+  },
+  {
+   "frame": 28830,
+   "dump": "end"
+  }
+ ],
+ "end_frame": 28840,
+ "asserts": [
+  {
+   "at": "end",
+   "expr": "n('player').range.xMin >= 11 && n('player').range.xMax <= 109 && n('player').range.yMin >= -3.7 && n('player').range.yMax <= 3.7 && n('collision').overlap === 0 && n('player').range.xMax - n('player').range.xMin > 40 && n('player').range.yMax - n('player').range.yMin > 7"
+  }
+ ]
+}

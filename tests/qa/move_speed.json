@@ -1,0 +1,27 @@
+{
+  "note": "P3(TDD 6.4절): W+A 로 걷고(초속 1.3), 같이 Shift 로 뛰고(2.9), 뗀다. D 한 키도 초속 1.3, 놓으면 1초 안에 속도 0",
+  "steps": [
+    { "frame": 5, "tap": "start" },
+    { "frame": 30, "press": "move_up" },
+    { "frame": 30, "press": "move_left" },
+    { "frame": 150, "dump": "w2" },
+    { "frame": 330, "dump": "w5" },
+    { "frame": 330, "press": "run" },
+    { "frame": 450, "dump": "r2" },
+    { "frame": 630, "dump": "r5" },
+    { "frame": 630, "release": "run" },
+    { "frame": 630, "release": "move_up" },
+    { "frame": 630, "release": "move_left" },
+    { "frame": 700, "press": "move_right" },
+    { "frame": 790, "dump": "d" },
+    { "frame": 820, "release": "move_right" },
+    { "frame": 880, "dump": "stop" }
+  ],
+  "end_frame": 890,
+  "asserts": [
+    { "at": "w5", "expr": "Math.abs(n('player','w2').x - n('player').x - 3.9) <= 0.2 && Math.abs(n('player').y - n('player','w2').y) <= 0.05 && n('player').anim === 'walk'" },
+    { "at": "r5", "expr": "Math.abs(n('player','r2').x - n('player').x - 8.7) <= 0.3 && n('player').anim === 'run'" },
+    { "at": "d", "expr": "Math.abs(n('player').speed - 1.3) <= 0.1" },
+    { "at": "stop", "expr": "n('player').speed === 0 && n('player').anim === 'idle'" }
+  ]
+}
