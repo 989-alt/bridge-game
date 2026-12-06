@@ -88,3 +88,25 @@ test('돌아보기: lock.faceTo 가 주어지면 0.2초 안에 그 각을 보고
   assert.ok(Math.abs(Math.abs(n.ang) - Math.PI) < 1e-6, `각 ${(n.ang * 180) / Math.PI}`);
   assert.equal(n.x, 60);
 });
+
+test('돌아보기 중에는 방향 키를 눌러도 제자리에서 그 각을 본다(faceTo 가 입력보다 앞선다)', () => {
+  let m = createMover(60, 0, 0);
+  for (let i = 0; i < 12; i++) m = tick(m, { ix: 1, iy: -1, run: true }, { move: false, faceTo: 180 });
+  assert.equal(m.x, 60);
+  assert.equal(m.y, 0);
+  assert.equal(m.speed, 0);
+  assert.equal(m.facingDeg, 180);
+  assert.ok(Math.abs(Math.abs(m.ang) - Math.PI) < 1e-6);
+});
+
+test('막힘: 뛰면서 벽을 계속 밀어도 속도가 0 으로 가라앉아 서기 동작이 된다(걷기 무게가 남지 않는다)', () => {
+  for (const fast of [false, true]) {
+    let m = run(createMover(60, 0, 0), { ix: 1, iy: 0, run: fast }, 2);
+    for (let i = 0; i < 300; i++) { // 충돌이 매번 이동을 되돌린다
+      const next = stepMove(m, { ix: 1, iy: 0, run: fast }, DT, { ...env, lock: {} });
+      m = settleMove(m, { ...next, x: m.x, y: m.y }, DT, env);
+    }
+    assert.equal(m.speed, 0);
+    assert.equal(m.blend.idle, 1);
+  }
+});

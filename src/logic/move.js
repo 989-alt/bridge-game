@@ -28,9 +28,9 @@ export function blendOf(speed, phase) {
 
 // 한 스텝. inp = { ix(오른쪽 +1), iy(위쪽 +1), run }, o = { mv(config.move), cam(manifest.camera), cycle, lock }.
 // cycle = { walkSec, runSec, walkMps, runMps }: 동작 한 주기의 길이(초)와 그 동안 실제로 나아가는 속도(m/s).
-// lock.move 가 참이면 입력을 버린다(속도는 자연히 0 으로 간다). lock.faceTo 가 수이면 0.2초 안에 그 각(도)으로 돈다.
+// lock.move 가 참이거나 lock.faceTo 가 수이면 입력을 버린다(속도는 자연히 0 으로 간다). lock.faceTo 가 수이면 0.2초 안에 그 각(도)으로 돈다.
 export function stepMove(m, inp, dt, { mv, cam, cycle, lock = {} }) {
-  const live = !lock.move, ix = live ? inp.ix : 0, iy = live ? inp.iy : 0, moving = ix !== 0 || iy !== 0;
+  const live = !lock.move && typeof lock.faceTo !== 'number', ix = live ? inp.ix : 0, iy = live ? inp.iy : 0, moving = ix !== 0 || iy !== 0;
   const target = moving ? (live && inp.run ? mv.run : mv.walk) : 0;
   let speed = m.speed + (target - m.speed) * (1 - Math.exp(-dt * mv.accel));
   if (!moving && speed < mv.stop_eps) speed = 0;
@@ -49,11 +49,13 @@ export function stepMove(m, inp, dt, { mv, cam, cycle, lock = {} }) {
   return { ...m, x, y, speed, ang, facingDeg, moving, dist };
 }
 
-// 충돌 뒤. 움직이려 했는데 기대한 거리의 0.6 배도 못 갔으면 속도를 죽여 제자리걸음을 막고, 속도로 섞임과 위상을 낸다.
+// 충돌 뒤. 움직이려 했는데 기대한 거리의 0.6 배도 못 갔으면 속도를 죽이고(실제로 간 속도를 넘지 않게), 속도로 섞임과 위상을 낸다.
+// 실제로 간 속도로 자르는 것은 시험 장면에 없는 보탬이다: 감쇠만 하면 뛰며 벽을 밀 때 가속과 감쇠가 맞물려 속도 약 0.5 로 수렴해 걷기 동작이 남는다.
 // prev = 이 스텝 시작의 상태, next = stepMove 가 낸 상태에 충돌 뒤 자리(x, y)를 넣은 것.
 export function settleMove(prev, next, dt, { mv, cycle }) {
   let speed = next.speed;
-  if (next.moving && Math.hypot(next.x - prev.x, next.y - prev.y) < BLOCK_RATIO * next.dist) speed *= Math.exp(-dt * mv.blocked_damp);
+  const moved = Math.hypot(next.x - prev.x, next.y - prev.y);
+  if (next.moving && moved < BLOCK_RATIO * next.dist) speed = Math.min(speed * Math.exp(-dt * mv.blocked_damp), moved / dt);
   const b = blendOf(speed, prev.phase), rw = b.rw;
   const fq = (1 - rw) * (speed / cycle.walkMps) / cycle.walkSec + rw * (speed / cycle.runMps) / cycle.runSec;
   const phase = (prev.phase + Math.max(fq, IDLE_CYCLES / cycle.walkSec) * dt) % 1;
