@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHint, stepHint, hintOf, goalsDim, markerSpot } from '../../src/logic/hud.js';
 import { createFlow } from '../../src/logic/flow.js';
+import hud from '../../src/systems/hud.js';
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), 'utf8'));
 const cfg = read('../../data/config.json'), map = read('../../assets/map/manifest.json'), placement = read('../../data/placement.json');
@@ -82,4 +83,47 @@ test('끝까지 간 뒤 다시 시작하면 안내 1 이 다시 뜨고 안내 2 
   assert.equal(vis(h).more, true, '다시 움직인 때부터 8초 안');
   h = run(h, 0.6, () => false);
   assert.equal(vis(h).more, false);
+});
+
+// 시스템을 가짜 DOM 위에서 돌린다(실제 reset·step·state 를 거친다)
+function fakeEl(tag) {
+  const cl = new Set(), e = { tag, hidden: false, style: {}, isConnected: true, append() {}, getClientRects: () => (e.hidden ? [] : [1]), classList: { toggle: (c, on) => (on ? cl.add(c) : cl.delete(c)), contains: (c) => cl.has(c) } };
+  return e;
+}
+async function startHud() {
+  globalThis.document = { getElementById: () => fakeEl('div'), createElement: fakeEl };
+  globalThis.fetch = async () => ({ json: async () => read('../../data/ui_text.json') });
+  const ctx = { cfg, data: { uiText: read('../../data/ui_text.json'), placement, map }, game: { screen: 'play', lock: { move: false }, player: { x: 60, y: 0, moving: false }, npcs: placement.npcs.map((n) => ({ ...n, talk: n.talk ?? null })), view: { x: 60, y: 0, zoom: 1 }, flow: { talked: { escort_captain: false, guard_captain: false } } } };
+  hud.boot(ctx);
+  await hud.load(ctx, { image: async () => {}, json: async () => ({ height_m: 1.75 }) });
+  hud.init(ctx);
+  hud.reset(ctx);
+  return ctx;
+}
+const tick = (ctx, sec, moving) => { ctx.game.player.moving = moving; for (let i = 0; i < Math.round(sec / DT); i++) hud.step(DT, ctx); };
+
+test('시스템: 끝까지 간 뒤 다시 시작하면 안내 1 이 다시 뜨고 목표가 또렷하고 안내 2 의 8초가 처음부터 센다', async () => {
+  const ctx = await startHud(), node = () => hud.state(ctx);
+  assert.equal(node().hint.move, true);
+  tick(ctx, 0.1, true); tick(ctx, 9, false);
+  ctx.game.flow.talked = { escort_captain: true, guard_captain: true }; tick(ctx, 0.1, false);
+  assert.deepEqual([node().hint, node().hud.goals], [{ move: false, more: false }, [true, true]]);
+  ctx.game.screen = 'title'; ctx.game.flow.talked = { escort_captain: false, guard_captain: false }; hud.reset(ctx); // 다시 하기
+  assert.equal(node().hud.title, true);
+  ctx.game.screen = 'play'; hud.step(DT, ctx);
+  assert.deepEqual([node().hint, node().hud.goals], [{ move: true, more: false }, [false, false]]);
+  tick(ctx, 0.1, true); tick(ctx, 7, false);
+  assert.equal(node().hint.more, true);
+  tick(ctx, 1.1, false);
+  assert.equal(node().hint.more, false);
+});
+
+test('시스템: 말 걸기 표시는 걷는 화면의 잠금 없는 때 대상 곁에서만 뜬다', async () => {
+  const ctx = await startHud(), g = ctx.game;
+  Object.assign(g.player, { x: 103.7, y: 3.3 }); hud.step(DT, ctx);
+  assert.equal(hud.state(ctx).interact.marker, true);
+  g.lock.move = true; hud.step(DT, ctx);
+  assert.equal(hud.state(ctx).interact.marker, false);
+  g.lock.move = false; g.screen = 'dialogue'; hud.step(DT, ctx);
+  assert.equal(hud.state(ctx).interact.marker, false);
 });
