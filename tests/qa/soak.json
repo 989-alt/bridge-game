@@ -1,0 +1,817 @@
+{
+ "note": "P16(TDD 6.4절): 성능 대본. 60초(3600프레임). 걷기·뛰기·휠을 하며 호위대장 앞에서 말 걸기를 다섯 번(첫 번은 Q 로 닫고 나머지는 다시 말 걸기), 이어 되돌아 뛰고 걷는다. 길은 retalk.json 과 같다. perf 는 실시간으로 돌며 frame_ms 를 잰다",
+ "perf": true,
+ "end_frame": 3600,
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "press": "move_down"
+  },
+  {
+   "frame": 30,
+   "press": "move_right"
+  },
+  {
+   "frame": 30,
+   "press": "run"
+  },
+  {
+   "frame": 40,
+   "dump": "first"
+  },
+  {
+   "frame": 100,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 101,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 102,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 103,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 104,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 105,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 106,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 107,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 108,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 109,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 110,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 111,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 112,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 113,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 114,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 115,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 116,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 117,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 118,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 119,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 400,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 401,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 402,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 403,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 404,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 405,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 406,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 407,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 408,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 409,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 410,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 411,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 412,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 413,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 414,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 415,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 416,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 417,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 418,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 419,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 815,
+   "release": "move_down"
+  },
+  {
+   "frame": 815,
+   "release": "move_right"
+  },
+  {
+   "frame": 815,
+   "release": "run"
+  },
+  {
+   "frame": 860,
+   "press": "move_right"
+  },
+  {
+   "frame": 1075,
+   "release": "move_right"
+  },
+  {
+   "frame": 1099,
+   "press": "move_down"
+  },
+  {
+   "frame": 1099,
+   "press": "move_right"
+  },
+  {
+   "frame": 1179,
+   "release": "move_down"
+  },
+  {
+   "frame": 1179,
+   "release": "move_right"
+  },
+  {
+   "frame": 1230,
+   "press": "move_down"
+  },
+  {
+   "frame": 1230,
+   "press": "move_right"
+  },
+  {
+   "frame": 1290,
+   "release": "move_down"
+  },
+  {
+   "frame": 1290,
+   "release": "move_right"
+  },
+  {
+   "frame": 1350,
+   "note": "호위대장 앞"
+  },
+  {
+   "frame": 1351,
+   "tap": "interact"
+  },
+  {
+   "frame": 1441,
+   "tap": "skip"
+  },
+  {
+   "frame": 1531,
+   "tap": "interact"
+  },
+  {
+   "frame": 1622,
+   "tap": "advance"
+  },
+  {
+   "frame": 1713,
+   "tap": "interact"
+  },
+  {
+   "frame": 1804,
+   "tap": "advance"
+  },
+  {
+   "frame": 1895,
+   "tap": "interact"
+  },
+  {
+   "frame": 1986,
+   "tap": "advance"
+  },
+  {
+   "frame": 2077,
+   "tap": "interact"
+  },
+  {
+   "frame": 2168,
+   "tap": "advance"
+  },
+  {
+   "frame": 2300,
+   "press": "move_up"
+  },
+  {
+   "frame": 2300,
+   "press": "move_left"
+  },
+  {
+   "frame": 2300,
+   "press": "run"
+  },
+  {
+   "frame": 2400,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2401,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2402,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2403,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2404,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2405,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2406,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2407,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2408,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2409,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2410,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2411,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2412,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2413,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2414,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2415,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2416,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2417,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2418,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2419,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2800,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2801,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2802,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2803,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2804,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2805,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2806,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2807,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2808,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2809,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2810,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2811,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2812,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2813,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2814,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2815,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2816,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2817,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2818,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 2819,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 3100,
+   "release": "move_up"
+  },
+  {
+   "frame": 3100,
+   "release": "move_left"
+  },
+  {
+   "frame": 3100,
+   "release": "run"
+  },
+  {
+   "frame": 3200,
+   "press": "move_down"
+  },
+  {
+   "frame": 3200,
+   "press": "move_right"
+  },
+  {
+   "frame": 3500,
+   "release": "move_down"
+  },
+  {
+   "frame": 3500,
+   "release": "move_right"
+  },
+  {
+   "frame": 3600,
+   "dump": "end"
+  }
+ ],
+ "asserts": [
+  {
+   "at": "end",
+   "expr": "n('app').errors === 0 && n('render').textures <= n('render','first').textures && n('render').geometries <= n('render','first').geometries"
+  },
+  {
+   "at": "result",
+   "expr": "s.ok === true && Number.isFinite(s.perf.frame_ms_avg) && Number.isFinite(s.perf.frame_ms_max)"
+  }
+ ]
+}
