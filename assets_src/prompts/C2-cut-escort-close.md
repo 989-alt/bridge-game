@@ -1,0 +1,11 @@
+Scene: In-game dialogue cutscene image of a top-down narrative role-playing game with photorealistic graphics, matching the first attached reference image in rendering style and mood. The second attached reference image is the model sheet of the escort captain; he has exactly that face and costume. Chest-up portrait of the bearded escort captain on a stone bridge at night in blowing snow. He is a broad-shouldered man in his late forties with dark swept-back hair and a short graying beard; his brow is drawn into a hard frown, his jaw set, his eyes fixed on someone just left of the camera. A thick pale wolf-fur collar circles his neck over a heavy ochre wool cloak held at the chest by a plain round bronze clasp; fresh snow has settled on the fur and in his hair. A dark studded leather jerkin shows between the edges of the cloak. Far behind him, soft and out of focus, stand the dark shape of a sagging grain wagon and a few hooded townspeople in the glow of one fire. He is placed slightly right of center, his eyes in the upper third of the picture area between the bars. Every garment is plain and solid-colored. Solid black cinematic bars are part of the image: a thin bar along the top edge, about 3 percent of the frame height, and a taller bar along the bottom edge, about 14 percent of the frame height, both clean flat pure black from the left edge to the right edge.
+
+Camera: Chest-up close shot at eye level, his head and shoulders filling the middle of the frame. Cinematic film camera with a long lens and shallow depth of field, level lines stay level, the far background softened by snowfall haze.
+
+Lighting: Low-key night. One warm fire source as a hard key carving long shadows, cold cyan rim light from the canyon outlining shoulders and hoods, breath vapor and blowing snow glowing in the light, deep shadow pools. key:fill 1:4.
+
+Color grading: Teal-and-ember grade: shadow teal-black #071318, ice teal #1E8FA3, steel gray #6F7C8A, fire amber #F09A3A, cloak crimson #9B2B25. The captain's cloak ochre #B8862B, fur pale gray-brown #A39A88.
+
+Texture/Medium: Photoreal materials with a cinematic film look: wet stone under a thin ice sheen, frayed wool, matted fur, scarred leather, natural skin texture with visible pores and windburn, subtle film grain. Snow crystals caught in fur and beard.
+
+AR 16:9

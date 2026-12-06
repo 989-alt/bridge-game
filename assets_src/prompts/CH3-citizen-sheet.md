@@ -1,0 +1,11 @@
+Scene: Character model sheet for a 3D artist, photorealistic, matching the attached reference image in rendering style and costume materials. One poor townsperson, dressed like the hooded villagers in the reference, stands in three full-body views arranged left to right on one sheet: front view, left side view, back view. In every view the figure holds a relaxed A-pose: feet shoulder-width apart, arms straight and held about 35 degrees away from the body, bare empty hands with relaxed fingers reddened by cold, head level. The figure is a thin adult of average height and build. A deep hood is pulled low over the brow so that its shadow covers the eyes and upper face; only a plain mouth and chin show beneath it. Costume for modeling: a deep hood of undyed pale gray wool with a short shoulder cowl and a long pointed tail hanging straight down the back to the shoulder blades; a long dark wool scarf wrapped once around the neck with both ends hanging straight down the chest to the waist; a knee-length peat-brown wool coat mended with large rust-brown patches, tied at the waist with a rope belt, its hem hanging straight; baggy dark wool trousers; rag foot wraps bound over worn leather shoes. Every cloth surface is plain, solid-colored homespun. Arms, torso and legs are fully visible and clearly separated from each other in every view. All three figures share the same height, heads and feet aligned on common horizontal guides, each figure fully inside the frame with generous margin around it.
+
+Camera: Straight-on orthographic studio view at chest height, long lens, flat perspective; each figure fills about 85 percent of the frame height.
+
+Lighting: Soft even overcast studio light from all sides, gentle diffuse illumination that shows true material color on every surface.
+
+Color grading: Neutral studio palette: backdrop gray #7A7F85, hood pale gray #A7A295, coat peat brown #5A4332, scarf charcoal brown #3F3832, patches rust brown #7A4B32. The costume colors are deep and fully saturated.
+
+Texture/Medium: Photoreal materials: coarse undyed homespun wool, pilled and frayed, visible darning stitches, twisted hemp rope, cracked leather, chapped skin, clean seamless mid-gray studio backdrop.
+
+AR 16:9

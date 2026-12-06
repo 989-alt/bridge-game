@@ -1,0 +1,11 @@
+Scene: Character model sheet for a 3D artist, photorealistic, matching the attached reference image in rendering style and material quality. One garrison soldier of a winter fortress stands in three full-body views arranged left to right on one sheet: front view, left side view, back view. In every view he holds a relaxed A-pose: feet shoulder-width apart, arms straight and held about 35 degrees away from the body, open empty gloved hands with relaxed fingers, head level, calm watchful expression. He is a lean man of about thirty with a weathered face and short stubble, framed by a mail coif. Costume for modeling: a plain rounded steel helmet with a straight nasal bar; a riveted mail hauberk with sleeves to the elbows, reaching the knees; over it a sleeveless cobalt-blue wool surcoat of one solid color, belted at the waist and split at the front and back below the belt, its hem hanging straight at the knees; a short dark navy wool shoulder cape that hangs straight to the elbows, fastened at the throat with a plain iron ring brooch; a wide leather belt with a plain iron buckle, padded leather gloves, dark wool trousers, and tall leather boots with plain steel shin plates. Every cloth and metal surface is plain and solid-colored. Arms, torso and legs are fully visible and clearly separated from each other in every view. All three figures share the same height, heads and feet aligned on common horizontal guides, each figure fully inside the frame with generous margin around it.
+
+Camera: Straight-on orthographic studio view at chest height, long lens, flat perspective; each figure fills about 85 percent of the frame height.
+
+Lighting: Soft even overcast studio light from all sides, gentle diffuse illumination that shows true material color on every surface.
+
+Color grading: Neutral studio palette: backdrop gray #7A7F85, surcoat cobalt blue #2A4FA8, cape dark navy #1F2F5E, steel gray #8A9199, leather umber #4A3526. The costume colors are deep and fully saturated.
+
+Texture/Medium: Photoreal materials: dense felted wool, riveted iron mail with a dull satin sheen, hammered steel with fine scratches, oiled leather, natural skin texture, clean seamless mid-gray studio backdrop.
+
+AR 16:9

@@ -1,0 +1,11 @@
+Scene: In-game dialogue cutscene image of a top-down narrative role-playing game with photorealistic graphics, matching the first attached reference image in rendering style and mood. The second attached reference image is the model sheet of the garrison soldiers; the captain has exactly that face and costume. Chest-up portrait of the garrison captain on a stone bridge at night in blowing snow. He is a lean man of about thirty with a weathered face and short stubble, framed by a mail coif; his jaw is tight and his tired, guarded eyes are fixed on someone just right of the camera. He wears a plain rounded steel helmet with a straight nasal bar, frost along its rim, a riveted mail collar, a plain cobalt-blue wool surcoat and a short dark navy wool shoulder cape fastened at the throat with a plain iron ring brooch. Far behind him, soft and out of focus, a row of upright steel spearheads and rounded helmets stands in the glow of two torch flames. He is placed slightly left of center, his eyes in the upper third of the picture area between the bars. Every garment is plain and solid-colored. Solid black cinematic bars are part of the image: a thin bar along the top edge, about 3 percent of the frame height, and a taller bar along the bottom edge, about 14 percent of the frame height, both clean flat pure black from the left edge to the right edge.
+
+Camera: Chest-up close shot at eye level, his head and shoulders filling the middle of the frame. Cinematic film camera with a long lens and shallow depth of field, level lines stay level, the far background softened by snowfall haze.
+
+Lighting: Low-key night. One warm fire source as a hard key carving long shadows, cold cyan rim light from the canyon outlining shoulders and hoods, breath vapor and blowing snow glowing in the light, deep shadow pools. key:fill 1:4.
+
+Color grading: Teal-and-ember grade: shadow teal-black #071318, ice teal #1E8FA3, steel gray #6F7C8A, fire amber #F09A3A, cloak crimson #9B2B25. The captain's surcoat cobalt blue #2A4FA8, cape dark navy #1F2F5E.
+
+Texture/Medium: Photoreal materials with a cinematic film look: wet stone under a thin ice sheen, frayed wool, matted fur, scarred leather, natural skin texture with visible pores and windburn, subtle film grain. Riveted mail, hammered steel with fine scratches, frost crystals.
+
+AR 16:9

@@ -1,0 +1,123 @@
+{
+ "version": 1,
+ "id": "messenger",
+ "glb": "messenger.glb",
+ "skins": [
+  "messenger_d0.jpg",
+  "messenger_d1.jpg",
+  "messenger_d2.jpg",
+  "messenger_d3.jpg",
+  "messenger_d4.jpg",
+  "messenger_d5.jpg",
+  "messenger_d6.jpg",
+  "messenger_d7.jpg"
+ ],
+ "skin_px": 2048,
+ "height_m": 1.75,
+ "clips": {
+  "Idle": {
+   "loop": true
+  },
+  "Walk": {
+   "loop": true,
+   "speed_mps": 1.205
+  },
+  "Run": {
+   "loop": true,
+   "speed_mps": 2.56
+  }
+ },
+ "feet": [
+  "footL",
+  "footR"
+ ],
+ "parts": {},
+ "cloth": [
+  {
+   "data": "cape.json",
+   "map": "cape.jpg",
+   "uv_scale": 2.2
+  }
+ ],
+ "garment": {
+  "wind": 1.6
+ },
+ "caps": [
+  [
+   "spine",
+   "spine.001",
+   0.165
+  ],
+  [
+   "spine.001",
+   "spine.002",
+   0.165
+  ],
+  [
+   "spine.002",
+   "spine.003",
+   0.17
+  ],
+  [
+   "spine.003",
+   "spine.004",
+   0.15
+  ],
+  [
+   "spine.004",
+   "spine.006",
+   0.12
+  ],
+  [
+   "shoulder.L",
+   "upper_arm.L",
+   0.1
+  ],
+  [
+   "shoulder.R",
+   "upper_arm.R",
+   0.1
+  ],
+  [
+   "upper_arm.L",
+   "forearm.L",
+   0.075
+  ],
+  [
+   "upper_arm.R",
+   "forearm.R",
+   0.075
+  ],
+  [
+   "forearm.L",
+   "hand.L",
+   0.06
+  ],
+  [
+   "forearm.R",
+   "hand.R",
+   0.06
+  ],
+  [
+   "thigh.L",
+   "shin.L",
+   0.115
+  ],
+  [
+   "thigh.R",
+   "shin.R",
+   0.115
+  ],
+  [
+   "shin.L",
+   "foot.L",
+   0.08
+  ],
+  [
+   "shin.R",
+   "foot.R",
+   0.08
+  ]
+ ],
+ "material": {}
+}
