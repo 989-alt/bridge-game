@@ -1,6 +1,6 @@
 {
  "version": 1,
- "kind": "scaffold",
+ "kind": "sol",
  "_notes": [
   "형식은 docs/bridge-game/TDD.md 4.5절. 그 밖에 더 적은 키: kind(scaffold=밑그림 조각·sol=칠한 조각), cells[].near·near_cover, camera.yaw_deg·pitch_deg, view, light_mean, lights[].color·energy, lights 의 달(kind moon)은 pos 대신 dir(빛이 가는 방향)을 쓴다, bake_lights(굽는 데만 쓴 빛 — 게임은 읽지 않는다), fires·torches(불꽃이 보이는 자리: 등 자리보다 낮다), bridge.parapet_h·piers.",
   "깊이: 리틀엔디언 uint16, depth_px² 개, 위 행부터. w = p·fwd = ref·fwd + near + (값/65535)·(far - near)."
