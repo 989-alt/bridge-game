@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "player": {
+    "id": "messenger",
+    "model": "messenger",
+    "x": 60,
+    "y": 0,
+    "facing_deg": 0
+  },
+  "npcs": [
+    {
+      "id": "escort_captain",
+      "role": "escort_captain",
+      "model": "escort_captain",
+      "x": 105.5,
+      "y": 3.3,
+      "facing_deg": 315,
+      "clip": "Block",
+      "phase": 0,
+      "talk": "talk_escort",
+      "talk_again": "talk_escort_again"
+    },
+    {
+      "id": "guard_captain",
+      "role": "guard_captain",
+      "model": "guard",
+      "x": 14,
+      "y": 0,
+      "facing_deg": 0,
+      "clip": "Watch",
+      "phase": 0.37,
+      "hide_parts": [
+        "spear"
+      ],
+      "talk": "talk_guard",
+      "talk_again": "talk_guard_again"
+    },
+    {
+      "id": "guard_1",
+      "role": "guard",
+      "model": "guard",
+      "x": 10.5,
+      "y": -2,
+      "facing_deg": 0,
+      "clip": "WatchSpear",
+      "phase": 0.11
+    },
+    {
+      "id": "guard_2",
+      "role": "guard",
+      "model": "guard",
+      "x": 10.5,
+      "y": -1,
+      "facing_deg": 0,
+      "clip": "WatchSpear",
+      "phase": 0.29
+    },
+    {
+      "id": "guard_3",
+      "role": "guard",
+      "model": "guard",
+      "x": 10.5,
+      "y": 0,
+      "facing_deg": 0,
+      "clip": "WatchSpear",
+      "phase": 0.52
+    },
+    {
+      "id": "guard_4",
+      "role": "guard",
+      "model": "guard",
+      "x": 10.5,
+      "y": 1,
+      "facing_deg": 0,
+      "clip": "WatchSpear",
+      "phase": 0.68
+    },
+    {
+      "id": "guard_5",
+      "role": "guard",
+      "model": "guard",
+      "x": 10.5,
+      "y": 2,
+      "facing_deg": 0,
+      "clip": "WatchSpear",
+      "phase": 0.86
+    },
+    {
+      "id": "citizen_1",
+      "role": "citizen",
+      "model": "citizen",
+      "x": 7.4,
+      "y": -1.2,
+      "facing_deg": 0,
+      "clip": "Huddle",
+      "phase": 0.05
+    },
+    {
+      "id": "citizen_2",
+      "role": "citizen",
+      "model": "citizen",
+      "x": 7.8,
+      "y": 0.1,
+      "facing_deg": 0,
+      "clip": "Huddle",
+      "phase": 0.43
+    },
+    {
+      "id": "citizen_3",
+      "role": "citizen",
+      "model": "citizen",
+      "x": 7.2,
+      "y": 1.3,
+      "facing_deg": 0,
+      "clip": "Huddle",
+      "phase": 0.77
+    },
+    {
+      "id": "resident_1",
+      "role": "resident",
+      "model": "citizen",
+      "x": 107.5,
+      "y": -2.75,
+      "facing_deg": 90,
+      "clip": "Reach",
+      "phase": 0.08
+    },
+    {
+      "id": "resident_2",
+      "role": "resident",
+      "model": "citizen",
+      "x": 109.3,
+      "y": -2.3,
+      "facing_deg": 135,
+      "clip": "Reach",
+      "phase": 0.31
+    },
+    {
+      "id": "resident_3",
+      "role": "resident",
+      "model": "citizen",
+      "x": 109.1,
+      "y": 2.0,
+      "facing_deg": 225,
+      "clip": "Reach",
+      "phase": 0.57
+    },
+    {
+      "id": "resident_4",
+      "role": "resident",
+      "model": "citizen",
+      "x": 107.8,
+      "y": 2.4,
+      "facing_deg": 270,
+      "clip": "Reach",
+      "phase": 0.83
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "speakers": {
+    "messenger": "전령",
+    "escort_captain": "호위대장",
+    "guard_captain": "수비대장"
+  },
+  "cuts": {
+    "C1": "cut_escort_wide",
+    "C2": "cut_escort_close",
+    "C3": "cut_messenger_close",
+    "C4": "cut_guard_wide",
+    "C5": "cut_guard_close",
+    "C6": "cut_closing"
+  },
+  "dialogues": {
+    "talk_escort": {
+      "with": "escort_captain",
+      "lines": [
+        {
+          "speaker": "escort_captain",
+          "text": "손 떼! 포대에 손대지 마라!",
+          "cut": "C1"
+        },
+        {
+          "speaker": "messenger",
+          "text": "호위대장이시죠. 상인회 전령이에요.",
+          "cut": "C3"
+        },
+        {
+          "speaker": "escort_captain",
+          "text": "보면 모르나. 바쁘다. 용건만.",
+          "cut": "C2"
+        },
+        {
+          "speaker": "messenger",
+          "text": "이 곡식은 값을 다 치렀어요. 증서가 여기 있고요.",
+          "cut": "C3"
+        },
+        {
+          "speaker": "escort_captain",
+          "text": "종이 한 장으로 저 손들을 막겠다고? 다들 굶은 얼굴이다.",
+          "cut": "C1"
+        },
+        {
+          "speaker": "escort_captain",
+          "text": "바퀴가 나갔어. 수레는 여기서 한 뼘도 못 간다.",
+          "cut": "C2"
+        },
+        {
+          "speaker": "messenger",
+          "text": "북서쪽엔 돈을 먼저 낸 사람들이 기다려요.",
+          "cut": "C3"
+        },
+        {
+          "speaker": "escort_captain",
+          "text": "안다. 저쪽도 굶고 이쪽도 굶어. 그래서 골치인 거야.",
+          "cut": "C2"
+        },
+        {
+          "speaker": "escort_captain",
+          "text": "그 증서, 누구한테 내밀지는 네가 정해. 난 여길 못 떠.",
+          "cut": "C1"
+        }
+      ]
+    },
+    "talk_guard": {
+      "with": "guard_captain",
+      "lines": [
+        {
+          "speaker": "guard_captain",
+          "text": "멈추시오. 이 줄 너머로는 아무도 못 가오.",
+          "cut": "C4"
+        },
+        {
+          "speaker": "messenger",
+          "text": "상인회 전령이에요. 저 수레 곡식의 거래 증서를 갖고 있어요.",
+          "cut": "C3"
+        },
+        {
+          "speaker": "guard_captain",
+          "text": "거래 속사정은 모르오. 순환 근무 명령으로 온 몸이오.",
+          "cut": "C5"
+        },
+        {
+          "speaker": "guard_captain",
+          "text": "아는 건 하나요. 저 식량이 이쪽으로 들어와야 한다는 것.",
+          "cut": "C5"
+        },
+        {
+          "speaker": "messenger",
+          "text": "수레는 바퀴가 부서졌어요. 포대는 바닥에 쏟아졌고요.",
+          "cut": "C3"
+        },
+        {
+          "speaker": "guard_captain",
+          "text": "여기서도 보이오. 뒤에선 제빵사들이 등을 밀고 있소.",
+          "cut": "C4"
+        },
+        {
+          "speaker": "messenger",
+          "text": "병사를 보내 줄 수는 없나요?",
+          "cut": "C3"
+        },
+        {
+          "speaker": "guard_captain",
+          "text": "줄을 풀면 뒤의 사람들이 먼저 뛰쳐나가오. 그 뒤는 장담 못 하오.",
+          "cut": "C4"
+        },
+        {
+          "speaker": "guard_captain",
+          "text": "증서를 보일 거면 서두르시오. 오래는 못 버티오.",
+          "cut": "C5"
+        }
+      ]
+    },
+    "talk_escort_again": {
+      "with": "escort_captain",
+      "lines": [
+        {
+          "speaker": "escort_captain",
+          "text": "할 말은 다 했다. 난 저 손들에서 눈을 못 떼.",
+          "cut": "C2"
+        }
+      ]
+    },
+    "talk_guard_again": {
+      "with": "guard_captain",
+      "lines": [
+        {
+          "speaker": "guard_captain",
+          "text": "더 할 말은 없소. 줄은 그대로 두겠소.",
+          "cut": "C5"
+        }
+      ]
+    },
+    "closing": {
+      "with": "messenger",
+      "lines": [
+        {
+          "speaker": "messenger",
+          "text": "수레는 멈췄고, 양쪽 다 오래는 못 버텨.",
+          "cut": "C6"
+        },
+        {
+          "speaker": "messenger",
+          "text": "이 증서, 누구한테 먼저 보여야 하지.",
+          "cut": "C6"
+        }
+      ]
+    }
+  }
+}
