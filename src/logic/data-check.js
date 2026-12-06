@@ -107,7 +107,7 @@ export function checkFormat({ cfg, uiText, placement, dialogue, map }) {
   for (const [k, keys] of Object.entries(CFG_NUMS)) for (const v of keys) if (!Number.isFinite(cfg?.[k]?.[v])) err.push(`config: ${k}.${v} 가 수가 아니다`);
   if (!cfg?.fonts) err.push('config: fonts 가 없다');
   const pl = placement;
-  for (const [who, n] of [['player', pl?.player], ...(pl?.npcs ?? []).map((m) => [`npc ${m?.id}`, m])]) {
+  for (const [who, n] of [['player', pl?.player], ...(Array.isArray(pl?.npcs) ? pl.npcs : []).map((m) => [`npc ${m?.id}`, m])]) {
     for (const k of ['x', 'y', 'facing_deg']) if (!Number.isFinite(n?.[k])) err.push(`placement: ${who} 의 ${k} 가 수가 아니다`);
     if (typeof n?.id !== 'string' || typeof n?.model !== 'string') err.push(`placement: ${who} 의 id 나 model 이 글자가 아니다`);
   }

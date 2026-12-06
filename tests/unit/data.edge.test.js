@@ -93,4 +93,7 @@ test('필수 수치가 빠지거나 수가 아니면 형식 오류로 막는다(
   d = real();
   delete d.placement.player.x;
   assert.ok(checkAll(d).some((m) => m.includes('player')));
+  d = real();
+  d.placement.npcs = {};
+  assert.ok(checkAll(d).some((m) => m.includes('npcs')));
 });
