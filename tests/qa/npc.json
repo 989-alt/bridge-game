@@ -1,0 +1,19 @@
+{
+  "note": "P15(TDD 6.4절): NPC 14명이 서 있고, 15명 전부의 뼈대가 움직이고 옷자락이 흔들리며 수가 아닌 값이 없다",
+  "steps": [
+    { "frame": 5, "tap": "start" },
+    { "frame": 150, "dump": "a" },
+    { "frame": 270, "dump": "b" },
+    { "frame": 390, "dump": "c" },
+    { "frame": 510, "dump": "d" },
+    { "frame": 630, "dump": "e" }
+  ],
+  "end_frame": 640,
+  "asserts": [
+    { "at": "a", "expr": "n('npc').count === 14 && n('anim').frozen === 0 && n('wind').cloths === 15 && n('wind').nan === 0" },
+    { "at": "b", "expr": "n('npc').count === 14 && n('anim').frozen === 0 && n('wind').cloths === 15 && n('wind').nan === 0" },
+    { "at": "c", "expr": "n('npc').count === 14 && n('anim').frozen === 0 && n('wind').cloths === 15 && n('wind').nan === 0" },
+    { "at": "d", "expr": "n('npc').count === 14 && n('anim').frozen === 0 && n('wind').cloths === 15 && n('wind').nan === 0" },
+    { "at": "e", "expr": "n('npc').count === 14 && n('anim').frozen === 0 && n('wind').cloths === 15 && n('wind').nan === 0" }
+  ]
+}
