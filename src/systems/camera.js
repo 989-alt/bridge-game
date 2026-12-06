@@ -16,8 +16,7 @@ function measure(ctx) {
   const rects = S.meshes.map((m) => { const u = m.position.dot(right), v = m.position.dot(up), h = m.scale.x / 2, k = m.scale.y / 2; return { u0: u - h, v0: v - k, u1: u + h, v1: v + k }; });
   const vw = cam.right - cam.left, vh = cam.top - cam.bottom, u = cam.position.dot(right), v = cam.position.dot(up);
   const floor = screenToFloor(u, v, { right: [right.x, right.y, right.z], up: [up.x, up.y, up.z] }), g = worldToGdd(floor.X, floor.Y, ctx.data.map.origin_gdd);
-  const px = 1 / ctx.data.map.px_per_m; // 카메라 자리는 배경 화소에 맞춰 반올림되므로 그만큼의 틈은 덮인 것으로 본다
-  const outside = !covered({ u0: u - vw / 2, v0: v - vh / 2, u1: u + vw / 2, v1: v + vh / 2 }, rects, px);
+  const outside = !covered({ u0: u - vw / 2, v0: v - vh / 2, u1: u + vw / 2, v1: v + vh / 2 }, rects);
   return { zoom: ctx.cfg.view.base_view_m / vw, vw, yaw: (Math.atan2(right.y, right.x) * 180) / Math.PI, pitch: (-Math.asin(fwd.z) * 180) / Math.PI, x: g.x, y: g.y, outside };
 }
 
@@ -34,7 +33,7 @@ export default {
     S.z = stepZoom(S.z, ctx.input.wheelDY, dt, cfg.zoom, g.lock.zoom || g.screen !== 'play');
     v.zoom = S.z.zoom;
     const vw = cfg.view.base_view_m / v.zoom, vh = (vw * cfg.view.height_px) / cfg.view.width_px;
-    const p = followStep(v, g.player, dt, cfg.camera.follow, { rects: S.rects, cam: map.camera, origin: map.origin_gdd, vw, vh, eps: 1 / map.px_per_m });
+    const p = followStep(v, g.player, dt, cfg.camera.follow, { rects: S.rects, cam: map.camera, origin: map.origin_gdd, vw, vh, margin: 1 / map.px_per_m });
     v.x = p.x; v.y = p.y;
     if (ctx.three && measure(ctx).outside) S.ever = true;
   },

@@ -31,3 +31,10 @@ test('조각 가장자리 이음매는 덮인 것으로 본다', () => {
   const a = { u0: 0, v0: 0, u1: 10, v1: 10 }, b = { u0: 10 + 5e-6, v0: 0, u1: 20, v1: 10 };
   assert.ok(covered({ u0: 5, v0: 2, u1: 15, v1: 8 }, [a, b]));
 });
+
+test('margin 을 주면 화면 사각형을 그만큼 넓혀 보므로 조각 끝에서 한 화소 앞에 선다', () => {
+  const rects = [{ u0: -10, v0: -10, u1: 10, v1: 10 }], far = { x: 60 + 200, y: 0 };
+  const stop = (margin) => { let p = { x: 60, y: 0 }; for (let i = 0; i < 900; i++) p = followStep(p, far, DT, cfg.camera.follow, { rects, cam, origin, ...size(2), eps: 1e-4, margin }); return p; };
+  const a = stop(0), b = stop(0.0102), d = Math.hypot(a.x - b.x, a.y - b.y);
+  assert.ok(d > 0.005 && d < 0.05, `멈춘 자리 차 ${d}`);
+});

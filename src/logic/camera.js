@@ -30,11 +30,11 @@ export function covered(rect, rects, eps = 1e-4) {
 }
 
 // 초점을 한 스텝 따라가게 한다. prev·target 은 GDD {x, y}. 가려던 자리가 덮이면 거기로, 아니면 prev 에서 그쪽으로 덮인 채 갈 수 있는 데까지만 간다.
-// o = { rects, cam, origin, vw, vh, eps }. shortcut: prev 가 이미 덮이지 않았으면 제자리에 둔다(M0 에서는 일어나지 않는다), 일어나면 덮인 쪽으로 되돌리는 갈래를 더한다.
+// o = { rects, cam, origin, vw, vh, eps, margin }. margin: 화면 사각형을 사방으로 이만큼 넓혀 덮이는지 본다(카메라 자리가 배경 화소에 맞춰 반올림되는 틈. 관찰 쪽은 부풀림 없이 실제 사각형을 그대로 본다). shortcut: prev 가 이미 덮이지 않았으면 제자리에 둔다(M0 에서는 일어나지 않는다), 일어나면 덮인 쪽으로 되돌리는 갈래를 더한다.
 export function followStep(prev, target, dt, k, o) {
   const f = 1 - Math.exp(-k * dt), dx = (target.x - prev.x) * f, dy = (target.y - prev.y) * f;
   const at = (t) => ({ x: prev.x + dx * t, y: prev.y + dy * t });
-  const ok = (p) => covered(viewRect(p.x, p.y, o.vw, o.vh, o.cam, o.origin), o.rects, o.eps);
+  const m = 2 * (o.margin ?? 0), ok = (p) => covered(viewRect(p.x, p.y, o.vw + m, o.vh + m, o.cam, o.origin), o.rects, o.eps);
   if (ok(at(1))) return at(1);
   if (!ok(at(0))) return { x: prev.x, y: prev.y };
   let lo = 0, hi = 1;
