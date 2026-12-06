@@ -1,0 +1,123 @@
+/* 걷는 화면 위의 화면 요소: 불러오기, 제목, 조작 안내, 말 걸기 표시, 목표 두 줄. GDD 8절. 크기는 calc(<화소> * var(--px)), --px 는 stage.css.
+   값의 출처: tokens.json palette(ui.*), type.scale(loading·title.*·hint·marker·goal), type.family.*.stack, 그림 크기는 에셋목록.md UI1~UI4(화면에서 제목 900, 명판 높이 44, 말풍선 28, 장식 18).
+   CSS 는 JSON 을 읽지 못해 여기 옮겨 적는다. */
+#ui {
+  --ui-panel: #0c1418;
+  --ui-text: #f2f4fa;
+  --ui-text-dim: #8e96a3;
+  --serif: AppleMyungjo, 'Nanum Myeongjo', Batang, serif;
+  --sans: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  color: var(--ui-text);
+  text-shadow: 0 calc(1 * var(--px)) calc(4 * var(--px)) var(--ui-panel);
+}
+
+#ui [hidden] {
+  display: none !important;
+}
+
+#ui img {
+  display: block;
+  user-select: none;
+}
+
+/* 불러오기: 검은 화면에 글자와 백분율 */
+#hud-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--px));
+  background: var(--letterbox);
+  font: calc(24 * var(--px)) var(--sans);
+}
+
+/* 제목: 뒤에 실제 장면이 보인다 */
+#hud-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#hud-title img {
+  width: calc(900 * var(--px));
+  margin-top: calc(150 * var(--px));
+}
+
+#hud-title .tagline {
+  margin-top: calc(24 * var(--px));
+  font: calc(26 * var(--px)) var(--serif);
+}
+
+#hud-title .press {
+  position: absolute;
+  bottom: calc(120 * var(--px));
+  font: calc(22 * var(--px)) var(--sans);
+}
+
+/* 명판: 그림의 모서리 못을 살리려고 가장자리는 그대로 두고 가운데만 늘린다(원본 431×88, 화면에서 높이 44) */
+.plate {
+  box-sizing: border-box;
+  height: calc(44 * var(--px));
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--px));
+  padding: 0 calc(18 * var(--px));
+  border: solid calc(11 * var(--px)) transparent;
+  border-image: url(../../assets/ui/plate.png) 22 fill / calc(11 * var(--px)) stretch;
+  white-space: nowrap;
+}
+
+#hint-move,
+#hint-more {
+  position: absolute;
+  left: 50%;
+  bottom: calc(40 * var(--px));
+  transform: translateX(-50%);
+  font: calc(24 * var(--px)) var(--sans);
+}
+
+/* 말 걸기 표시: 머리 위의 한 점(left·top 을 시스템이 쓴다)에서 위로 선다 */
+#marker {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 6 * var(--px)));
+  font: calc(22 * var(--px)) var(--sans);
+}
+
+#marker img {
+  height: calc(28 * var(--px));
+}
+
+/* 목표 두 줄 */
+#hud-goals {
+  position: absolute;
+  top: calc(36 * var(--px));
+  left: calc(40 * var(--px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: calc(22 * var(--px)) var(--serif);
+}
+
+#hud-goals li {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--px));
+  margin-bottom: calc(8 * var(--px));
+}
+
+#hud-goals img {
+  height: calc(18 * var(--px));
+}
+
+#hud-goals li.dim {
+  color: var(--ui-text-dim);
+}
+
+#hud-goals li.dim img {
+  opacity: 0.5;
+}

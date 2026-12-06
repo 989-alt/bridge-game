@@ -1,0 +1,10 @@
+{
+  "note": "P1(TDD 6.4절): 열자마자 제목이 뜨고 오류가 없다. start 를 넣지 않는다",
+  "steps": [
+    { "frame": 2, "dump": "boot" }
+  ],
+  "end_frame": 10,
+  "asserts": [
+    { "at": "boot", "expr": "s.scene === 'title' && n('app').errors === 0 && n('app').loadMs < 30000" }
+  ]
+}

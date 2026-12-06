@@ -1,0 +1,17 @@
+{
+  "note": "P2(TDD 6.4절): 제목에서 시작하면 걷는 화면이고 안내 1 이 뜬다. D 를 누르면 안내 1 이 꺼진다. 이동 키는 30프레임 dump 뒤인 31프레임에 누른다(입력이 그 프레임의 dump 보다 먼저라서)",
+  "steps": [
+    { "frame": 2, "dump": "t0" },
+    { "frame": 5, "tap": "start" },
+    { "frame": 30, "dump": "p0" },
+    { "frame": 31, "press": "move_right" },
+    { "frame": 60, "release": "move_right" },
+    { "frame": 61, "dump": "p1" }
+  ],
+  "end_frame": 70,
+  "asserts": [
+    { "at": "t0", "expr": "s.scene === 'title'" },
+    { "at": "p0", "expr": "s.scene === 'play' && Math.abs(n('player').x - 60) <= 0.1 && Math.abs(n('player').y) <= 0.1 && n('camera').zoom === 1 && n('hint').move === true" },
+    { "at": "p1", "expr": "n('hint').move === false" }
+  ]
+}
