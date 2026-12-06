@@ -1,0 +1,284 @@
+{
+ "note": "P8(TDD 6.4절): 배율을 0.5 로 낮추고 호위대장(105.5, 3.3) 앞까지 간다. E 로 말을 걸고 30프레임마다 넘긴다. 넘긴 뒤 15프레임에 줄·컷·이름을 읽는다. 아홉째 넘김 90프레임 뒤 닫힘: 컷과 이름이 null, 자리와 배율이 대화 전과 같다. 키: move_down+move_right 가 +x, move_up+move_left 가 -x. 길은 충돌체를 피해 가며 dump 로 자리를 확인해 맞췄다(호위대장 길은 marker.json 과 같다)",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 30,
+   "press": "move_down"
+  },
+  {
+   "frame": 30,
+   "press": "move_right"
+  },
+  {
+   "frame": 30,
+   "press": "run"
+  },
+  {
+   "frame": 31,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 32,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 33,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 34,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 35,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 36,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 37,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 38,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 39,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 815,
+   "release": "move_down"
+  },
+  {
+   "frame": 815,
+   "release": "move_right"
+  },
+  {
+   "frame": 815,
+   "release": "run"
+  },
+  {
+   "frame": 860,
+   "press": "move_right"
+  },
+  {
+   "frame": 1075,
+   "release": "move_right"
+  },
+  {
+   "frame": 1099,
+   "press": "move_down"
+  },
+  {
+   "frame": 1099,
+   "press": "move_right"
+  },
+  {
+   "frame": 1179,
+   "release": "move_down"
+  },
+  {
+   "frame": 1179,
+   "release": "move_right"
+  },
+  {
+   "frame": 1230,
+   "press": "move_down"
+  },
+  {
+   "frame": 1230,
+   "press": "move_right"
+  },
+  {
+   "frame": 1290,
+   "release": "move_down"
+  },
+  {
+   "frame": 1290,
+   "release": "move_right"
+  },
+  {
+   "frame": 1350,
+   "dump": "pre"
+  },
+  {
+   "frame": 1351,
+   "tap": "interact"
+  },
+  {
+   "frame": 1441,
+   "dump": "l1"
+  },
+  {
+   "frame": 1450,
+   "tap": "advance"
+  },
+  {
+   "frame": 1465,
+   "dump": "l2"
+  },
+  {
+   "frame": 1480,
+   "tap": "advance"
+  },
+  {
+   "frame": 1495,
+   "dump": "l3"
+  },
+  {
+   "frame": 1510,
+   "tap": "advance"
+  },
+  {
+   "frame": 1525,
+   "dump": "l4"
+  },
+  {
+   "frame": 1540,
+   "tap": "advance"
+  },
+  {
+   "frame": 1555,
+   "dump": "l5"
+  },
+  {
+   "frame": 1570,
+   "tap": "advance"
+  },
+  {
+   "frame": 1585,
+   "dump": "l6"
+  },
+  {
+   "frame": 1600,
+   "tap": "advance"
+  },
+  {
+   "frame": 1615,
+   "dump": "l7"
+  },
+  {
+   "frame": 1630,
+   "tap": "advance"
+  },
+  {
+   "frame": 1645,
+   "dump": "l8"
+  },
+  {
+   "frame": 1660,
+   "tap": "advance"
+  },
+  {
+   "frame": 1675,
+   "dump": "l9"
+  },
+  {
+   "frame": 1690,
+   "tap": "advance"
+  },
+  {
+   "frame": 1780,
+   "dump": "closed"
+  }
+ ],
+ "end_frame": 1790,
+ "asserts": [
+  {
+   "at": "pre",
+   "expr": "n('interact').marker === true && Math.abs(n('camera').zoom - 0.5) <= 0.01"
+  },
+  {
+   "at": "l1",
+   "expr": "s.scene === 'dialogue' && n('dialogue').id === 'talk_escort' && n('dialogue').lineCount === 9 && n('dialogue').line === 1 && n('dialogue').cut === 'C1' && n('dialogue').speaker === '호위대장'"
+  },
+  {
+   "at": "l2",
+   "expr": "n('dialogue').line === 2 && n('dialogue').cut === 'C3' && n('dialogue').speaker === '전령'"
+  },
+  {
+   "at": "l3",
+   "expr": "n('dialogue').line === 3 && n('dialogue').cut === 'C2' && n('dialogue').speaker === '호위대장'"
+  },
+  {
+   "at": "l4",
+   "expr": "n('dialogue').line === 4 && n('dialogue').cut === 'C3' && n('dialogue').speaker === '전령'"
+  },
+  {
+   "at": "l5",
+   "expr": "n('dialogue').line === 5 && n('dialogue').cut === 'C1' && n('dialogue').speaker === '호위대장'"
+  },
+  {
+   "at": "l6",
+   "expr": "n('dialogue').line === 6 && n('dialogue').cut === 'C2' && n('dialogue').speaker === '호위대장'"
+  },
+  {
+   "at": "l7",
+   "expr": "n('dialogue').line === 7 && n('dialogue').cut === 'C3' && n('dialogue').speaker === '전령'"
+  },
+  {
+   "at": "l8",
+   "expr": "n('dialogue').line === 8 && n('dialogue').cut === 'C2' && n('dialogue').speaker === '호위대장'"
+  },
+  {
+   "at": "l9",
+   "expr": "n('dialogue').line === 9 && n('dialogue').cut === 'C1' && n('dialogue').speaker === '호위대장'"
+  },
+  {
+   "at": "closed",
+   "expr": "s.scene === 'play' && n('talked').escort_captain === true && Math.abs(n('player').x - n('player','pre').x) <= 0.05 && Math.abs(n('player').y - n('player','pre').y) <= 0.05 && Math.abs(n('camera').zoom - n('camera','pre').zoom) <= 0.05 && n('dialogue').id === null && n('dialogue').cut === null && n('dialogue').speaker === null && n('app').fade === 0"
+  }
+ ]
+}

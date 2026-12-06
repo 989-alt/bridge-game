@@ -1,0 +1,104 @@
+{
+ "note": "마우스 왼쪽 버튼으로 넘긴다(GDD 6.4절). 걷는 화면에서 말 걸 대상 앞의 클릭은 아무 일도 하지 않는다. 한 번 누르면 한 줄, 줄이 선 뒤 0.3초(18프레임) 안의 클릭은 버린다",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "press": "move_up"
+  },
+  {
+   "frame": 30,
+   "press": "move_left"
+  },
+  {
+   "frame": 30,
+   "press": "run"
+  },
+  {
+   "frame": 950,
+   "release": "move_up"
+  },
+  {
+   "frame": 950,
+   "release": "move_left"
+  },
+  {
+   "frame": 950,
+   "release": "run"
+  },
+  {
+   "frame": 1010,
+   "dump": "pre"
+  },
+  {
+   "frame": 1011,
+   "click": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1070,
+   "dump": "walk"
+  },
+  {
+   "frame": 1071,
+   "tap": "interact"
+  },
+  {
+   "frame": 1170,
+   "click": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1176,
+   "click": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1182,
+   "dump": "l2b"
+  },
+  {
+   "frame": 1185,
+   "dump": "l2"
+  },
+  {
+   "frame": 1200,
+   "click": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1215,
+   "dump": "l3"
+  }
+ ],
+ "end_frame": 1240,
+ "asserts": [
+  {
+   "at": "walk",
+   "expr": "s.scene === 'play' && n('dialogue').id === null && n('interact').target === 'guard_captain' && n('player').x === n('player','pre').x"
+  },
+  {
+   "at": "l2",
+   "expr": "s.scene === 'dialogue' && n('dialogue').line === 2 && n('dialogue').speaker === '전령'"
+  },
+  {
+   "at": "l2b",
+   "expr": "n('dialogue').line === 2"
+  },
+  {
+   "at": "l3",
+   "expr": "n('dialogue').line === 3 && n('dialogue').cut === 'C5'"
+  }
+ ]
+}

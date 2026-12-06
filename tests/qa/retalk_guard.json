@@ -1,0 +1,124 @@
+{
+ "note": "P11(TDD 6.4절): 수비대장 앞에서 first. 대화를 Q 로 닫고 1.5초 뒤 다시 E. 다시 말 걸기(한 줄)를 세 번 — 모두 네 번 열고 닫는다. 그림과 도형 수가 first 보다 늘지 않는다",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "press": "move_up"
+  },
+  {
+   "frame": 30,
+   "press": "move_left"
+  },
+  {
+   "frame": 30,
+   "press": "run"
+  },
+  {
+   "frame": 950,
+   "release": "move_up"
+  },
+  {
+   "frame": 950,
+   "release": "move_left"
+  },
+  {
+   "frame": 950,
+   "release": "run"
+  },
+  {
+   "frame": 1010,
+   "dump": "first"
+  },
+  {
+   "frame": 1011,
+   "tap": "interact"
+  },
+  {
+   "frame": 1101,
+   "tap": "skip"
+  },
+  {
+   "frame": 1191,
+   "tap": "interact"
+  },
+  {
+   "frame": 1281,
+   "dump": "again1"
+  },
+  {
+   "frame": 1282,
+   "tap": "advance"
+  },
+  {
+   "frame": 1372,
+   "dump": "back1"
+  },
+  {
+   "frame": 1373,
+   "tap": "interact"
+  },
+  {
+   "frame": 1463,
+   "dump": "again2"
+  },
+  {
+   "frame": 1464,
+   "tap": "advance"
+  },
+  {
+   "frame": 1554,
+   "dump": "back2"
+  },
+  {
+   "frame": 1555,
+   "tap": "interact"
+  },
+  {
+   "frame": 1645,
+   "dump": "again3"
+  },
+  {
+   "frame": 1646,
+   "tap": "advance"
+  },
+  {
+   "frame": 1736,
+   "dump": "last"
+  }
+ ],
+ "end_frame": 1737,
+ "asserts": [
+  {
+   "at": "again1",
+   "expr": "s.scene === 'dialogue' && n('dialogue').id === 'talk_guard_again' && n('dialogue').lineCount === 1 && n('dialogue').cut === 'C5'"
+  },
+  {
+   "at": "back1",
+   "expr": "s.scene === 'play' && n('dialogue').cut === null"
+  },
+  {
+   "at": "again2",
+   "expr": "s.scene === 'dialogue' && n('dialogue').id === 'talk_guard_again' && n('dialogue').lineCount === 1 && n('dialogue').cut === 'C5'"
+  },
+  {
+   "at": "back2",
+   "expr": "s.scene === 'play' && n('dialogue').cut === null"
+  },
+  {
+   "at": "again3",
+   "expr": "s.scene === 'dialogue' && n('dialogue').id === 'talk_guard_again' && n('dialogue').lineCount === 1 && n('dialogue').cut === 'C5'"
+  },
+  {
+   "at": "last",
+   "expr": "s.scene === 'play' && n('dialogue').cut === null"
+  },
+  {
+   "at": "last",
+   "expr": "n('render').textures <= n('render','first').textures && n('render').geometries <= n('render','first').geometries && n('app').errors === 0"
+  }
+ ]
+}

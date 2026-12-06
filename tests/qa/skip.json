@@ -1,0 +1,104 @@
+{
+ "note": "P12(TDD 6.4절): 호위대장에게 말을 걸고 한 번 넘긴 뒤 Q. 대화가 바로 닫히고 본 것으로 친다",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "press": "move_down"
+  },
+  {
+   "frame": 30,
+   "press": "move_right"
+  },
+  {
+   "frame": 30,
+   "press": "run"
+  },
+  {
+   "frame": 815,
+   "release": "move_down"
+  },
+  {
+   "frame": 815,
+   "release": "move_right"
+  },
+  {
+   "frame": 815,
+   "release": "run"
+  },
+  {
+   "frame": 860,
+   "press": "move_right"
+  },
+  {
+   "frame": 1075,
+   "release": "move_right"
+  },
+  {
+   "frame": 1099,
+   "press": "move_down"
+  },
+  {
+   "frame": 1099,
+   "press": "move_right"
+  },
+  {
+   "frame": 1179,
+   "release": "move_down"
+  },
+  {
+   "frame": 1179,
+   "release": "move_right"
+  },
+  {
+   "frame": 1230,
+   "press": "move_down"
+  },
+  {
+   "frame": 1230,
+   "press": "move_right"
+  },
+  {
+   "frame": 1290,
+   "release": "move_down"
+  },
+  {
+   "frame": 1290,
+   "release": "move_right"
+  },
+  {
+   "frame": 1351,
+   "tap": "interact"
+  },
+  {
+   "frame": 1450,
+   "tap": "advance"
+  },
+  {
+   "frame": 1465,
+   "dump": "l2"
+  },
+  {
+   "frame": 1466,
+   "tap": "skip"
+  },
+  {
+   "frame": 1556,
+   "dump": "out"
+  }
+ ],
+ "end_frame": 1566,
+ "asserts": [
+  {
+   "at": "l2",
+   "expr": "n('dialogue').line === 2"
+  },
+  {
+   "at": "out",
+   "expr": "s.scene === 'play' && n('talked').escort_captain === true && n('dialogue').cut === null && n('dialogue').speaker === null"
+  }
+ ]
+}

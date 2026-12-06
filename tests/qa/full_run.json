@@ -1,0 +1,436 @@
+{
+ "note": "P13(TDD 6.4절): 호위대장 대화를 아홉 번 넘기고, marker.json 의 길로 수비대장에게 가서 아홉 번 넘긴다. 이어 닫는 대화(closing)를 두 번 넘기면 끝 화면. 키: move_down+move_right 가 +x, move_up+move_left 가 -x. 길은 충돌체를 피해 가며 dump 로 자리를 확인해 맞췄다(호위대장 길은 marker.json 과 같다)",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "press": "move_down"
+  },
+  {
+   "frame": 30,
+   "press": "move_right"
+  },
+  {
+   "frame": 30,
+   "press": "run"
+  },
+  {
+   "frame": 815,
+   "release": "move_down"
+  },
+  {
+   "frame": 815,
+   "release": "move_right"
+  },
+  {
+   "frame": 815,
+   "release": "run"
+  },
+  {
+   "frame": 860,
+   "press": "move_right"
+  },
+  {
+   "frame": 1075,
+   "release": "move_right"
+  },
+  {
+   "frame": 1099,
+   "press": "move_down"
+  },
+  {
+   "frame": 1099,
+   "press": "move_right"
+  },
+  {
+   "frame": 1179,
+   "release": "move_down"
+  },
+  {
+   "frame": 1179,
+   "release": "move_right"
+  },
+  {
+   "frame": 1230,
+   "press": "move_down"
+  },
+  {
+   "frame": 1230,
+   "press": "move_right"
+  },
+  {
+   "frame": 1290,
+   "release": "move_down"
+  },
+  {
+   "frame": 1290,
+   "release": "move_right"
+  },
+  {
+   "frame": 1351,
+   "tap": "interact"
+  },
+  {
+   "frame": 1441,
+   "dump": "e1"
+  },
+  {
+   "frame": 1450,
+   "tap": "advance"
+  },
+  {
+   "frame": 1465,
+   "dump": "e2"
+  },
+  {
+   "frame": 1480,
+   "tap": "advance"
+  },
+  {
+   "frame": 1495,
+   "dump": "e3"
+  },
+  {
+   "frame": 1510,
+   "tap": "advance"
+  },
+  {
+   "frame": 1525,
+   "dump": "e4"
+  },
+  {
+   "frame": 1540,
+   "tap": "advance"
+  },
+  {
+   "frame": 1555,
+   "dump": "e5"
+  },
+  {
+   "frame": 1570,
+   "tap": "advance"
+  },
+  {
+   "frame": 1585,
+   "dump": "e6"
+  },
+  {
+   "frame": 1600,
+   "tap": "advance"
+  },
+  {
+   "frame": 1615,
+   "dump": "e7"
+  },
+  {
+   "frame": 1630,
+   "tap": "advance"
+  },
+  {
+   "frame": 1645,
+   "dump": "e8"
+  },
+  {
+   "frame": 1660,
+   "tap": "advance"
+  },
+  {
+   "frame": 1675,
+   "dump": "e9"
+  },
+  {
+   "frame": 1690,
+   "tap": "advance"
+  },
+  {
+   "frame": 1780,
+   "press": "move_up"
+  },
+  {
+   "frame": 1780,
+   "press": "move_left"
+  },
+  {
+   "frame": 1820,
+   "release": "move_up"
+  },
+  {
+   "frame": 1820,
+   "release": "move_left"
+  },
+  {
+   "frame": 1881,
+   "press": "move_up"
+  },
+  {
+   "frame": 1881,
+   "press": "move_left"
+  },
+  {
+   "frame": 1881,
+   "press": "run"
+  },
+  {
+   "frame": 1951,
+   "release": "move_up"
+  },
+  {
+   "frame": 1951,
+   "release": "move_left"
+  },
+  {
+   "frame": 1951,
+   "release": "run"
+  },
+  {
+   "frame": 1982,
+   "press": "move_left"
+  },
+  {
+   "frame": 1982,
+   "press": "run"
+  },
+  {
+   "frame": 2139,
+   "release": "move_left"
+  },
+  {
+   "frame": 2139,
+   "release": "run"
+  },
+  {
+   "frame": 2170,
+   "press": "move_down"
+  },
+  {
+   "frame": 2170,
+   "press": "move_right"
+  },
+  {
+   "frame": 2170,
+   "press": "run"
+  },
+  {
+   "frame": 2420,
+   "release": "move_down"
+  },
+  {
+   "frame": 2420,
+   "release": "move_right"
+  },
+  {
+   "frame": 2420,
+   "release": "run"
+  },
+  {
+   "frame": 2461,
+   "press": "move_up"
+  },
+  {
+   "frame": 2461,
+   "press": "move_left"
+  },
+  {
+   "frame": 2461,
+   "press": "run"
+  },
+  {
+   "frame": 3721,
+   "release": "move_up"
+  },
+  {
+   "frame": 3721,
+   "release": "move_left"
+  },
+  {
+   "frame": 3721,
+   "release": "run"
+  },
+  {
+   "frame": 3752,
+   "press": "move_up"
+  },
+  {
+   "frame": 3752,
+   "press": "run"
+  },
+  {
+   "frame": 3816,
+   "release": "move_up"
+  },
+  {
+   "frame": 3816,
+   "release": "run"
+  },
+  {
+   "frame": 3847,
+   "press": "move_up"
+  },
+  {
+   "frame": 3847,
+   "press": "move_left"
+  },
+  {
+   "frame": 3847,
+   "press": "run"
+  },
+  {
+   "frame": 4339,
+   "release": "move_up"
+  },
+  {
+   "frame": 4339,
+   "release": "move_left"
+  },
+  {
+   "frame": 4339,
+   "release": "run"
+  },
+  {
+   "frame": 4380,
+   "press": "move_up"
+  },
+  {
+   "frame": 4380,
+   "press": "move_left"
+  },
+  {
+   "frame": 4540,
+   "release": "move_up"
+  },
+  {
+   "frame": 4540,
+   "release": "move_left"
+  },
+  {
+   "frame": 4591,
+   "press": "move_up"
+  },
+  {
+   "frame": 4591,
+   "press": "move_left"
+  },
+  {
+   "frame": 4651,
+   "release": "move_up"
+  },
+  {
+   "frame": 4651,
+   "release": "move_left"
+  },
+  {
+   "frame": 4712,
+   "tap": "interact"
+  },
+  {
+   "frame": 4802,
+   "dump": "g1"
+  },
+  {
+   "frame": 4811,
+   "tap": "advance"
+  },
+  {
+   "frame": 4826,
+   "dump": "g2"
+  },
+  {
+   "frame": 4841,
+   "tap": "advance"
+  },
+  {
+   "frame": 4856,
+   "dump": "g3"
+  },
+  {
+   "frame": 4871,
+   "tap": "advance"
+  },
+  {
+   "frame": 4886,
+   "dump": "g4"
+  },
+  {
+   "frame": 4901,
+   "tap": "advance"
+  },
+  {
+   "frame": 4916,
+   "dump": "g5"
+  },
+  {
+   "frame": 4931,
+   "tap": "advance"
+  },
+  {
+   "frame": 4946,
+   "dump": "g6"
+  },
+  {
+   "frame": 4961,
+   "tap": "advance"
+  },
+  {
+   "frame": 4976,
+   "dump": "g7"
+  },
+  {
+   "frame": 4991,
+   "tap": "advance"
+  },
+  {
+   "frame": 5006,
+   "dump": "g8"
+  },
+  {
+   "frame": 5021,
+   "tap": "advance"
+  },
+  {
+   "frame": 5036,
+   "dump": "g9"
+  },
+  {
+   "frame": 5051,
+   "tap": "advance"
+  },
+  {
+   "frame": 5141,
+   "dump": "closing"
+  },
+  {
+   "frame": 5150,
+   "tap": "advance"
+  },
+  {
+   "frame": 5180,
+   "tap": "advance"
+  },
+  {
+   "frame": 5270,
+   "dump": "end"
+  }
+ ],
+ "end_frame": 5280,
+ "asserts": [
+  {
+   "at": "e1",
+   "expr": "n('dialogue').id === 'talk_escort'"
+  },
+  {
+   "at": "g1",
+   "expr": "n('dialogue').id === 'talk_guard' && n('talked').escort_captain === true"
+  },
+  {
+   "at": "closing",
+   "expr": "s.scene === 'dialogue' && n('dialogue').id === 'closing' && n('dialogue').lineCount === 2 && n('dialogue').cut === 'C6' && n('dialogue').speaker === '전령'"
+  },
+  {
+   "at": "end",
+   "expr": "s.scene === 'end' && n('scene').ended === true && n('app').errors === 0 && n('dialogue').cut === null && n('dialogue').speaker === null"
+  }
+ ]
+}

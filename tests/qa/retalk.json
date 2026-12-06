@@ -1,0 +1,164 @@
+{
+ "note": "P11(TDD 6.4절): 호위대장 앞에서 first. 대화를 Q 로 닫고 1.5초 뒤 다시 E. 다시 말 걸기(한 줄)를 세 번 — 모두 네 번 열고 닫는다. 그림과 도형 수가 first 보다 늘지 않는다",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "press": "move_down"
+  },
+  {
+   "frame": 30,
+   "press": "move_right"
+  },
+  {
+   "frame": 30,
+   "press": "run"
+  },
+  {
+   "frame": 815,
+   "release": "move_down"
+  },
+  {
+   "frame": 815,
+   "release": "move_right"
+  },
+  {
+   "frame": 815,
+   "release": "run"
+  },
+  {
+   "frame": 860,
+   "press": "move_right"
+  },
+  {
+   "frame": 1075,
+   "release": "move_right"
+  },
+  {
+   "frame": 1099,
+   "press": "move_down"
+  },
+  {
+   "frame": 1099,
+   "press": "move_right"
+  },
+  {
+   "frame": 1179,
+   "release": "move_down"
+  },
+  {
+   "frame": 1179,
+   "release": "move_right"
+  },
+  {
+   "frame": 1230,
+   "press": "move_down"
+  },
+  {
+   "frame": 1230,
+   "press": "move_right"
+  },
+  {
+   "frame": 1290,
+   "release": "move_down"
+  },
+  {
+   "frame": 1290,
+   "release": "move_right"
+  },
+  {
+   "frame": 1350,
+   "dump": "first"
+  },
+  {
+   "frame": 1351,
+   "tap": "interact"
+  },
+  {
+   "frame": 1441,
+   "tap": "skip"
+  },
+  {
+   "frame": 1531,
+   "tap": "interact"
+  },
+  {
+   "frame": 1621,
+   "dump": "again1"
+  },
+  {
+   "frame": 1622,
+   "tap": "advance"
+  },
+  {
+   "frame": 1712,
+   "dump": "back1"
+  },
+  {
+   "frame": 1713,
+   "tap": "interact"
+  },
+  {
+   "frame": 1803,
+   "dump": "again2"
+  },
+  {
+   "frame": 1804,
+   "tap": "advance"
+  },
+  {
+   "frame": 1894,
+   "dump": "back2"
+  },
+  {
+   "frame": 1895,
+   "tap": "interact"
+  },
+  {
+   "frame": 1985,
+   "dump": "again3"
+  },
+  {
+   "frame": 1986,
+   "tap": "advance"
+  },
+  {
+   "frame": 2076,
+   "dump": "last"
+  }
+ ],
+ "end_frame": 2077,
+ "asserts": [
+  {
+   "at": "again1",
+   "expr": "s.scene === 'dialogue' && n('dialogue').id === 'talk_escort_again' && n('dialogue').lineCount === 1 && n('dialogue').cut === 'C2'"
+  },
+  {
+   "at": "back1",
+   "expr": "s.scene === 'play' && n('dialogue').cut === null"
+  },
+  {
+   "at": "again2",
+   "expr": "s.scene === 'dialogue' && n('dialogue').id === 'talk_escort_again' && n('dialogue').lineCount === 1 && n('dialogue').cut === 'C2'"
+  },
+  {
+   "at": "back2",
+   "expr": "s.scene === 'play' && n('dialogue').cut === null"
+  },
+  {
+   "at": "again3",
+   "expr": "s.scene === 'dialogue' && n('dialogue').id === 'talk_escort_again' && n('dialogue').lineCount === 1 && n('dialogue').cut === 'C2'"
+  },
+  {
+   "at": "last",
+   "expr": "s.scene === 'play' && n('dialogue').cut === null"
+  },
+  {
+   "at": "last",
+   "expr": "n('render').textures <= n('render','first').textures && n('render').geometries <= n('render','first').geometries && n('app').errors === 0"
+  }
+ ]
+}

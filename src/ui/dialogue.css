@@ -1,0 +1,79 @@
+/* 대화 화면 요소: 아래 띠의 이름과 대사, 넘김 장식, Q 건너뛰기, 검은 막, 끝 화면 글. GDD 6.4절, 8절. 크기는 calc(<화소> * var(--px)), --px 는 stage.css.
+   값의 출처: tokens.json palette(ui.accent·ui.text·ui.text.dim·ui.letterbox), type.scale(dialogue.name·dialogue.line·dialogue.skip·end.title·end.restart),
+   canvas.cut_bars.bottom(0.14 × 941 = 132 화소, 컷 그림 아래의 검은 띠), 장식 높이 18(에셋목록.md UI4). 글꼴 변수 --serif·--sans 는 hud.css 의 #ui.
+   CSS 는 JSON 을 읽지 못해 여기 옮겨 적는다. */
+#ui {
+  --ui-accent: #f09a3a;
+}
+
+/* 아래 띠: 가운데에 이름 한 줄과 대사 두 줄까지 */
+#dlg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(132 * var(--px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(4 * var(--px));
+}
+
+#dlg .name {
+  font: calc(26 * var(--px)) var(--sans);
+  color: var(--ui-accent);
+}
+
+#dlg .line {
+  max-width: calc(1400 * var(--px));
+  font: calc(34 * var(--px)) / 1.3 var(--sans);
+  text-align: center;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 넘김 장식: 줄 끝에 붙는다 */
+#dlg .line img {
+  display: inline;
+  height: calc(18 * var(--px));
+  margin-left: calc(10 * var(--px));
+  vertical-align: middle;
+}
+
+#dlg-skip {
+  position: absolute;
+  right: calc(40 * var(--px));
+  bottom: calc(16 * var(--px));
+  font: calc(18 * var(--px)) var(--sans);
+  color: var(--ui-text-dim);
+}
+
+/* 끝 화면: 어둡게 한 닫는 컷 위 가운데 */
+#dlg-end {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(28 * var(--px));
+}
+
+#dlg-end .title {
+  font: calc(44 * var(--px)) var(--serif);
+}
+
+#dlg-end .restart {
+  font: calc(24 * var(--px)) var(--sans);
+}
+
+/* 어두워짐과 밝아짐: 모든 화면 요소 위의 검은 막. 짙기는 시스템이 opacity 로 쓴다 */
+#dlg-fade {
+  position: absolute;
+  inset: 0;
+  background: var(--letterbox);
+  opacity: 0;
+}

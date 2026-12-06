@@ -1,0 +1,284 @@
+{
+ "note": "P13(TDD 6.4절) 뒤집은 것: 수비대장부터. 수비대장 앞에서 +x 로 뛰어 호위대장 길에 잇는다. 키: move_down+move_right 가 +x, move_up+move_left 가 -x. 길은 충돌체를 피해 가며 dump 로 자리를 확인해 맞췄다(호위대장 길은 marker.json 과 같다)",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "press": "move_up"
+  },
+  {
+   "frame": 30,
+   "press": "move_left"
+  },
+  {
+   "frame": 30,
+   "press": "run"
+  },
+  {
+   "frame": 950,
+   "release": "move_up"
+  },
+  {
+   "frame": 950,
+   "release": "move_left"
+  },
+  {
+   "frame": 950,
+   "release": "run"
+  },
+  {
+   "frame": 1011,
+   "tap": "interact"
+  },
+  {
+   "frame": 1101,
+   "dump": "g1"
+  },
+  {
+   "frame": 1110,
+   "tap": "advance"
+  },
+  {
+   "frame": 1125,
+   "dump": "g2"
+  },
+  {
+   "frame": 1140,
+   "tap": "advance"
+  },
+  {
+   "frame": 1155,
+   "dump": "g3"
+  },
+  {
+   "frame": 1170,
+   "tap": "advance"
+  },
+  {
+   "frame": 1185,
+   "dump": "g4"
+  },
+  {
+   "frame": 1200,
+   "tap": "advance"
+  },
+  {
+   "frame": 1215,
+   "dump": "g5"
+  },
+  {
+   "frame": 1230,
+   "tap": "advance"
+  },
+  {
+   "frame": 1245,
+   "dump": "g6"
+  },
+  {
+   "frame": 1260,
+   "tap": "advance"
+  },
+  {
+   "frame": 1275,
+   "dump": "g7"
+  },
+  {
+   "frame": 1290,
+   "tap": "advance"
+  },
+  {
+   "frame": 1305,
+   "dump": "g8"
+  },
+  {
+   "frame": 1320,
+   "tap": "advance"
+  },
+  {
+   "frame": 1335,
+   "dump": "g9"
+  },
+  {
+   "frame": 1350,
+   "tap": "advance"
+  },
+  {
+   "frame": 1440,
+   "press": "move_down"
+  },
+  {
+   "frame": 1440,
+   "press": "move_right"
+  },
+  {
+   "frame": 1440,
+   "press": "run"
+  },
+  {
+   "frame": 3139,
+   "release": "move_down"
+  },
+  {
+   "frame": 3139,
+   "release": "move_right"
+  },
+  {
+   "frame": 3139,
+   "release": "run"
+  },
+  {
+   "frame": 3184,
+   "press": "move_right"
+  },
+  {
+   "frame": 3399,
+   "release": "move_right"
+  },
+  {
+   "frame": 3423,
+   "press": "move_down"
+  },
+  {
+   "frame": 3423,
+   "press": "move_right"
+  },
+  {
+   "frame": 3503,
+   "release": "move_down"
+  },
+  {
+   "frame": 3503,
+   "release": "move_right"
+  },
+  {
+   "frame": 3554,
+   "press": "move_down"
+  },
+  {
+   "frame": 3554,
+   "press": "move_right"
+  },
+  {
+   "frame": 3614,
+   "release": "move_down"
+  },
+  {
+   "frame": 3614,
+   "release": "move_right"
+  },
+  {
+   "frame": 3675,
+   "tap": "interact"
+  },
+  {
+   "frame": 3765,
+   "dump": "e1"
+  },
+  {
+   "frame": 3774,
+   "tap": "advance"
+  },
+  {
+   "frame": 3789,
+   "dump": "e2"
+  },
+  {
+   "frame": 3804,
+   "tap": "advance"
+  },
+  {
+   "frame": 3819,
+   "dump": "e3"
+  },
+  {
+   "frame": 3834,
+   "tap": "advance"
+  },
+  {
+   "frame": 3849,
+   "dump": "e4"
+  },
+  {
+   "frame": 3864,
+   "tap": "advance"
+  },
+  {
+   "frame": 3879,
+   "dump": "e5"
+  },
+  {
+   "frame": 3894,
+   "tap": "advance"
+  },
+  {
+   "frame": 3909,
+   "dump": "e6"
+  },
+  {
+   "frame": 3924,
+   "tap": "advance"
+  },
+  {
+   "frame": 3939,
+   "dump": "e7"
+  },
+  {
+   "frame": 3954,
+   "tap": "advance"
+  },
+  {
+   "frame": 3969,
+   "dump": "e8"
+  },
+  {
+   "frame": 3984,
+   "tap": "advance"
+  },
+  {
+   "frame": 3999,
+   "dump": "e9"
+  },
+  {
+   "frame": 4014,
+   "tap": "advance"
+  },
+  {
+   "frame": 4104,
+   "dump": "closing"
+  },
+  {
+   "frame": 4113,
+   "tap": "advance"
+  },
+  {
+   "frame": 4143,
+   "tap": "advance"
+  },
+  {
+   "frame": 4233,
+   "dump": "end"
+  }
+ ],
+ "end_frame": 4243,
+ "asserts": [
+  {
+   "at": "g1",
+   "expr": "n('dialogue').id === 'talk_guard'"
+  },
+  {
+   "at": "e1",
+   "expr": "n('dialogue').id === 'talk_escort' && n('talked').guard_captain === true"
+  },
+  {
+   "at": "closing",
+   "expr": "s.scene === 'dialogue' && n('dialogue').id === 'closing' && n('dialogue').lineCount === 2 && n('dialogue').cut === 'C6' && n('dialogue').speaker === '전령'"
+  },
+  {
+   "at": "end",
+   "expr": "s.scene === 'end' && n('scene').ended === true && n('app').errors === 0 && n('dialogue').cut === null && n('dialogue').speaker === null"
+  }
+ ]
+}

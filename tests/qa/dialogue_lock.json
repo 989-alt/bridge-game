@@ -1,0 +1,196 @@
+{
+ "note": "P10(TDD 6.4절): 대화 중에는 이동·휠이 먹지 않고, E 를 누르고 있어도 한 줄만 넘어가고, 줄이 선 뒤 0.3초(18프레임) 안의 넘김은 버린다. 수비대장에게 건다",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "press": "move_up"
+  },
+  {
+   "frame": 30,
+   "press": "move_left"
+  },
+  {
+   "frame": 30,
+   "press": "run"
+  },
+  {
+   "frame": 950,
+   "release": "move_up"
+  },
+  {
+   "frame": 950,
+   "release": "move_left"
+  },
+  {
+   "frame": 950,
+   "release": "run"
+  },
+  {
+   "frame": 1011,
+   "tap": "interact"
+  },
+  {
+   "frame": 1101,
+   "dump": "a"
+  },
+  {
+   "frame": 1102,
+   "press": "move_up"
+  },
+  {
+   "frame": 1102,
+   "press": "move_left"
+  },
+  {
+   "frame": 1111,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1112,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1113,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1114,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1115,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1116,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1117,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1118,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1119,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1120,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1282,
+   "release": "move_up"
+  },
+  {
+   "frame": 1282,
+   "release": "move_left"
+  },
+  {
+   "frame": 1291,
+   "dump": "b"
+  },
+  {
+   "frame": 1292,
+   "press": "interact"
+  },
+  {
+   "frame": 1472,
+   "release": "interact"
+  },
+  {
+   "frame": 1481,
+   "dump": "c"
+  },
+  {
+   "frame": 1482,
+   "tap": "advance"
+  },
+  {
+   "frame": 1488,
+   "tap": "advance"
+  },
+  {
+   "frame": 1494,
+   "dump": "d"
+  },
+  {
+   "frame": 1512,
+   "tap": "advance"
+  },
+  {
+   "frame": 1527,
+   "dump": "e"
+  }
+ ],
+ "end_frame": 1537,
+ "asserts": [
+  {
+   "at": "a",
+   "expr": "s.scene === 'dialogue' && n('dialogue').line === 1"
+  },
+  {
+   "at": "b",
+   "expr": "n('player').x === n('player','a').x && n('player').y === n('player','a').y && n('camera').zoom === n('camera','a').zoom && n('dialogue').line === 1"
+  },
+  {
+   "at": "c",
+   "expr": "n('dialogue').line === 2"
+  },
+  {
+   "at": "d",
+   "expr": "n('dialogue').line === 3"
+  },
+  {
+   "at": "e",
+   "expr": "n('dialogue').line === 4"
+  }
+ ]
+}

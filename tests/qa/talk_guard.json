@@ -1,0 +1,244 @@
+{
+ "note": "P9(TDD 6.4절): 배율을 2 로 올리고 수비대장(14, 0) 앞까지 -x 로 뛴다. E 로 말을 걸고 30프레임마다 넘긴다. 넘긴 뒤 15프레임에 줄·컷·이름을 읽는다. 아홉째 넘김 90프레임 뒤 닫힘",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 30,
+   "press": "move_up"
+  },
+  {
+   "frame": 30,
+   "press": "move_left"
+  },
+  {
+   "frame": 30,
+   "press": "run"
+  },
+  {
+   "frame": 31,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 32,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 33,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 34,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 35,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 36,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 37,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 38,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 39,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 950,
+   "release": "move_up"
+  },
+  {
+   "frame": 950,
+   "release": "move_left"
+  },
+  {
+   "frame": 950,
+   "release": "run"
+  },
+  {
+   "frame": 1010,
+   "dump": "pre"
+  },
+  {
+   "frame": 1011,
+   "tap": "interact"
+  },
+  {
+   "frame": 1101,
+   "dump": "l1"
+  },
+  {
+   "frame": 1110,
+   "tap": "advance"
+  },
+  {
+   "frame": 1125,
+   "dump": "l2"
+  },
+  {
+   "frame": 1140,
+   "tap": "advance"
+  },
+  {
+   "frame": 1155,
+   "dump": "l3"
+  },
+  {
+   "frame": 1170,
+   "tap": "advance"
+  },
+  {
+   "frame": 1185,
+   "dump": "l4"
+  },
+  {
+   "frame": 1200,
+   "tap": "advance"
+  },
+  {
+   "frame": 1215,
+   "dump": "l5"
+  },
+  {
+   "frame": 1230,
+   "tap": "advance"
+  },
+  {
+   "frame": 1245,
+   "dump": "l6"
+  },
+  {
+   "frame": 1260,
+   "tap": "advance"
+  },
+  {
+   "frame": 1275,
+   "dump": "l7"
+  },
+  {
+   "frame": 1290,
+   "tap": "advance"
+  },
+  {
+   "frame": 1305,
+   "dump": "l8"
+  },
+  {
+   "frame": 1320,
+   "tap": "advance"
+  },
+  {
+   "frame": 1335,
+   "dump": "l9"
+  },
+  {
+   "frame": 1350,
+   "tap": "advance"
+  },
+  {
+   "frame": 1440,
+   "dump": "closed"
+  }
+ ],
+ "end_frame": 1450,
+ "asserts": [
+  {
+   "at": "pre",
+   "expr": "n('interact').marker === true && n('interact').target === 'guard_captain' && Math.abs(n('camera').zoom - 2) <= 0.01"
+  },
+  {
+   "at": "l1",
+   "expr": "s.scene === 'dialogue' && n('dialogue').id === 'talk_guard' && n('dialogue').lineCount === 9 && n('dialogue').line === 1 && n('dialogue').cut === 'C4' && n('dialogue').speaker === '수비대장'"
+  },
+  {
+   "at": "l2",
+   "expr": "n('dialogue').line === 2 && n('dialogue').cut === 'C3' && n('dialogue').speaker === '전령'"
+  },
+  {
+   "at": "l3",
+   "expr": "n('dialogue').line === 3 && n('dialogue').cut === 'C5' && n('dialogue').speaker === '수비대장'"
+  },
+  {
+   "at": "l4",
+   "expr": "n('dialogue').line === 4 && n('dialogue').cut === 'C5' && n('dialogue').speaker === '수비대장'"
+  },
+  {
+   "at": "l5",
+   "expr": "n('dialogue').line === 5 && n('dialogue').cut === 'C3' && n('dialogue').speaker === '전령'"
+  },
+  {
+   "at": "l6",
+   "expr": "n('dialogue').line === 6 && n('dialogue').cut === 'C4' && n('dialogue').speaker === '수비대장'"
+  },
+  {
+   "at": "l7",
+   "expr": "n('dialogue').line === 7 && n('dialogue').cut === 'C3' && n('dialogue').speaker === '전령'"
+  },
+  {
+   "at": "l8",
+   "expr": "n('dialogue').line === 8 && n('dialogue').cut === 'C4' && n('dialogue').speaker === '수비대장'"
+  },
+  {
+   "at": "l9",
+   "expr": "n('dialogue').line === 9 && n('dialogue').cut === 'C5' && n('dialogue').speaker === '수비대장'"
+  },
+  {
+   "at": "closed",
+   "expr": "s.scene === 'play' && n('talked').guard_captain === true && Math.abs(n('player').x - n('player','pre').x) <= 0.05 && Math.abs(n('player').y - n('player','pre').y) <= 0.05 && Math.abs(n('camera').zoom - n('camera','pre').zoom) <= 0.05 && n('dialogue').id === null && n('dialogue').cut === null && n('dialogue').speaker === null && n('app').fade === 0"
+  }
+ ]
+}
