@@ -45,7 +45,8 @@ export class Garment {
     const { n, x, p, tg, tn, loose, cons, nc } = this;
     if (!this.started) { x.set(tg); p.set(tg); this.started = true; }
     const SUB = 2, h = Math.min(dt, 1 / 30) / SUB, h2 = h * h, ws = Math.hypot(wind.x, wind.y) || 1e-6, wx = wind.x / ws, wy = wind.y / ws, kw = this.kWind;
-    for (let s = 0; s < SUB; s++) {
+    const run = dt > 0 && Number.isFinite(dt);                     // 첫 프레임 dt=0·NaN·음수면 풀지 않고 제자리(h=0 이면 (x-p)/h 가 0/0)
+    for (let s = 0; run && s < SUB; s++) {
       const tt = t + s * h;
       for (let j = 0; j < n; j++) {
         const o = j * 3, l = loose[j]; if (l === 0) { p[o] = x[o] = tg[o]; p[o + 1] = x[o + 1] = tg[o + 1]; p[o + 2] = x[o + 2] = tg[o + 2]; continue; }

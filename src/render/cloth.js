@@ -42,7 +42,8 @@ export class Cloth {
     if (!this.started) { x.set(tg); p.set(tg); tg0.set(tg); this.started = true; }
     for (const c of caps) { c.pa.setFromMatrixPosition(c.a.matrixWorld); c.pb.setFromMatrixPosition(c.b.matrixWorld); }
     const SUB = 4, h = Math.min(dt, 1 / 30) / SUB, damp = 0.988, K = 2.4;
-    for (let s = 0; s < SUB; s++) {
+    const run = dt > 0 && Number.isFinite(dt);                     // 첫 프레임 dt=0·NaN·음수면 시간이 안 흐른 것: 풀지 않고 제자리(h=0 이면 (x-p)/(3h) 가 0/0)
+    for (let s = 0; run && s < SUB; s++) {
       const f = (s + 1) / SUB;
       // 바람: 면이 바람을 받는 만큼 민다(면의 방향 · 상대 속도). 걸으면 맞바람도 저절로 생긴다
       acc.fill(0);
