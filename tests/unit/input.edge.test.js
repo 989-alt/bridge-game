@@ -133,3 +133,23 @@ test('휠이 줄 단위(deltaMode 1)로 오면 화소 단위로 맞춰 한 칸�
   wheel(s, 100, 0);
   assert.equal(snapshot(s).wheelDY, 100);
 });
+
+test('걸쇠: 스텝 사이에 눌렀다 뗀 시작 키도 그 스냅숏의 액션을 막는다', () => {
+  const s = createInput();
+  keyDown(s, 'KeyE');
+  keyUp(s, 'KeyE');
+  const i = snapshot(s);
+  i.latch();
+  assert.equal(i.pressed('interact'), false);
+  assert.equal(i.pressed('advance'), false);
+  assert.equal(i.held('interact'), false);
+});
+
+test('포커스를 잃으면 아직 소비되지 않은 눌림도 사라진다', () => {
+  const s = createInput();
+  keyDown(s, 'KeyE');
+  blur(s);
+  const i = snapshot(s);
+  assert.equal(i.anyPressed, false);
+  assert.equal(i.pressed('interact'), false);
+});

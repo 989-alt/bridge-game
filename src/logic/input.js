@@ -51,6 +51,8 @@ export function keyUp(s, code) {
 export function blur(s) {
   s.down.clear();
   s.latched.clear();
+  s.pressed.clear();
+  s.any.clear();
 }
 
 // 화소 단위로 맞춘다. 줄 단위(1)는 한 칸을 세 줄로 보아 100 / 3, 쪽 단위(2)는 100 을 곱한다(TDD 5.4절).
@@ -66,16 +68,18 @@ export function click(s) {
 // latch(): 이번 스텝에 아무 키로 친 키를 뗄 때까지 어떤 액션으로도 잡지 않는다(시작 키 걸쇠, TDD 5.3절). 이 스냅숏에도 바로 먹는다.
 export function snapshot(s) {
   const down = new Set(s.down), pressed = new Set(s.pressed), any = new Set(s.any);
+  const blocked = new Set(); // 이 스냅숏에서만 막는 키: 스텝 사이에 눌렀다 뗀 시작 키도 막는다
+  const isOn = (c) => !s.latched.has(c) && !blocked.has(c);
   const snap = {
     anyPressed: any.size > 0,
     wheelDY: s.wheel,
     clicks: s.clicks,
-    held: (action) => codesOf(action).some((c) => down.has(c) && !s.latched.has(c)),
-    pressed: (action) => codesOf(action).some((c) => pressed.has(c) && !s.latched.has(c)),
+    held: (action) => codesOf(action).some((c) => down.has(c) && isOn(c)),
+    pressed: (action) => codesOf(action).some((c) => pressed.has(c) && isOn(c)),
     // 반대 방향 두 액션을 같이 누르면 0 이다(TDD 5.2절).
     axis: (neg, pos) => (snap.held(pos) ? 1 : 0) - (snap.held(neg) ? 1 : 0),
     latch() {
-      for (const c of any) if (s.down.has(c)) s.latched.add(c);
+      for (const c of any) { blocked.add(c); if (s.down.has(c)) s.latched.add(c); }
     },
   };
   s.pressed.clear(); s.any.clear(); s.wheel = 0; s.clicks = 0;
