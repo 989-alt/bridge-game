@@ -128,11 +128,12 @@ export function topClip(a) {
 }
 
 // 한 스텝: 동작을 돌리고 뼈 자리를 고친 뒤 옷자락을 푼다(시험 main.js:309~310). wind = THREE.Vector3(m/s), t = 쌓은 시간.
-// 옷자락에 든 시간(ms)을 돌려준다.
-export function stepActor(a, dt, wind, t) {
+// 옷자락에 든 시간(ms)을 돌려준다. cloth 가 거짓이면 동작과 뼈대만 돌리고 옷자락은 이번 스텝에 풀지 않는다(화면 밖, T11).
+export function stepActor(a, dt, wind, t, cloth = true) {
   a.mixer.update(dt);
   a.group.updateMatrixWorld(true);
   a.skinned.skeleton.update();
+  if (!cloth) return 0;
   const c0 = performance.now();
   if (a.garment) a.garment.step(dt, wind, t);
   for (const c of a.cloths) c.step(dt, wind, t);

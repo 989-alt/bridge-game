@@ -9,6 +9,7 @@ import { createFx, stepFx, updateFx } from '../render/fx.js';
 import { pickLights } from '../logic/lights.js';
 import { windStep, windStart } from '../logic/wind.js';
 import { gddToWorld } from '../logic/coords.js';
+import { screenBox, inBox, AO_SLOTS } from '../logic/cull.js';
 
 const MAP = 'assets/map/';
 const SHADOW_RADII = [0.22, 0.22, 0.22, 0.22, 0.12, 0.12, 0.6]; // 광원 반지름(m), 화로 넷·횃불 둘·달(시험 main.js:86)
@@ -55,7 +56,7 @@ export default {
     // 인물 재질이 함께 쓰는 값(시험 main.js:89~90 의 기본값). T04 가 charMaterial(ctx.three.lightU, ...)로 쓴다
     const lightU = Object.assign({ uFwd: U.uFwd, uLp: U.uLp, uFlick: U.uFlick, uMoonTo: U.uMoonTo, uRhoG: { value: 0.10 }, uSkyFill: { value: 0.03 },
       uBounce: { value: 0.35 }, uExpo: { value: 1.0 } }, S.probe.uniforms, rig.uniforms);
-    Object.assign(S, { lp, rig, U, cells, fx, char: new THREE.Vector3(), lightKey: '' });
+    Object.assign(S, { lp, rig, U, cells, fx, char: new THREE.Vector3(), lightKey: '', shade: { onScreen: 0, shaded: 0, slots: AO_SLOTS } });
     ctx.three = { renderer: st.renderer, scene, camera: st.camera, composer: st.composer, casters: [], feet: [], lightU };
   },
   warm(ctx) {
@@ -90,9 +91,14 @@ export default {
     for (let i = 0; i < 6; i++) U.uFlick.value[i] = wind.flicker[i];
     // 그림자 드리우는 몸과 발밑 그늘(인물 시스템이 ctx.three 에 올린다)
     rig.update(ctx.three.casters);
-    const AO = U.uAO.value, AR = U.uAOr.value; let ai = 0;
-    for (const ft of ctx.three.feet) { if (ai >= 8) break; AO[ai].set(ft.p.x, ft.p.y, ft.p.z, ft.w); AR[ai++] = ft.r; }
-    for (; ai < 8; ai++) AO[ai].w = 0;
+    const AO = U.uAO.value, AR = U.uAOr.value, got = new Set(); let ai = 0;
+    for (const ft of ctx.three.feet) { if (ai >= AO_SLOTS) break; AO[ai].set(ft.p.x, ft.p.y, ft.p.z, ft.w); AR[ai++] = ft.r; if (ft.w > 0) got.add(ft.who); }
+    for (; ai < AO_SLOTS; ai++) AO[ai].w = 0;
+    // 노드 shade: 화면 안 인물(전령이 0번, NPC 가 1번부터)을 따로 세고, 그 가운데 유니폼에 무게 > 0 으로 써 넣은 인물을 센다
+    const box = screenBox(view, ctx.cfg.view, map.camera, map.origin_gdd), people = [ctx.game.player, ...(ctx.game.npcs ?? [])];
+    let onScreen = 0, shaded = 0;
+    people.forEach((q, who) => { if (q && inBox(box, q.x, q.y)) { onScreen++; if (got.has(who)) shaded++; } });
+    Object.assign(S.shade, { onScreen, shaded });
     const p = ctx.game.player, pw = p ? gddToWorld(p.x, p.y, map.origin_gdd) : f;
     S.char.set(pw.X, pw.Y, CHAR_Z);
     updateFx(fx, st, wind, S.char, view.zoom);
@@ -103,7 +109,7 @@ export default {
   },
   state() {
     const { st, cells } = S, mem = st.renderer.info.memory, c = st.renderer.domElement;
-    return { render: { textures: mem.textures, geometries: mem.geometries, width: c.width, height: c.height, cells: cells.meshes.length, farCells: cells.far } };
+    return { shade: { ...S.shade }, render: { textures: mem.textures, geometries: mem.geometries, width: c.width, height: c.height, cells: cells.meshes.length, farCells: cells.far } };
   },
   perf() {
     const { st } = S, r = st.renderer.info.render, mem = st.renderer.info.memory;

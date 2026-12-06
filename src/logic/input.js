@@ -25,32 +25,40 @@ const NOT_ANY = new Set(['ShiftLeft', 'ShiftRight', ...CHORD, 'CapsLock', 'Tab',
 export const isGameKey = (code) => GAME_KEYS.has(code);
 
 export function createInput() {
-  return { down: new Set(), latched: new Set(), pressed: new Set(), any: new Set(), wheel: 0, clicks: 0 };
+  // chorded: Control·Alt·Meta 를 누른 채 눌린 키. 뗄 때까지 어떤 액션으로도 잡지 않는다(TDD 5.3절, T11)
+  return { down: new Set(), latched: new Set(), chorded: new Set(), pressed: new Set(), any: new Set(), wheel: 0, clicks: 0 };
 }
 
 // 다시 하기와 시작 때. 눌린 키를 잊는다. 그 키는 떼고 다시 눌러야 잡힌다.
 export function resetInput(s) {
-  for (const set of [s.down, s.latched, s.pressed, s.any]) set.clear();
+  for (const set of [s.down, s.latched, s.chorded, s.pressed, s.any]) set.clear();
   s.wheel = 0; s.clicks = 0;
 }
 
 // 자동 반복은 버린다. 이미 눌린 키의 keydown 도 눌린 순간이 아니다.
+// Control·Alt·Meta 는 사건의 눌림 표시로도, 그 키가 눌려 있는 것으로도 본다. Shift 는 조합키로 치지 않는다(뛰기).
 export function keyDown(s, code, { repeat = false, ctrl = false, alt = false, meta = false } = {}) {
   if (repeat || s.down.has(code)) return;
+  const chord = ctrl || alt || meta || CHORD.some((c) => s.down.has(c));
   s.down.add(code);
+  if (chord) { s.chorded.add(code); return; } // 눌린 순간으로도 세지 않는다: 스텝 사이에 눌렀다 뗀 Control+R 도 다시 하기가 아니다
   s.pressed.add(code);
-  if (!NOT_ANY.has(code) && !ctrl && !alt && !meta && !CHORD.some((c) => s.down.has(c))) s.any.add(code);
+  if (!NOT_ANY.has(code)) s.any.add(code);
 }
 
+// macOS 는 Meta 를 누른 동안 다른 키의 keyup 을 보내지 않는다. 그래서 Meta 를 떼면 눌린 키를 전부 뗀 것으로 친다.
 export function keyUp(s, code) {
+  if (code === 'MetaLeft' || code === 'MetaRight') { blur(s); return; }
   s.down.delete(code);
   s.latched.delete(code);
+  s.chorded.delete(code);
 }
 
 // 창이 포커스를 잃으면 눌린 키를 전부 뗀 것으로 친다(TDD 5.2절).
 export function blur(s) {
   s.down.clear();
   s.latched.clear();
+  s.chorded.clear();
   s.pressed.clear();
   s.any.clear();
 }
@@ -68,7 +76,7 @@ export function click(s) {
 // latch(): 이번 스텝에 아무 키로 친 키를 뗄 때까지 어떤 액션으로도 잡지 않는다(시작 키 걸쇠, TDD 5.3절). 이 스냅숏에도 바로 먹는다.
 export function snapshot(s) {
   const down = new Set(s.down), pressed = new Set(s.pressed), any = new Set(s.any);
-  const blocked = new Set(); // 이 스냅숏에서만 막는 키: 스텝 사이에 눌렀다 뗀 시작 키도 막는다
+  const blocked = new Set(s.chorded); // 이 스냅숏에서만 막는 키: 스텝 사이에 눌렀다 뗀 시작 키, 조합키와 함께 누른 키
   const isOn = (c) => !s.latched.has(c) && !blocked.has(c);
   const snap = {
     anyPressed: any.size > 0,

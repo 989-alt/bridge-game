@@ -3,6 +3,8 @@
 // 셰이더는 한 벌이다. 조각마다 다른 것은 그림 세 장과 u0, v0, size_m 뿐이다. 먼 조각(depth·light 가 null)은 가장 먼 깊이로 쓰고 빛 식을 건너뛴다.
 import * as THREE from 'three';
 import { GLSL_SHADOW } from './lighting.js';
+import { AO_SLOTS } from '../logic/cull.js';
+
 
 export const GLSL_NOISE = `
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -34,7 +36,7 @@ uniform vec3 uRight, uUp, uFwd, uMoonTo, uCell, uPx; uniform vec2 uEnc, uWindDir
 uniform float uRefW, uBias, uTime, uGust, uWindPhase, uNear; uniform float uFlick[6]; uniform vec3 uLp[6];
 ${GLSL_NOISE}
 ${GLSL_SHADOW}
-uniform vec4 uAO[8]; uniform float uAOr[8];
+uniform vec4 uAO[${AO_SLOTS}]; uniform float uAOr[${AO_SLOTS}];
 // 가장자리 반 화소 안쪽까지만 읽는다(이음매, TDD 3.2절)
 vec2 inner(vec2 uv, float px){ float h = 0.5 / px; return clamp(uv, vec2(h), vec2(1.0 - h)); }
 // 빛 몫 그림은 묶음 6개를 3×2 로 붙인 한 장이다. 묶음 k 는 k%3 열, k/3 행이고 0행이 위다
@@ -55,7 +57,7 @@ void main(){
     col *= max(k, 0.0);
     // 발밑 접지 그림자: 발이 닿은 자리마다 짙게, 몸 아래는 옅게(발이 뜨면 옅어진다)
     float ao = 0.0;
-    for (int i = 0; i < 8; i++) { if (uAO[i].w <= 0.0) continue; vec3 dd = P - uAO[i].xyz; ao += uAO[i].w * exp(-dot(dd.xy, dd.xy) / (uAOr[i] * uAOr[i])) * (1.0 - smoothstep(0.02, 0.30, abs(dd.z))); }
+    for (int i = 0; i < ${AO_SLOTS}; i++) { if (uAO[i].w <= 0.0) continue; vec3 dd = P - uAO[i].xyz; ao += uAO[i].w * exp(-dot(dd.xy, dd.xy) / (uAOr[i] * uAOr[i])) * (1.0 - smoothstep(0.02, 0.30, abs(dd.z))); }
     col *= 1.0 - min(ao, 0.72);
     // 바닥을 쓸고 가는 눈가루(바람 방향으로 흐르는 띠)
     vec2 wd = uWindDir; float al = dot(P.xy, wd), ac = dot(P.xy, vec2(-wd.y, wd.x));
@@ -77,7 +79,7 @@ export function cellUniforms(st, mapCam, lp, moonTo, rig) {
   return Object.assign({
     uRight: { value: st.RIGHT }, uUp: { value: st.UP }, uFwd: { value: st.FWD }, uRefW: { value: st.refW }, uEnc: { value: new THREE.Vector2(mapCam.near, mapCam.far) },
     uBias: { value: 0.07 }, uTime: { value: 0 }, uGust: { value: 0 }, uFlick: { value: [1, 1, 1, 1, 1, 1] }, uLp: { value: lp }, uMoonTo: { value: moonTo },
-    uAO: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) }, uAOr: { value: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2] },
+    uAO: { value: Array.from({ length: AO_SLOTS }, () => new THREE.Vector4()) }, uAOr: { value: new Array(AO_SLOTS).fill(0.2) },
     uWindDir: { value: new THREE.Vector2(1, 0) }, uWindPhase: { value: 0 },
   }, rig.uniforms);
 }

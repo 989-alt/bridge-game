@@ -1,0 +1,124 @@
+{
+ "note": "T11: 옷자락 건너뛰기. 0.5배로 다리 한가운데에서 수비대 쪽으로 뛰어가 병사·시민이 화면 안으로 들어온다. 여유 사각형 안은 매 스텝 풀고, 밖은 한 스텝에 1명씩 돌아가며 푼다. 들어올 때 옷이 튀지 않는다",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 30,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 31,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 32,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 33,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 34,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 35,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 36,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 37,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 150,
+   "dump": "mid"
+  },
+  {
+   "frame": 160,
+   "press": "move_up"
+  },
+  {
+   "frame": 160,
+   "press": "move_left"
+  },
+  {
+   "frame": 160,
+   "press": "run"
+  },
+  {
+   "frame": 1100,
+   "release": "move_up"
+  },
+  {
+   "frame": 1100,
+   "release": "move_left"
+  },
+  {
+   "frame": 1100,
+   "release": "run"
+  },
+  {
+   "frame": 1160,
+   "dump": "guards"
+  },
+  {
+   "frame": 1250,
+   "dump": "end"
+  }
+ ],
+ "end_frame": 1255,
+ "asserts": [
+  {
+   "at": "mid",
+   "expr": "n('wind').near <= 3 && Math.abs(n('camera').zoom - 0.5) <= 0.01"
+  },
+  {
+   "at": "guards",
+   "expr": "n('wind').near >= 10 && Math.hypot(n('player').x - 14, n('player').y) <= 3"
+  },
+  {
+   "at": "end",
+   "expr": "n('wind').missedNear === 0 && n('wind').offSolvedMax <= 1 && n('wind').nan === 0 && n('wind').cloths === 15 && n('wind').steadyJump > 0 && n('wind').enterJump <= 2 * n('wind').steadyJump && n('app').errors === 0"
+  }
+ ]
+}

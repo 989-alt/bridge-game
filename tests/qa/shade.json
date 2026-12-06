@@ -1,0 +1,252 @@
+{
+ "note": "T11: 발밑 그늘. 화면 안 인물은 전부 발밑 그늘을 받는다(노드 shade). 시작 자리 1배·0.5배, 0.5배로 수비대 앞까지 뛰어가 수비대 앞, 같은 자리 2배",
+ "steps": [
+  {
+   "frame": 5,
+   "tap": "start"
+  },
+  {
+   "frame": 40,
+   "dump": "center1"
+  },
+  {
+   "frame": 45,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 46,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 47,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 48,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 49,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 50,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 51,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 52,
+   "wheel": 100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 150,
+   "dump": "center05"
+  },
+  {
+   "frame": 160,
+   "press": "move_up"
+  },
+  {
+   "frame": 160,
+   "press": "move_left"
+  },
+  {
+   "frame": 160,
+   "press": "run"
+  },
+  {
+   "frame": 1100,
+   "release": "move_up"
+  },
+  {
+   "frame": 1100,
+   "release": "move_left"
+  },
+  {
+   "frame": 1100,
+   "release": "run"
+  },
+  {
+   "frame": 1160,
+   "dump": "guards"
+  },
+  {
+   "frame": 1160,
+   "shot": "guards"
+  },
+  {
+   "frame": 1165,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1166,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1167,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1168,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1169,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1170,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1171,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1172,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1173,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1174,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1175,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1176,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1177,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1178,
+   "wheel": -100,
+   "at": [
+    836,
+    470
+   ]
+  },
+  {
+   "frame": 1300,
+   "dump": "guards2"
+  },
+  {
+   "frame": 1300,
+   "shot": "guards2"
+  }
+ ],
+ "end_frame": 1305,
+ "asserts": [
+  {
+   "at": "center1",
+   "expr": "n('shade').onScreen === 1 && n('shade').shaded === 1 && n('camera').zoom === 1"
+  },
+  {
+   "at": "center05",
+   "expr": "n('shade').onScreen === 1 && n('shade').shaded === 1 && Math.abs(n('camera').zoom - 0.5) <= 0.01"
+  },
+  {
+   "at": "guards",
+   "expr": "n('shade').onScreen >= 10 && n('shade').shaded === n('shade').onScreen && Math.abs(n('camera').zoom - 0.5) <= 0.01 && Math.hypot(n('player').x - 14, n('player').y) <= 3 && n('app').errors === 0"
+  },
+  {
+   "at": "guards2",
+   "expr": "n('shade').shaded === n('shade').onScreen && n('shade').onScreen >= 2 && Math.abs(n('camera').zoom - 2) <= 0.01"
+  }
+ ]
+}
