@@ -4,7 +4,12 @@
 // 틈 규칙 [안] TDD 4.3절: 전령 몸 폭(2 × player_r)보다 좁거나, 거기에 여유를 더한 값 이상이다.
 export const GAP_SLACK = 0.3;
 const UI_KEYS = ['loading', 'title', 'tagline', 'press_any', 'hint_move', 'hint_more', 'talk_marker', 'goal_escort', 'goal_guard', 'skip', 'end_title', 'end_restart'];
-const CFG_KEYS = ['view', 'zoom', 'camera', 'move', 'interact', 'dialogue', 'hint', 'watch', 'fonts'];
+// config 에서 수여야 하는 값(TDD 4.1절). fonts 는 이름이나 null 이라 따로 본다.
+const CFG_NUMS = {
+  view: ['width_px', 'height_px', 'base_view_m'], zoom: ['min', 'max', 'start', 'wheel_k', 'follow'], camera: ['follow'],
+  move: ['walk', 'run', 'accel', 'turn', 'blocked_damp', 'stop_eps', 'player_r', 'npc_r'], interact: ['on_m', 'off_m', 'turn_s', 'cooldown_s'],
+  dialogue: ['fade_out_s', 'fade_in_s', 'line_in_s', 'lock_s', 'cut_cross_s', 'cut_grow'], hint: ['more_s'], watch: ['window_steps', 'pose_eps', 'cloth_eps_m'],
+};
 const EPS = 1e-9;
 
 // 점에서 상자까지의 거리. 안이면 0. 상자는 중심(cx, cy), 반폭 hx·hy, 반시계로 rot_deg 만큼 돌아 있다.
@@ -99,7 +104,14 @@ export function findTalkSpot(npc, npcs, cols, walk, cfg, step = 0.1) {
 export function checkFormat({ cfg, uiText, placement, dialogue, map }) {
   const err = [];
   for (const [name, d] of Object.entries({ config: cfg, ui_text: uiText, placement, dialogue })) if (d?.version !== 1) err.push(`${name}: version 이 1 이 아니다`);
-  for (const k of CFG_KEYS) if (!cfg?.[k]) err.push(`config: ${k} 가 없다`);
+  for (const [k, keys] of Object.entries(CFG_NUMS)) for (const v of keys) if (!Number.isFinite(cfg?.[k]?.[v])) err.push(`config: ${k}.${v} 가 수가 아니다`);
+  if (!cfg?.fonts) err.push('config: fonts 가 없다');
+  const pl = placement;
+  for (const [who, n] of [['player', pl?.player], ...(pl?.npcs ?? []).map((m) => [`npc ${m?.id}`, m])]) {
+    for (const k of ['x', 'y', 'facing_deg']) if (!Number.isFinite(n?.[k])) err.push(`placement: ${who} 의 ${k} 가 수가 아니다`);
+    if (typeof n?.id !== 'string' || typeof n?.model !== 'string') err.push(`placement: ${who} 의 id 나 model 이 글자가 아니다`);
+  }
+  if (!Array.isArray(pl?.npcs)) err.push('placement: npcs 가 목록이 아니다');
   for (const k of UI_KEYS) if (typeof uiText?.[k] !== 'string' || !uiText[k]) err.push(`ui_text: ${k} 가 없다`);
   if (!map?.walk || !map?.colliders || !map?.cells || !map?.origin_gdd) err.push('manifest: walk, colliders, cells, origin_gdd 가운데 빠진 것이 있다');
   return err;

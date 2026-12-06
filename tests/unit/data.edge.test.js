@@ -78,3 +78,19 @@ test('대사가 없는 컷 번호나 없는 말하는 이를 가리키면 대화
 test('원과 상자의 틈은 상자 안이면 음수다', () => {
   assert.ok(gapCircleTo({ cx: 0, cy: 0, r: 0.4 }, { shape: 'box', cx: 0, cy: 0, hx: 1, hy: 1, rot_deg: 30 }) < 0);
 });
+
+test('필수 수치가 빠지거나 수가 아니면 형식 오류로 막는다(검수 반영)', () => {
+  const real = () => ({ cfg: R('data/config.json'), dialogue: R('data/dialogue.json'), placement: R('data/placement.json'), uiText: R('data/ui_text.json'), map: R('assets/map/manifest.json') });
+  let d = real();
+  d.cfg.zoom = {};
+  assert.ok(checkAll(d).some((m) => m.includes('zoom.start')));
+  d = real();
+  delete d.placement.npcs.find((n) => n.id === 'citizen_1').x;
+  assert.ok(checkAll(d).some((m) => m.includes('citizen_1') && m.includes('x')));
+  d = real();
+  d.placement.npcs[0].y = '3.3';
+  assert.ok(checkAll(d).some((m) => m.includes(d.placement.npcs[0].id) && m.includes('y')));
+  d = real();
+  delete d.placement.player.x;
+  assert.ok(checkAll(d).some((m) => m.includes('player')));
+});
