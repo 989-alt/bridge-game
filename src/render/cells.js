@@ -38,7 +38,7 @@ uniform sampler2D uColor, uDepth, uLight;
 uniform vec3 uRight, uUp, uFwd, uMoonTo, uCell, uPx; uniform vec2 uEnc, uWindDir;
 uniform float uRefW, uBias, uTime, uGust, uWindPhase, uNear; uniform float uFlick[6]; uniform vec3 uLp[6];
 uniform vec3 uFogCol; uniform vec2 uFogZ, uDarkZ, uParZ, uCamUV, uCrush, uKeepHi, uFarTeal, uFarDark, uParEdge, uNearGate; uniform float uFogMix, uDarkMin, uFarZ, uMipBias;
-uniform vec4 uPar[${PAR}]; uniform vec3 uParCol[${PAR}]; uniform vec2 uParDrift[${PAR}];
+uniform vec4 uPar[${PAR}]; uniform vec3 uParCol[${PAR}]; uniform vec2 uParDrift[${PAR}]; uniform int uParN;
 ${GLSL_NOISE}
 ${GLSL_SHADOW}
 uniform vec4 uAO[${AO_SLOTS}]; uniform float uAOr[${AO_SLOTS}];
@@ -89,6 +89,7 @@ void main(){
   // 다리 아래(par_z 아래)에만 깐다. 직교 카메라라 진짜 시차는 없어서 층마다 다른 이동 배율로 깊이를 흉내 낸다
   { vec2 s = vec2(uCell.x + vUv.x * uCell.z, uCell.y + vUv.y * uCell.z); float below = smoothstep(uParZ.x, uParZ.y, pz);
     for (int i = 0; i < ${PAR}; i++) {
+      if (i >= uParN) break; // 품질 단계의 층 수(T16): low 는 앞 층 하나만 fbm 을 돈다
       vec2 q = (s - (1.0 - uPar[i].x) * uCamUV) * uPar[i].y + uParDrift[i] * uTime;
       float n = fbm(q + uPar[i].w); // w = 층마다 무늬를 어긋내는 offset(config)
       col = mix(col, uParCol[i], below * smoothstep(uParEdge.x, uParEdge.y, n) * uPar[i].z);
@@ -102,13 +103,18 @@ export function cellUniforms(st, mapCam, lp, moonTo, rig) {
   const ab = LOOK.abyss, pa = LOOK.parallax, V2 = (a) => new THREE.Vector2(a[0], a[1]);
   return Object.assign({
     uFogCol: { value: new THREE.Vector3(...ab.fog_col) }, uFogMix: { value: ab.fog_mix }, uFogZ: { value: V2(ab.fog_z) }, uDarkZ: { value: V2(ab.dark_z) }, uDarkMin: { value: ab.dark_min }, uFarZ: { value: ab.far_z }, uCrush: { value: new THREE.Vector2(ab.crush.ref, ab.crush.gamma) }, uMipBias: { value: LOOK.mip_bias ?? 0 }, uKeepHi: { value: V2(ab.keep_hi) }, uFarTeal: { value: V2(ab.far_teal) }, uFarDark: { value: V2(ab.far_dark) }, uNearGate: { value: V2(ab.near_gate) },
-    uParZ: { value: V2(pa.z) }, uParEdge: { value: V2(pa.edge) }, uCamUV: { value: st.camUV },
+    uParZ: { value: V2(pa.z) }, uParEdge: { value: V2(pa.edge) }, uCamUV: { value: st.camUV }, uParN: { value: pa.layers.length },
     uPar: { value: pa.layers.map((l) => new THREE.Vector4(l.k, l.scale, l.alpha, l.offset)) }, uParCol: { value: pa.layers.map((l) => new THREE.Vector3(...l.col)) }, uParDrift: { value: pa.layers.map((l) => V2(l.drift)) },
     uRight: { value: st.RIGHT }, uUp: { value: st.UP }, uFwd: { value: st.FWD }, uRefW: { value: st.refW }, uEnc: { value: new THREE.Vector2(mapCam.near, mapCam.far) },
     uBias: { value: 0.07 }, uTime: { value: 0 }, uGust: { value: 0 }, uFlick: { value: [1, 1, 1, 1, 1, 1] }, uLp: { value: lp }, uMoonTo: { value: moonTo },
     uAO: { value: Array.from({ length: AO_SLOTS }, () => new THREE.Vector4()) }, uAOr: { value: new Array(AO_SLOTS).fill(0.2) },
     uWindDir: { value: new THREE.Vector2(1, 0) }, uWindPhase: { value: 0 },
   }, rig.uniforms);
+}
+
+// 품질 단계(T16): 시차 안개 층을 앞에서부터 parallax_layers 개만 그린다. 셰이더는 다시 만들지 않는다(유니폼 하나).
+export function setCellQuality(U, tier) {
+  U.uParN.value = Math.max(0, Math.min(LOOK.parallax.layers.length, tier.parallax_layers));
 }
 
 // files[id] = { color, depth, light } (three 그림, 먼 조각은 depth·light 가 null). 사각형 도형은 한 개를 나눠 쓴다.

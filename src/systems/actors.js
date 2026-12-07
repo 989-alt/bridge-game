@@ -63,6 +63,8 @@ export default {
   },
   step(dt, ctx) {
     const g = ctx.game, o = ctx.data.map.origin_gdd, w = g.wind, p = g.player, pw = gddToWorld(p.x, p.y, o);
+    const q = ctx.quality && ctx.quality.tier; // 품질 단계의 옷자락 하위 스텝 수(T16). 단계가 바뀐 스텝에 한 번 건다
+    if (q && q !== S.q) { S.q = q; for (const a of S.all) { if (a.garment) a.garment.sub = q.garment_sub; for (const c of a.cloths) c.sub = q.cloth_sub; } }
     S.wind.set(w.vec[0], w.vec[1], w.vec[2]);
     placeActor(S.player, pw.X, pw.Y, p.ang); setSkin(S.player, facingToSkin(p.facingDeg)); setMoveBlend(S.player, p.blend);
     S.npcs.forEach((a, i) => {

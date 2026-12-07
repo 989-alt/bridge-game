@@ -1,5 +1,6 @@
 // 렌더러, 직교 카메라, 후처리(빛 번짐, 가장자리 어둡게, 필름 입자). 시험 장면 main.js:44~45, :68~72, :246~256 을 옮겼다. TDD 1절, 1.1절.
-// 안쪽 해상도는 config.view 이고 화소 비율은 1 이다. setSize(w, h, false) 라 CSS 는 건드리지 않는다(stage.css 가 늘린다).
+// 안쪽 해상도는 config.view × 품질 단계의 scale 이고 화소 비율은 1 이다. setSize(w, h, false) 라 CSS 는 건드리지 않는다(stage.css 가 화면 크기로 늘린다).
+// 품질 단계(T16, config.quality.tiers): scale(안쪽 해상도 배율)·msaa(장면 렌더 타깃 표본 수)는 여기서, 나머지는 각 모듈이 setQuality 로 받는다.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -14,8 +15,8 @@ export const V3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 // world.js 가 이 모듈들에 config 를 넘기지 않으므로 createStage 가 받은 config.view 에서 한 번 꺼내 나눈다.
 export const LOOK = {};
 
-// mapCam = manifest.camera, view = config.view
-export function createStage(canvas, mapCam, view) {
+// mapCam = manifest.camera, view = config.view, tier = config.quality.tiers 의 한 단계
+export function createStage(canvas, mapCam, view, tier) {
   const W = view.width_px, H = view.height_px;
   Object.assign(LOOK, view.look); setFlicker(LOOK.flicker);
   const vg = LOOK.vignette;
@@ -29,7 +30,7 @@ export function createStage(canvas, mapCam, view) {
   const scene = new THREE.Scene();
   scene.add(camera); // 눈안개처럼 카메라에 붙는 물체가 있다
 
-  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: tier.msaa }));
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.50, 0.75, 0.80));
   const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(W, H) }, uVig: { value: new THREE.Vector3(vg.inner, vg.outer, vg.min) } },
@@ -41,8 +42,21 @@ void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 q = (vUv - 0.5) * vec2(1.0,
   composer.addPass(grade); composer.addPass(new OutputPass());
 
   // camUV: 카메라 자리 (cu, cv). 조각 셰이더의 가짜 시차 층이 같은 객체를 유니폼으로 읽는다
-  const st = { renderer, scene, camera, composer, grade, RIGHT, UP, FWD, refW: REF.dot(FWD), W, H, baseViewM: view.base_view_m, pxPerM: 0, vw: 0, vh: 0, cu: 0, cv: 0, camUV: new THREE.Vector2() };
+  // baseW·baseH = config.view(화면 비율과 UI 좌표의 잣대), W·H = 실제 안쪽 해상도(점 크기 pxPerM 의 잣대)
+  const st = { renderer, scene, camera, composer, grade, RIGHT, UP, FWD, refW: REF.dot(FWD), baseW: W, baseH: H, W, H, scale: 1, baseViewM: view.base_view_m, pxPerM: 0, vw: 0, vh: 0, cu: 0, cv: 0, camUV: new THREE.Vector2() };
+  setRenderScale(st, tier);
   return st;
+}
+
+// 품질 단계의 안쪽 해상도와 MSAA 를 건다(처음과 자동 전환 때). 화면에 보이는 크기는 CSS 가 정하므로 그대로다.
+// 표본 수가 바뀌면 렌더 타깃을 버려 다음 그리기에서 새 표본 수로 다시 만들게 한다.
+export function setRenderScale(st, tier) {
+  const w = Math.max(1, Math.round(st.baseW * tier.scale)), h = Math.max(1, Math.round(st.baseH * tier.scale));
+  Object.assign(st, { W: w, H: h, scale: tier.scale });
+  st.renderer.setSize(w, h, false);
+  for (const rt of [st.composer.renderTarget1, st.composer.renderTarget2]) if (rt.samples !== tier.msaa) { rt.samples = tier.msaa; rt.dispose(); }
+  st.composer.setSize(w, h);
+  st.grade.uniforms.uRes.value.set(w, h);
 }
 
 // 카메라를 바닥의 초점(세계 X, Y)과 게임 배율에 맞춘다. 1배는 화면 가로 base_view_m 다(TDD 1.1절).
@@ -51,7 +65,7 @@ void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 q = (vUv - 0.5) * vec2(1.0,
 // (diag-canyon-motion-1 B). 조각 그림은 LinearFilter(밉맵)라 실수 자리에서도 번지거나 이음매가 생기지 않는다. 다섯째 인자는 부르는 쪽(world.js) 호환으로 받기만 한다.
 export function placeCamera(st, X, Y, zoom) {
   const { camera, RIGHT, UP, FWD } = st;
-  st.vw = st.baseViewM / zoom; st.vh = (st.vw * st.H) / st.W; st.pxPerM = st.W / st.vw;
+  st.vw = st.baseViewM / zoom; st.vh = (st.vw * st.baseH) / st.baseW; st.pxPerM = st.W / st.vw;
   camera.left = -st.vw / 2; camera.right = st.vw / 2; camera.top = st.vh / 2; camera.bottom = -st.vh / 2; camera.updateProjectionMatrix();
   st.cu = RIGHT.x * X + RIGHT.y * Y;
   st.cv = UP.x * X + UP.y * Y;

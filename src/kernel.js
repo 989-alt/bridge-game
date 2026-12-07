@@ -1,13 +1,18 @@
 // 핵. 오류를 세고, 시스템을 목록 순서대로 불러와 돌리고, 루프를 재생 도구(?qa=1)나 화면 주사율에 맡기고, 노드를 모아 내놓는다. TDD 2.3절.
 //   boot({ systems: [input, data, ...] })
-// 시스템은 name 과 boot·loading·load·init·warm·reset·step·render·state·perf 가운데 필요한 것만 가진 객체다.
+// 시스템은 name 과 boot·loading·load·init·warm·reset·step·render·frame·state·perf 가운데 필요한 것만 가진 객체다.
+// frame(ctx, info)(T16): 화면 주사율 루프에서만, 그리기가 끝난 뒤 프레임마다 부른다. info = { ms: 실제 프레임 간격, cpuMs: step+render 에 든 시간, steps, dropped }.
+//   품질 자동 측정과 ?fps=1 표시가 쓴다. 재생 도구(?qa=1)에서는 부르지 않는다(고정 스텝이라 실제 시간이 아니다).
 // loader: json·bin·image·texture·glb(url) → 약속. 끝난 개수와 전체 개수를 세어 진행률을 낸다. 받지 못하면 오류로 세고 실패를 던진다.
 import { REVISION, TextureLoader } from 'three';
 import { QA } from './qa-bridge.js';
 import { INPUT_MAP } from './logic/input.js';
 import { mergeNodes } from './logic/nodes.js';
+import { planSteps } from './logic/substep.js';
 
-const MAX_DT = 0.05; // 화면 주사율 루프의 dt 상한(TDD 2.3절 4번, 시험 장면 main.js:343)
+// 실제 간격 dt 는 자르지 않고 config.loop 대로 하위 스텝 여러 번으로 나눠 돌린다(T16, logic/substep.js). 예전의 dt 상한 0.05 는 20 fps 아래에서 게임 시간을 늦췄다.
+// config 를 읽지 않는 단계 쪽(데이터 시스템이 없는 dev_01)만 예전 그대로 0.05 초에서 자른 한 스텝이다(TDD 2.3절 4번).
+const NO_CFG_LOOP = { sub_dt: 0.05, max_sub: 1, eps: 0 };
 
 function makeLoader(onRatio) {
   let total = 0, done = 0;
@@ -87,8 +92,22 @@ export function boot({ systems }) {
     loop();
   }
 
-  const step = (dt) => { if (ready) call('step', dt, ctx); };
+  // 한 프레임의 로직: dt 를 하위 스텝 n 개(크기 h)로 나눠 시스템 step 을 n 번 부른다. dt ≤ sub_dt(재생 도구의 1/60 포함)면 예전처럼 한 번이다.
+  // 첫 프레임 dt = 0 은 예전처럼 step(0) 을 한 번 부른다.
+  // 하위 스텝 하나의 CPU 시간은 이동 평균(stepCost)으로 재어 planSteps 에 넘긴다 — 로직이 프레임 예산(loop.budget_ms)을 넘으면 하위 스텝 수를 줄인다.
+  let stepCost = 0;
+  const step = (dt) => {
+    if (!ready) return null;
+    const p = planSteps(dt, ctx.cfg?.loop ?? NO_CFG_LOOP, stepCost);
+    if (p.n === 0) { call('step', 0, ctx); return p; }
+    const t0 = performance.now();
+    for (let i = 0; i < p.n; i++) call('step', p.h, ctx);
+    const per = (performance.now() - t0) / p.n;
+    stepCost = stepCost ? stepCost * 0.8 + per * 0.2 : per;
+    return p;
+  };
   const render = () => { if (ready) call('render', ctx); };
+  ctx.loopFns = { step, render }; // 측정용(?fps=1 의 window.__bridge 가 그리기만 따로 돌려 잰다)
   // 5. 노드는 핵의 app 노드 위에 시스템들의 state 를 목록 순서대로 깊게 합친 것이다.
   const state = () => ({
     scene: ctx.game.screen,
@@ -109,10 +128,12 @@ export function boot({ systems }) {
     let last;
     const frame = (now) => {
       requestAnimationFrame(frame);
-      const dt = last === undefined ? 0 : Math.min(MAX_DT, (now - last) / 1000);
+      const ms = last === undefined ? 0 : now - last;
       last = now;
-      step(dt);
+      const c0 = performance.now();
+      const p = step(ms / 1000);
       render();
+      if (ready) call('frame', ctx, { ms, cpuMs: performance.now() - c0, steps: p ? p.n : 0, dropped: p ? p.dropped : 0 });
     };
     requestAnimationFrame(frame);
   }

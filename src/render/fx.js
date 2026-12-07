@@ -46,7 +46,7 @@ export function createFx(scene, camera, lp, pits) {
     const u = { uFocus: { value: new THREE.Vector3() }, uBox: { value: box }, uWindOff: { value: new THREE.Vector3() }, uTime: { value: 0 }, uPx: { value: 1 }, uStreak: { value: 0 }, uGust: { value: 0 }, uBandDir: { value: new THREE.Vector2(1, 0) }, uBandPhase: { value: 0 },
       uAng: { value: 0 }, uFirePos: { value: lp }, uFireI: { value: fireI }, uSize: { value: new THREE.Vector2(sizeMin, sizeMax) }, uAlpha: { value: alpha }, uSpeed: { value: speedMul }, uSoft: { value: soft }, uChar: { value: new THREE.Vector3() }, uZk: { value: 1 } };
     const m = new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: THREE.NormalBlending, vertexShader: POINT_VERT_SNOW, fragmentShader: POINT_FRAG_SNOW });
-    const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 20; scene.add(pts); return { pts, u };
+    const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 20; scene.add(pts); return { pts, u, count };
   }
   // 눈 겹(config.view.look.snow.layers, T14): 작은 눈 수·알파·빠르기를 줄이고 큰 눈송이는 거의 뺐다(화면 전체가 흐르는 자극을 줄인다). 수가 0 인 겹은 만들지 않는다
   const SNOW = LOOK.snow.layers.filter((l) => l.count > 0).map((l) => snowLayer(l.count, l.size[0], l.size[1], l.alpha, l.speed, l.soft));
@@ -105,6 +105,11 @@ void main(){ vec2 p = uOff + (vUv - 0.5) * 2.0 * uHalf; float al = dot(p, uDir),
   haze.position.set(0, 0, -(camera.near + 1)); haze.frustumCulled = false; haze.renderOrder = 30; camera.add(haze);
 
   return { SNOW, box, fireI, fireU, pitFlick, pits, hazeU, haze, fire, hazePhase: 0, snowOff: [0, 0], snowPhase: 0 };
+}
+
+// 품질 단계(T16): 눈 겹마다 앞에서부터 count × snow 개만 그린다(씨앗이 고른 난수라 앞쪽 일부도 고르게 퍼져 있다). 도형은 다시 만들지 않는다.
+export function setFxQuality(fx, tier) {
+  for (const s of fx.SNOW) s.pts.geometry.setDrawRange(0, Math.max(1, Math.round(s.count * Math.min(1, tier.snow))));
 }
 
 // 스텝마다: 눈이 밀린 거리·눈 띠 위상·눈안개 위상을 dt 로 쌓는다. 화면에서 본 바람의 방향과 빠르기는 시험 main.js:326 식이다.

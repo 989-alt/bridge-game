@@ -7,7 +7,7 @@ const DMAX = 0.28;                                                  // 끝단이
 export class Garment {
   constructor(skinned, opt = {}) {
     const g = skinned.geometry, P = g.attributes.position, N = g.attributes.normal, L = g.attributes._loose, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, idx = g.index.array;
-    this.skinned = skinned; this.sk = skinned.skeleton; this.ok = !!L; if (!L) return;
+    this.skinned = skinned; this.sk = skinned.skeleton; this.ok = !!L; this.sub = 2; if (!L) return;   // sub: 한 스텝의 하위 스텝 수. 품질 단계(T16, config garment_sub)가 바꾼다
     this.kWind = opt.wind ?? 1.0;
     // 같은 자리에 겹친 렌더 정점(UV 이음매)을 한 점으로 묶는다 — 따로 놀면 이음매가 벌어진다
     const key = i => `${Math.round(P.getX(i) * 2e4)},${Math.round(P.getY(i) * 2e4)},${Math.round(P.getZ(i) * 2e4)}`;
@@ -44,7 +44,7 @@ export class Garment {
     if (!this.ok) return; this.sk.update(); this.targets();
     const { n, x, p, tg, tn, loose, cons, nc } = this;
     if (!this.started) { x.set(tg); p.set(tg); this.started = true; }
-    const SUB = 2, h = Math.min(dt, 1 / 30) / SUB, h2 = h * h, ws = Math.hypot(wind.x, wind.y) || 1e-6, wx = wind.x / ws, wy = wind.y / ws, kw = this.kWind;
+    const SUB = this.sub, h = Math.min(dt, 1 / 30) / SUB, h2 = h * h, ws = Math.hypot(wind.x, wind.y) || 1e-6, wx = wind.x / ws, wy = wind.y / ws, kw = this.kWind;
     const run = dt > 0 && Number.isFinite(dt);                     // 첫 프레임 dt=0·NaN·음수면 풀지 않고 제자리(h=0 이면 (x-p)/h 가 0/0)
     for (let s = 0; run && s < SUB; s++) {
       const tt = t + s * h;

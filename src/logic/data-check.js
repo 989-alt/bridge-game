@@ -1,5 +1,6 @@
 // 데이터 검사(순수). 데이터 네 개와 manifest.json 의 형식과 규칙을 보고 오류 문장의 목록을 낸다. 빈 목록이 통과다. TDD 4.2~4.4절.
 // 기하는 전부 GDD 좌표다. manifest 의 충돌체는 세계 좌표라서 origin_gdd 를 더해 쓴다.
+import { checkQuality } from './quality.js';
 
 // 틈 규칙 [안] TDD 4.3절: 전령 몸 폭(2 × player_r)보다 좁거나, 거기에 여유를 더한 값 이상이다.
 export const GAP_SLACK = 0.3;
@@ -9,6 +10,7 @@ const CFG_NUMS = {
   view: ['width_px', 'height_px', 'base_view_m'], zoom: ['min', 'max', 'start', 'wheel_k', 'follow'], camera: ['follow'],
   move: ['walk', 'run', 'accel', 'turn', 'blocked_damp', 'stop_eps', 'player_r', 'npc_r'], interact: ['on_m', 'off_m', 'turn_s', 'cooldown_s'],
   dialogue: ['fade_out_s', 'fade_in_s', 'line_in_s', 'lock_s', 'cut_cross_s', 'cut_grow', 'skip_hold_s'], hint: ['more_s'], watch: ['window_steps', 'pose_eps', 'cloth_eps_m'],
+  loop: ['sub_dt', 'max_sub', 'eps', 'budget_ms'], // T16: 화면 주사율 루프의 하위 스텝(logic/substep.js)
 };
 const EPS = 1e-9;
 
@@ -106,6 +108,7 @@ export function checkFormat({ cfg, uiText, placement, dialogue, map }) {
   for (const [name, d] of Object.entries({ config: cfg, ui_text: uiText, placement, dialogue })) if (d?.version !== 1) err.push(`${name}: version 이 1 이 아니다`);
   for (const [k, keys] of Object.entries(CFG_NUMS)) for (const v of keys) if (!Number.isFinite(cfg?.[k]?.[v])) err.push(`config: ${k}.${v} 가 수가 아니다`);
   if (!cfg?.fonts) err.push('config: fonts 가 없다');
+  err.push(...checkQuality(cfg?.quality)); // T16: 품질 단계(logic/quality.js)
   const pl = placement;
   for (const [who, n] of [['player', pl?.player], ...(Array.isArray(pl?.npcs) ? pl.npcs : []).map((m) => [`npc ${m?.id}`, m])]) {
     for (const k of ['x', 'y', 'facing_deg']) if (!Number.isFinite(n?.[k])) err.push(`placement: ${who} 의 ${k} 가 수가 아니다`);

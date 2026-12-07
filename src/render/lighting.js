@@ -72,9 +72,10 @@ void main(){
 }`;
 
 export class ShadowRig {
-  constructor(lightPos, moonTo, radii) {
-    this.lp = lightPos; this.moonTo = moonTo.clone().normalize();
-    this.atlas = new THREE.WebGLRenderTarget(SH_TILE * 4, SH_TILE * 2, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true });
+  // tile = 빛 하나의 그림자 지도 한 변(화소). 품질 단계(T16)가 정한다. 없으면 SH_TILE
+  constructor(lightPos, moonTo, radii, tile = SH_TILE) {
+    this.lp = lightPos; this.moonTo = moonTo.clone().normalize(); this.tile = tile;
+    this.atlas = new THREE.WebGLRenderTarget(tile * 4, tile * 2, { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true });
     this.atlas.scissorTest = true;
     this.cams = lightPos.map(() => new THREE.PerspectiveCamera(60, 1, 0.15, SH_RANGE)); this.cams.push(new THREE.OrthographicCamera(-4, 4, 4, -4, 0.5, SH_RANGE));
     for (const c of this.cams) c.layers.set(1);
@@ -84,6 +85,11 @@ export class ShadowRig {
       uShP: { value: lightPos.map((p, i) => new THREE.Vector4(p.x, p.y, p.z, radii[i])).concat([new THREE.Vector4(0, 0, 0, radii[N_LIGHT - 1])]) },
       uShS: { value: Array.from({ length: N_LIGHT }, () => new THREE.Vector2(1, 0)) }, uShDir: { value: this.moonTo.clone().negate() } };
     this.white = new THREE.Color(1, 1, 1); this.old = new THREE.Color(); this.tmp = new THREE.Vector3(); this.m = new THREE.Matrix4();
+  }
+  // 품질 단계가 바뀔 때(T16). 셰이더는 그림 안 비율(uv)로 읽으므로 크기만 바꾼다
+  setTile(tile) {
+    if (tile === this.tile) return;
+    this.tile = tile; this.atlas.setSize(tile * 4, tile * 2);
   }
   // 활성 광원이 바뀌면 lightPos(같은 Vector3 들)를 고친 뒤 부른다. 그림자의 빛 자리를 따라 옮긴다(TDD 3.1절).
   moveLights() {
@@ -116,7 +122,7 @@ export class ShadowRig {
     renderer.setClearColor(this.white, 1); scene.overrideMaterial = this.mat;
     for (let i = 0; i < N_LIGHT; i++) {
       if (U.uShS.value[i].y < 0.5) continue;
-      const x = (i % 4) * SH_TILE, y = Math.floor(i / 4) * SH_TILE; this.atlas.viewport.set(x, y, SH_TILE, SH_TILE); this.atlas.scissor.set(x, y, SH_TILE, SH_TILE);
+      const T = this.tile, x = (i % 4) * T, y = Math.floor(i / 4) * T; this.atlas.viewport.set(x, y, T, T); this.atlas.scissor.set(x, y, T, T);
       if (i < N_LIGHT - 1) this.mat.uniforms.uL.value.set(this.lp[i].x, this.lp[i].y, this.lp[i].z, 0);
       else { const d = U.uShDir.value; this.mat.uniforms.uL.value.set(d.x, d.y, d.z, 1); this.mat.uniforms.uO.value.copy(this.cams[i].position); }
       renderer.setRenderTarget(this.atlas); renderer.clear(); renderer.render(scene, this.cams[i]);

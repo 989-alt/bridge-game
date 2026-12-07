@@ -28,6 +28,7 @@ export class Cloth {
     g.setAttribute('position', this.posAttr); g.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(data.uv), 2)); g.setIndex(new THREE.BufferAttribute(this.idx, 1));
     this.mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map, side: THREE.DoubleSide, roughness: 0.9, metalness: 0 })); this.mesh.frustumCulled = false;
     this.m = new THREE.Matrix4(); this.started = false;
+    this.sub = 4;                                                  // 한 스텝의 하위 스텝 수. 품질 단계(T16, config cloth_sub)가 바꾼다
   }
   targets() {                                                      // 뼈를 따라간 자리(세계 좌표)
     const { n, rest, tg, bones, sk, skinned, m } = this; tg.fill(0);
@@ -41,7 +42,7 @@ export class Cloth {
     const { n, x, p, tg, tg0, pin, acc, cons, nc, idx, caps } = this; tg0.set(tg); this.targets();
     if (!this.started) { x.set(tg); p.set(tg); tg0.set(tg); this.started = true; }
     for (const c of caps) { c.pa.setFromMatrixPosition(c.a.matrixWorld); c.pb.setFromMatrixPosition(c.b.matrixWorld); }
-    const SUB = 4, h = Math.min(dt, 1 / 30) / SUB, damp = 0.988, K = 2.4;
+    const SUB = this.sub, h = Math.min(dt, 1 / 30) / SUB, damp = 0.988, K = 2.4;
     const run = dt > 0 && Number.isFinite(dt);                     // 첫 프레임 dt=0·NaN·음수면 시간이 안 흐른 것: 풀지 않고 제자리(h=0 이면 (x-p)/(3h) 가 0/0)
     for (let s = 0; run && s < SUB; s++) {
       const f = (s + 1) / SUB;
