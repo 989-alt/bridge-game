@@ -1,73 +1,126 @@
-/* 대화 화면 요소: 아래 띠의 이름과 대사, 넘김 장식, Q 건너뛰기, 검은 막, 끝 화면 글. GDD 6.4절, 8절. 크기는 calc(<화소> * var(--px)), --px 는 stage.css.
-   값의 출처: tokens.json palette(ui.accent·ui.text·ui.text.dim·ui.letterbox), type.scale(dialogue.name·dialogue.line·dialogue.skip·end.title·end.restart),
-   canvas.cut_bars.bottom(0.14 × 941 = 132 화소, 컷 그림 아래의 검은 띠), 장식 높이 18(에셋목록.md UI4). 글꼴 변수 --serif·--sans 는 hud.css 의 #ui.
-   CSS 는 JSON 을 읽지 못해 여기 옮겨 적는다. */
-#ui {
-  --ui-accent: #f09a3a;
-}
+/* 대화 화면 요소: 아래에서 피어오르는 연기 띠(smoke_band) 위의 이름 → 장식선(filigree_line) → 대사, 오른쪽 넘김 불씨(ember_arrow),
+   오른쪽 아래 키 안내와 Q 누르기 고리(hold_ring), 검은 막, 끝 화면. GDD 6.4절, 8절. 승인 시안 ui-A-dialogue-v2.png 의 자리를 안쪽 해상도 화소로 옮겼다.
+   색·글꼴·글자 크기 변수는 hud.css 의 #ui 한 곳에 있다. 컷 그림 아래에 구운 검은 띠(약 100화소)는 연기 띠의 짙은 아랫부분이 덮는다. */
 
-/* 아래 띠: 가운데에 이름 한 줄과 대사 두 줄까지 */
-#dlg {
+/* 연기 띠: 화면 아래 전체 폭. 원본에서 위로 높게 퍼진 부분은 잘라 냈다(assets/ui/smoke_band.png = 원본 행 300 부터) */
+#dlg-smoke {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: calc(132 * var(--px));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: calc(4 * var(--px));
 }
 
+#dlg-smoke img {
+  width: 100%;
+  height: calc(420 * var(--px));
+}
+
+/* 이름·장식선·대사: 왼쪽 아래. 아래 끝을 고정해 대사가 두 줄이면 위로 자란다 */
+#dlg {
+  position: absolute;
+  left: calc(128 * var(--px));
+  bottom: calc(66 * var(--px));
+  width: calc(1340 * var(--px));
+}
+
+/* 이름은 연기 띠 왼쪽의 주황 불빛 위에 놓인다. 바탕이 밝은 컷(수비대장 C4·C5)에서도 읽히게 밝은 호박색(--ui-name)에 글자 둘레를 짙은 그늘(--halo)로 감싼다 */
 #dlg .name {
-  font: calc(26 * var(--px)) var(--sans);
-  color: var(--ui-accent);
+  font: 700 var(--fs-name) / 1.2 var(--serif);
+  letter-spacing: 0.14em;
+  color: var(--ui-name);
+  text-shadow: var(--halo);
+}
+
+#dlg .rule {
+  width: calc(580 * var(--px));
+  margin: calc(2 * var(--px)) 0 calc(8 * var(--px)) calc(-30 * var(--px));
 }
 
 #dlg .line {
-  max-width: calc(1400 * var(--px));
-  font: calc(34 * var(--px)) / 1.3 var(--sans);
-  text-align: center;
+  font: 600 var(--fs-line) / 1.45 var(--serif);
+  letter-spacing: 0.01em;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
 
-/* 넘김 장식: 줄 끝에 붙는다 */
-#dlg .line img {
-  display: inline;
-  height: calc(18 * var(--px));
-  margin-left: calc(10 * var(--px));
-  vertical-align: middle;
+/* 넘김 표시: 오른쪽 가운데에 고정, 천천히 숨쉬듯 밝아졌다 어두워진다 */
+#dlg-next {
+  position: absolute;
+  right: calc(78 * var(--px));
+  bottom: calc(96 * var(--px));
 }
 
+#dlg-next img {
+  width: calc(36 * var(--px));
+  animation: dlg-breathe 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes dlg-breathe {
+  from { opacity: 0.45; filter: brightness(0.8); }
+  to { opacity: 1; filter: brightness(1.25); }
+}
+
+/* 키 안내: 오른쪽 아래 */
 #dlg-skip {
   position: absolute;
-  right: calc(40 * var(--px));
-  bottom: calc(16 * var(--px));
-  font: calc(18 * var(--px)) var(--sans);
-  color: var(--ui-text-dim);
+  right: calc(46 * var(--px));
+  bottom: calc(22 * var(--px));
+  color: var(--ui-text-soft);
 }
 
-/* 끝 화면: 어둡게 한 닫는 컷 위 가운데 */
+/* Q 누르기 고리: Q 키캡을 둘러싼다. 진행(--hold 0~1)만큼 시계 방향으로 드러난다 — 가림막은 그림을 가리는 데만 쓴다(그림을 대신하지 않는다) */
+#dlg-skip .hold {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 165%;
+  height: 165%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  -webkit-mask-image: conic-gradient(#000 calc(var(--hold, 0) * 1turn), transparent 0);
+  mask-image: conic-gradient(#000 calc(var(--hold, 0) * 1turn), transparent 0);
+}
+
+#dlg-skip .hold.on {
+  opacity: 1;
+}
+
+/* 끝 화면: 어둡게 한 닫는 컷 위쪽 하늘에, 위아래 장식선 사이. "처음부터 다시" 는 아래 검은 띠 안. 전령(가운데, 화면 높이 380~740)과 화로(오른쪽)를 피한다 */
 #dlg-end {
   position: absolute;
   inset: 0;
+}
+
+#dlg-end .head {
+  position: absolute;
+  left: 50%;
+  top: calc(40 * var(--px));
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: calc(28 * var(--px));
+  gap: calc(6 * var(--px));
+  transform: translateX(-50%);
+}
+
+#dlg-end .divider {
+  width: calc(420 * var(--px));
 }
 
 #dlg-end .title {
-  font: calc(44 * var(--px)) var(--serif);
+  font: 700 var(--fs-end) / 1.2 var(--serif);
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  color: var(--ui-title);
+  white-space: nowrap;
 }
 
 #dlg-end .restart {
-  font: calc(24 * var(--px)) var(--sans);
+  position: absolute;
+  left: 50%;
+  bottom: calc(30 * var(--px));
+  transform: translateX(-50%);
 }
 
 /* 어두워짐과 밝아짐: 모든 화면 요소 위의 검은 막. 짙기는 시스템이 opacity 로 쓴다 */

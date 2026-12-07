@@ -3,12 +3,12 @@
 
 // 틈 규칙 [안] TDD 4.3절: 전령 몸 폭(2 × player_r)보다 좁거나, 거기에 여유를 더한 값 이상이다.
 export const GAP_SLACK = 0.3;
-const UI_KEYS = ['loading', 'title', 'tagline', 'press_any', 'hint_move', 'hint_more', 'talk_marker', 'goal_escort', 'goal_guard', 'skip', 'end_title', 'end_restart'];
-// config 에서 수여야 하는 값(TDD 4.1절). fonts 는 이름이나 null 이라 따로 본다.
+const UI_KEYS = ['loading', 'title', 'tagline', 'press_any', 'hint_move', 'hint_more', 'talk_marker', 'goal_head', 'goal_escort', 'goal_guard', 'skip', 'end_title', 'end_restart'];
+// config 에서 수여야 하는 값(TDD 4.1절). fonts 는 글꼴 목록(가족마다 [{url, weight}])이라 따로 본다.
 const CFG_NUMS = {
   view: ['width_px', 'height_px', 'base_view_m'], zoom: ['min', 'max', 'start', 'wheel_k', 'follow'], camera: ['follow'],
   move: ['walk', 'run', 'accel', 'turn', 'blocked_damp', 'stop_eps', 'player_r', 'npc_r'], interact: ['on_m', 'off_m', 'turn_s', 'cooldown_s'],
-  dialogue: ['fade_out_s', 'fade_in_s', 'line_in_s', 'lock_s', 'cut_cross_s', 'cut_grow'], hint: ['more_s'], watch: ['window_steps', 'pose_eps', 'cloth_eps_m'],
+  dialogue: ['fade_out_s', 'fade_in_s', 'line_in_s', 'lock_s', 'cut_cross_s', 'cut_grow', 'skip_hold_s'], hint: ['more_s'], watch: ['window_steps', 'pose_eps', 'cloth_eps_m'],
 };
 const EPS = 1e-9;
 

@@ -26,6 +26,7 @@ function sync(ctx) {
     text: line ? line.text : null,
     alpha: d ? Math.min(1, d.standT / c.line_in_s) : 0,
     next: !!d && d.phase === 'show' && d.standT >= c.lock_s,
+    hold: f ? f.skipHold || 0 : 0, // Q 길게 누르기의 진행(흐름 시스템이 센다)
     end,
     fade: f ? f.fade : 0,
   });

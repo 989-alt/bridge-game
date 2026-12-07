@@ -91,13 +91,16 @@ function fakeEl(tag) {
   return e;
 }
 async function startHud() {
-  globalThis.document = { getElementById: () => fakeEl('div'), createElement: fakeEl };
+  const faces = [];
+  globalThis.document = { getElementById: () => fakeEl('div'), createElement: fakeEl, fonts: { add: (f) => faces.push(f) } };
+  globalThis.FontFace = class { constructor(family, src, d) { Object.assign(this, { family, src, weight: d.weight }); } async load() { return this; } }; // 글꼴 싣기(T15)
   globalThis.fetch = async () => ({ json: async () => read('../../data/ui_text.json') });
   const ctx = { cfg, data: { uiText: read('../../data/ui_text.json'), placement, map }, game: { screen: 'play', lock: { move: false }, player: { x: 60, y: 0, moving: false }, npcs: placement.npcs.map((n) => ({ ...n, talk: n.talk ?? null })), view: { x: 60, y: 0, zoom: 1 }, flow: { talked: { escort_captain: false, guard_captain: false } } } };
   hud.boot(ctx);
   await hud.load(ctx, { image: async () => {}, json: async () => ({ height_m: 1.75 }) });
   hud.init(ctx);
   hud.reset(ctx);
+  ctx.faces = faces;
   return ctx;
 }
 const tick = (ctx, sec, moving) => { ctx.game.player.moving = moving; for (let i = 0; i < Math.round(sec / DT); i++) hud.step(DT, ctx); };
@@ -126,4 +129,11 @@ test('시스템: 말 걸기 표시는 걷는 화면의 잠금 없는 때 대상 
   assert.equal(hud.state(ctx).interact.marker, false);
   g.lock.move = false; g.screen = 'dialogue'; hud.step(DT, ctx);
   assert.equal(hud.state(ctx).interact.marker, false);
+});
+
+test('시스템: 글꼴은 제목 전(load)에 가족·굵기별로 세 벌 실린다(bridge-serif 600·700, bridge-sans 500)', async () => {
+  const ctx = await startHud();
+  assert.deepEqual(ctx.faces.map((f) => `${f.family} ${f.weight} ${f.src}`).sort(), [
+    'bridge-sans 500 url(assets/fonts/bridge-sans-medium.woff2)', 'bridge-serif 600 url(assets/fonts/bridge-serif-semibold.woff2)', 'bridge-serif 700 url(assets/fonts/bridge-serif-bold.woff2)',
+  ]);
 });

@@ -36,7 +36,8 @@ test('말 걸기 표시는 대상의 발밑에서 키만큼 위, 같은 가로 �
 });
 
 test('글꼴이 null 이면 읽을 것이 없고, 있으면 그것만 읽는다', () => {
-  assert.deepEqual(fontsToLoad(cfg.fonts), []);
+  // config 는 가족마다 굵기별 파일 목록이다(T15): serif = 마루 부리 SemiBold·Bold, sans = Pretendard Medium
+  assert.deepEqual(fontsToLoad(cfg.fonts).map((f) => [f.family, f.url.map((u) => u.weight)]), [['bridge-serif', [600, 700]], ['bridge-sans', [500]]]);
   assert.deepEqual(fontsToLoad({ serif: 'assets/fonts/a.woff2', sans: null }), [{ key: 'serif', family: 'bridge-serif', url: 'assets/fonts/a.woff2' }]);
   assert.deepEqual(fontsToLoad(undefined), []);
 });

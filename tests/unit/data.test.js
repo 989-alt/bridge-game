@@ -58,8 +58,8 @@ test('GDD 가 좌표를 정한 인물은 옮기지 않았다', () => {
   for (const n of placement.npcs.filter((m) => m.id.startsWith('resident'))) assert.ok(n.x >= 107.5 && n.x <= 109.3);
 });
 
-test('화면 글 12개가 모두 있고 config 의 이동 값이 TDD 4.1절과 같다', () => {
+test('화면 글 13개(T15 에 목표 머리글 goal_head 추가)가 모두 있고 config 의 이동 값이 TDD 4.1절과 같다', () => {
   const { uiText, cfg } = load();
-  assert.equal(Object.keys(uiText).filter((k) => k !== 'version').length, 12);
+  assert.equal(Object.keys(uiText).filter((k) => k !== 'version').length, 13);
   assert.deepEqual([cfg.move.player_r, cfg.move.npc_r, cfg.interact.on_m, cfg.interact.off_m], [0.3, 0.4, 2.0, 2.4]);
 });

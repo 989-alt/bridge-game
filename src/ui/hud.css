@@ -1,14 +1,39 @@
-/* 걷는 화면 위의 화면 요소: 불러오기, 제목, 조작 안내, 말 걸기 표시, 목표 두 줄. GDD 8절. 크기는 calc(<화소> * var(--px)), --px 는 stage.css.
-   값의 출처: tokens.json palette(ui.*), type.scale(loading·title.*·hint·marker·goal), type.family.*.stack, 그림 크기는 에셋목록.md UI1~UI4(화면에서 제목 900, 명판 높이 44, 말풍선 28, 장식 18).
-   CSS 는 JSON 을 읽지 못해 여기 옮겨 적는다. */
+/* 걷는 화면 위의 화면 요소: 불러오기, 제목, 조작 안내, 말 걸기 표시, 목표 패널, 키캡. GDD 8절. 크기는 calc(<화소> * var(--px)), --px 는 stage.css.
+   UI 의 색·글꼴·크기 숫자는 이 #ui 한 곳에 모은다(dialogue.css 도 여기 변수를 쓴다). 값의 출처: tokens.json palette(ui.*), type(family·scale·min_screen_px).
+   글자 크기는 max(<실제 화면 최소>, calc(<안쪽 해상도 화소> * var(--px))) 꼴이다: 1280×720 창에서도 대사 20px·작은 안내 15px 밑으로 내려가지 않는다.
+   그림은 전부 Sol 부품(assets/ui). CSS 도형·그라데이션으로 그림을 대신하지 않는다(글자 그림자·투명도만 쓴다). CSS 는 JSON 을 읽지 못해 여기 옮겨 적는다. */
 #ui {
+  /* 색: tokens.json palette */
   --ui-panel: #0c1418;
   --ui-text: #f2f4fa;
-  --ui-text-dim: #8e96a3;
-  --serif: AppleMyungjo, 'Nanum Myeongjo', Batang, serif;
-  --sans: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --ui-text-soft: #d9dde6;
+  --ui-accent: #f09a3a;
+  --ui-name: #ffc978; /* 말하는 이의 이름. --ui-accent 보다 밝게: 연기 띠의 주황 불빛 위에서도 큰 글자 3:1 을 넘긴다(T15 실측) */
+  --ui-title: #d8b36a;
+  --ui-key: #e9e4d6;
+  --ui-ink: #2e2116;
+  --ui-ink-done: #6b5540;
+  /* 글꼴: 마루 부리(bridge-serif, SemiBold 600·Bold 700) = 대사·이름·제목·목표, Pretendard(bridge-sans, Medium 500) = 키·작은 안내. 못 읽으면 시스템 글꼴 */
+  --serif: bridge-serif, AppleMyungjo, 'Nanum Myeongjo', Batang, serif;
+  --sans: bridge-sans, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  /* 크기: tokens.json type.scale(px 는 안쪽 해상도 기준), 앞의 px 는 type.min_screen_px */
+  --fs-line: max(20px, calc(34 * var(--px)));
+  --fs-name: max(20px, calc(34 * var(--px)));
+  --fs-small: max(15px, calc(20 * var(--px)));
+  --fs-key: max(15px, calc(19 * var(--px)));
+  --fs-goal: max(15px, calc(20 * var(--px)));
+  --fs-goal-head: max(15px, calc(22 * var(--px)));
+  --fs-tagline: max(17px, calc(26 * var(--px)));
+  --fs-press: max(15px, calc(22 * var(--px)));
+  --fs-end: max(28px, calc(52 * var(--px)));
+  --fs-loading: max(15px, calc(24 * var(--px)));
+  --key-h: max(26px, calc(38 * var(--px)));
+  --key-h-sm: max(22px, calc(30 * var(--px)));
+  --shadow: 0 calc(1 * var(--px)) calc(3 * var(--px)) var(--ui-panel), 0 0 calc(10 * var(--px)) var(--ui-panel);
+  --halo: 0 0 calc(2 * var(--px)) var(--ui-panel), 0 0 calc(2 * var(--px)) var(--ui-panel), 0 0 calc(5 * var(--px)) var(--ui-panel), 0 0 calc(10 * var(--px)) var(--ui-panel);
   color: var(--ui-text);
-  text-shadow: 0 calc(1 * var(--px)) calc(4 * var(--px)) var(--ui-panel);
+  text-shadow: var(--shadow);
+  font-synthesis: none;
 }
 
 #ui [hidden] {
@@ -18,6 +43,54 @@
 #ui img {
   display: block;
   user-select: none;
+}
+
+/* 키캡: 한 글자 = keycap.png(정사각), 두 글자 이상 = keycap_wide.png 를 양끝은 그대로 두고 가운데만 늘린다(원본 448×100, 끝 44) */
+#ui .keys {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--px));
+  white-space: nowrap;
+  font: 500 var(--fs-small) var(--sans);
+}
+
+#ui .keys .sep {
+  margin: 0 calc(10 * var(--px));
+  opacity: 0.7;
+}
+
+#ui kbd.key {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--key-h);
+  height: var(--key-h);
+  padding-bottom: calc(3 * var(--px)); /* 키캡 그림은 옆면이 아래로 보여 윗면이 조금 위에 있다 */
+  background: url(../../assets/ui/keycap.png) center / 100% 100% no-repeat;
+  font: 500 var(--fs-key) var(--sans);
+  color: var(--ui-key);
+  text-shadow: 0 calc(1 * var(--px)) calc(2 * var(--px)) #000;
+}
+
+#ui kbd.key.wide {
+  background: none;
+  border-style: solid;
+  border-width: 0 calc(16 * var(--px));
+  border-image: url(../../assets/ui/keycap_wide.png) 0 44 fill / 0 calc(16 * var(--px)) stretch;
+  padding: 0 calc(4 * var(--px)) calc(3 * var(--px));
+}
+
+/* 연기 깔개(smoke_patch): 글자 묶음 뒤에 크게 깐다. 가운데 주황 빛이 튀지 않게 조금 흐리게 둔다 */
+#ui .smoke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: calc(100% + 220 * var(--px));
+  height: calc(100% + 110 * var(--px));
+  transform: translate(-50%, -50%);
 }
 
 /* 불러오기: 검은 화면에 글자와 백분율 */
@@ -31,93 +104,175 @@
   justify-content: center;
   gap: calc(10 * var(--px));
   background: var(--letterbox);
-  font: calc(24 * var(--px)) var(--sans);
+  font: 500 var(--fs-loading) var(--sans);
 }
 
-/* 제목: 뒤에 실제 장면이 보인다 */
+/* 제목: 뒤에 실제 장면이 보인다. 제목 묶음은 오른쪽 위 협곡 쪽에, 위아래 장식선 사이에 둔다.
+   시작 구도(배율 0.6)에서 전령은 (835, 450), 화로는 (1015, 300) 언저리라 묶음 왼쪽 끝을 1080 너머에 둔다(묶음 폭 556) */
 #hud-title {
   position: absolute;
   inset: 0;
+}
+
+#hud-title .head {
+  position: absolute;
+  right: calc(36 * var(--px));
+  top: calc(34 * var(--px));
+  width: calc(556 * var(--px));
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: calc(8 * var(--px));
 }
 
-#hud-title img {
-  width: calc(900 * var(--px));
-  margin-top: calc(150 * var(--px));
+#hud-title .head > .smoke {
+  width: calc(100% + 200 * var(--px));
+  height: calc(100% + 140 * var(--px));
+}
+
+#hud-title .divider {
+  width: calc(440 * var(--px));
+}
+
+#hud-title .logo {
+  width: calc(540 * var(--px));
 }
 
 #hud-title .tagline {
-  margin-top: calc(24 * var(--px));
-  font: calc(26 * var(--px)) var(--serif);
+  max-width: calc(470 * var(--px));
+  font: 600 var(--fs-tagline) / 1.5 var(--serif);
+  letter-spacing: 0.02em;
+  text-align: center;
+  word-break: keep-all;
 }
 
 #hud-title .press {
   position: absolute;
-  bottom: calc(120 * var(--px));
-  font: calc(22 * var(--px)) var(--sans);
-}
-
-/* 명판: 그림의 모서리 못을 살리려고 가장자리는 그대로 두고 가운데만 늘린다(원본 431×88, 화면에서 높이 44) */
-.plate {
-  box-sizing: border-box;
-  height: calc(44 * var(--px));
-  display: flex;
-  align-items: center;
-  gap: calc(8 * var(--px));
-  padding: 0 calc(18 * var(--px));
-  border: solid calc(11 * var(--px)) transparent;
-  border-image: url(../../assets/ui/plate.png) 22 fill / calc(11 * var(--px)) stretch;
+  left: 50%;
+  bottom: calc(70 * var(--px));
+  isolation: isolate;
+  transform: translateX(-50%);
+  font: 500 var(--fs-press) var(--sans);
   white-space: nowrap;
 }
 
+/* 조작 안내: 화면 아래 가운데 */
 #hint-move,
 #hint-more {
   position: absolute;
   left: 50%;
   bottom: calc(40 * var(--px));
+  isolation: isolate;
   transform: translateX(-50%);
-  font: calc(24 * var(--px)) var(--sans);
 }
 
-/* 말 걸기 표시: 머리 위의 한 점(left·top 을 시스템이 쓴다)에서 위로 선다 */
+/* 말 걸기 표시: 머리 위의 한 점(left·top 을 시스템이 쓴다)에서 위로 선다. 0.6배 구도의 인물(약 70화소)보다 먼저 읽히지 않게 작고 흐리게 */
 #marker {
   position: absolute;
-  transform: translate(-50%, calc(-100% - 6 * var(--px)));
-  font: calc(22 * var(--px)) var(--sans);
+  isolation: isolate;
+  transform: translate(-50%, calc(-100% - 8 * var(--px)));
+  opacity: 0.9;
 }
 
-#marker img {
-  height: calc(28 * var(--px));
+#marker .keys {
+  gap: calc(6 * var(--px));
+  color: var(--ui-text-soft);
 }
 
-/* 목표 두 줄 */
+#marker kbd.key {
+  min-width: var(--key-h-sm);
+  height: var(--key-h-sm);
+}
+
+#marker .smoke {
+  width: calc(100% + 120 * var(--px));
+  height: calc(100% + 60 * var(--px));
+}
+
+/* 목표 패널: objective_frame 9조각(틀 원본 803×421, 조각 위 42·오른 44·아래 46·왼 44 = 화면에서 그 절반) + 머리 탭 objective_tab(늘지 않음, 위로 약 10화소 솟음) */
 #hud-goals {
   position: absolute;
-  top: calc(36 * var(--px));
-  left: calc(40 * var(--px));
+  top: calc(40 * var(--px));
+  left: calc(28 * var(--px));
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: calc(21 * var(--px)) calc(22 * var(--px)) calc(23 * var(--px));
+  border-image: url(../../assets/ui/objective_frame.png) 42 44 46 fill / calc(21 * var(--px)) calc(22 * var(--px)) calc(23 * var(--px)) stretch;
+  padding: calc(16 * var(--px)) calc(14 * var(--px)) calc(4 * var(--px)) calc(8 * var(--px));
+  color: var(--ui-ink);
+  text-shadow: none;
+}
+
+#hud-goals .tab {
+  position: absolute;
+  left: 50%;
+  top: calc(-31 * var(--px));
+  width: calc(124 * var(--px));
+  transform: translateX(-50%);
+}
+
+#hud-goals .tab img {
+  width: 100%;
+}
+
+#hud-goals .tab span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(2 * var(--px));
+  font: 700 var(--fs-goal-head) var(--serif);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: var(--ui-ink);
+  text-shadow: 0 calc(1 * var(--px)) 0 rgba(255, 236, 190, 0.45);
+}
+
+#hud-goals ul {
   margin: 0;
   padding: 0;
   list-style: none;
-  font: calc(22 * var(--px)) var(--serif);
 }
 
 #hud-goals li {
   display: flex;
   align-items: center;
   gap: calc(10 * var(--px));
-  margin-bottom: calc(8 * var(--px));
+  font: 600 var(--fs-goal) / 1.6 var(--serif);
+  white-space: nowrap;
 }
 
-#hud-goals img {
-  height: calc(18 * var(--px));
+#hud-goals .mark {
+  position: relative;
+  flex: none;
+  width: calc(26 * var(--px));
+  height: calc(26 * var(--px));
 }
 
-#hud-goals li.dim {
-  color: var(--ui-text-dim);
+#hud-goals .mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-#hud-goals li.dim img {
-  opacity: 0.5;
+#hud-goals .mark .seal {
+  display: none;
+  inset: calc(-3 * var(--px));
+  width: calc(100% + 6 * var(--px));
+  height: calc(100% + 6 * var(--px));
+}
+
+#hud-goals li.done .mark .seal {
+  display: block;
+}
+
+#hud-goals li.done .mark .todo {
+  display: none;
+}
+
+#hud-goals li.done {
+  color: var(--ui-ink-done);
 }

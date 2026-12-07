@@ -67,10 +67,10 @@ test('단축키: 제목에서 Control+Enter 로 시작되지 않고 끝 화면�
   assert.equal(S.g.screen, 'title');
   S.tap('Enter'); assert.equal(S.g.screen, 'play');
   // 끝 화면까지 간다: 두 대화를 Q 로 닫고 닫는 대화도 Q
-  S.run(3); S.open('escort_captain'); S.tap('KeyQ'); S.run(24 + 24 + 30);
-  S.open('guard_captain'); S.tap('KeyQ'); S.run(24 + 24 + 18);
+  S.run(3); S.open('escort_captain'); S.holdQ(); S.run(24 + 24 + 30);
+  S.open('guard_captain'); S.holdQ(); S.run(24 + 24 + 18);
   assert.equal(S.flowNode().dialogue.id, 'closing');
-  S.tap('KeyQ'); S.run(24);
+  S.holdQ(); S.run(24);
   assert.equal(S.g.screen, 'end');
   S.tickWith(() => keyDown(S.inp, 'KeyR', { ctrl: true })); S.tickWith(() => keyUp(S.inp, 'KeyR'));
   S.tickWith(() => { keyDown(S.inp, 'ControlRight'); keyDown(S.inp, 'KeyR'); keyUp(S.inp, 'KeyR'); keyUp(S.inp, 'ControlRight'); });
@@ -148,6 +148,7 @@ function make() {
   S.tick = (down = [], up = []) => S.tickWith(() => { up.forEach((c) => keyUp(inp, c)); down.forEach((c) => keyDown(inp, c)); });
   S.run = (k) => { for (let i = 0; i < k; i++) S.tick(); };
   S.tap = (c) => { S.tick([c]); S.tick([], [c]); };
+  S.holdQ = () => { S.tick(['KeyQ']); S.run(Math.round(ctx.cfg.dialogue.skip_hold_s * 60) - 1); S.tick([], ['KeyQ']); }; // Q 길게 누르기(T15)
   S.flowNode = () => flow.state(ctx);
   // 전령 시스템이 자리를 들고 있어 전령을 옮길 수 없다. 대신 말 걸 대상을 전령 곁(1.2 m)에 두고, 나머지는 배치 자리로 돌린다
   const home = ctx.data.placement.npcs;
@@ -161,7 +162,7 @@ test('전환 중 조합키: 대화를 닫은 뒤 밝아짐 중 Control+A, Contro
   S.tap('Enter'); S.run(3);
   S.open('guard_captain');
   assert.equal(S.g.screen, 'dialogue');
-  S.tap('KeyQ'); // 닫는다: 어두워짐 0.4초 뒤 play, 이어서 밝아짐 0.4초
+  S.holdQ(); // 닫는다: 어두워짐 0.4초 뒤 play, 이어서 밝아짐 0.4초
   let k = 0;
   while (S.g.screen !== 'play' && k++ < 60) S.tick();
   assert.equal(S.g.screen, 'play'); assert.equal(S.g.flow.dialogue, null);

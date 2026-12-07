@@ -1,5 +1,5 @@
 {
- "note": "P9(TDD 6.4절): 배율을 2 로 올리고 수비대장(14, 0) 앞까지 -x 로 뛴다. E 로 말을 걸고 30프레임마다 넘긴다. 넘긴 뒤 15프레임에 줄·컷·이름을 읽는다. 아홉째 넘김 90프레임 뒤 닫힘",
+ "note": "P9(TDD 6.4절): 배율을 2 로 올리고 수비대장(14, 0) 앞까지 -x 로 뛴다. E 로 말을 걸고 30프레임마다 넘긴다. 넘긴 뒤 15프레임에 줄·컷·이름을 읽는다. 아홉째 넘김 90프레임 뒤 닫힘 — T15: 휠로 끝까지 민 배율의 기대값을 T14 의 배율 범위(config.zoom min 0.45·max 1.2)에 맞춰 1.2(config.zoom.max) 로 고쳤다. 허용 폭 ±0.01 은 그대로",
  "steps": [
   {
    "frame": 5,
@@ -198,7 +198,7 @@
  "asserts": [
   {
    "at": "pre",
-   "expr": "n('interact').marker === true && n('interact').target === 'guard_captain' && Math.abs(n('camera').zoom - 2) <= 0.01"
+   "expr": "n('interact').marker === true && n('interact').target === 'guard_captain' && Math.abs(n('camera').zoom - 1.2) <= 0.01"
   },
   {
    "at": "l1",

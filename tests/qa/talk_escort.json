@@ -1,5 +1,5 @@
 {
- "note": "P8(TDD 6.4절): 배율을 0.5 로 낮추고 호위대장(105.5, 3.3) 앞까지 간다. E 로 말을 걸고 30프레임마다 넘긴다. 넘긴 뒤 15프레임에 줄·컷·이름을 읽는다. 아홉째 넘김 90프레임 뒤 닫힘: 컷과 이름이 null, 자리와 배율이 대화 전과 같다. 키: move_down+move_right 가 +x, move_up+move_left 가 -x. 길은 충돌체를 피해 가며 dump 로 자리를 확인해 맞췄다(호위대장 길은 marker.json 과 같다)",
+ "note": "P8(TDD 6.4절): 배율을 0.5 로 낮추고 호위대장(105.5, 3.3) 앞까지 간다. E 로 말을 걸고 30프레임마다 넘긴다. 넘긴 뒤 15프레임에 줄·컷·이름을 읽는다. 아홉째 넘김 90프레임 뒤 닫힘: 컷과 이름이 null, 자리와 배율이 대화 전과 같다. 키: move_down+move_right 가 +x, move_up+move_left 가 -x. 길은 충돌체를 피해 가며 dump 로 자리를 확인해 맞췄다(호위대장 길은 marker.json 과 같다) — T15: 휠로 끝까지 민 배율의 기대값을 T14 의 배율 범위(config.zoom min 0.45·max 1.2)에 맞춰 0.45(config.zoom.min) 로 고쳤다. 허용 폭 ±0.01 은 그대로",
  "steps": [
   {
    "frame": 5,
@@ -238,7 +238,7 @@
  "asserts": [
   {
    "at": "pre",
-   "expr": "n('interact').marker === true && Math.abs(n('camera').zoom - 0.5) <= 0.01"
+   "expr": "n('interact').marker === true && Math.abs(n('camera').zoom - 0.45) <= 0.01"
   },
   {
    "at": "l1",

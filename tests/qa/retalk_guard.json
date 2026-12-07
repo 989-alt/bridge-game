@@ -1,5 +1,5 @@
 {
- "note": "P11(TDD 6.4절): 수비대장 앞에서 first. 대화를 Q 로 닫고 1.5초 뒤 다시 E. 다시 말 걸기(한 줄)를 세 번 — 모두 네 번 열고 닫는다. 그림과 도형 수가 first 보다 늘지 않는다",
+ "note": "P11(TDD 6.4절): 수비대장 앞에서 first. 대화를 Q 로 닫고 1.5초 뒤 다시 E. 다시 말 걸기(한 줄)를 세 번 — 모두 네 번 열고 닫는다. 그림과 도형 수가 first 보다 늘지 않는다 — T15: Q 는 길게 누르기(0.6초 = 36프레임)라 누름·뗌으로 바꾸고 그 뒤 프레임을 35씩 밀었다",
  "steps": [
   {
    "frame": 5,
@@ -39,58 +39,62 @@
   },
   {
    "frame": 1101,
-   "tap": "skip"
+   "press": "skip"
   },
   {
-   "frame": 1191,
+   "frame": 1137,
+   "release": "skip"
+  },
+  {
+   "frame": 1226,
    "tap": "interact"
   },
   {
-   "frame": 1281,
+   "frame": 1316,
    "dump": "again1"
   },
   {
-   "frame": 1282,
+   "frame": 1317,
    "tap": "advance"
   },
   {
-   "frame": 1372,
+   "frame": 1407,
    "dump": "back1"
   },
   {
-   "frame": 1373,
+   "frame": 1408,
    "tap": "interact"
   },
   {
-   "frame": 1463,
+   "frame": 1498,
    "dump": "again2"
   },
   {
-   "frame": 1464,
+   "frame": 1499,
    "tap": "advance"
   },
   {
-   "frame": 1554,
+   "frame": 1589,
    "dump": "back2"
   },
   {
-   "frame": 1555,
+   "frame": 1590,
    "tap": "interact"
   },
   {
-   "frame": 1645,
+   "frame": 1680,
    "dump": "again3"
   },
   {
-   "frame": 1646,
+   "frame": 1681,
    "tap": "advance"
   },
   {
-   "frame": 1736,
+   "frame": 1771,
    "dump": "last"
   }
  ],
- "end_frame": 1737,
+ "end_frame": 1772,
  "asserts": [
   {
    "at": "again1",

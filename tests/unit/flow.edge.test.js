@@ -19,6 +19,8 @@ function make() {
   S.tick = (down = [], up = []) => { up.forEach((c) => keyUp(inp, c)); down.forEach((c) => keyDown(inp, c)); ctx.input = snapshot(inp); S.snap = ctx.input; flow.step(DT, ctx); S.n++; };
   S.run = (k) => { for (let i = 0; i < k; i++) S.tick(); };
   S.tap = (c) => { S.tick([c]); S.tick([], [c]); };
+  // Q 를 skip_hold_s 동안 누르고 있다가 뗀다(T15). 마지막으로 누르고 있는 스텝에 닫히고, 그다음 스텝에 뗀다 — 예전 Q 한 번(누름 스텝에 닫힘, 다음 스텝에 뗌)과 닫힌 뒤의 스텝 수가 같다
+  S.holdQ = () => { S.tick(['KeyQ']); S.run(Math.round(ctx.cfg.dialogue.skip_hold_s * 60) - 1); S.tick([], ['KeyQ']); };
   S.node = () => flow.state(ctx);
   S.line = () => S.g.flow.dialogue && S.g.flow.dialogue.line;
   S.go = (who) => Object.assign(S.g.player, NEAR[who]);
@@ -83,8 +85,8 @@ test('연 키: E 를 떼고 78 스텝에 다시 누르면 한 줄만 넘어간�
 
 test('다시 말 걸기: 닫힌 뒤 0.5초 안의 E 는 버리고 0.5초 뒤에는 한 줄 대화가 열린다', () => {
   const S = make(); S.tap('Enter'); S.open('escort_captain');
-  S.tick(['KeyQ']); // c: Q 로 닫는다(본 것으로 친다)
-  S.tick([], ['KeyQ']); S.run(24 + 24 - 2); // 어두워짐 0.4, 밝아짐 0.4 : 밝아짐이 끝나는 스텝이 c+48 이다
+  S.holdQ(); // c: Q 를 길게 눌러 닫는다(본 것으로 친다). 닫히는 스텝이 c, 그다음 스텝에 뗀다
+  S.run(24 + 24 - 2); // 어두워짐 0.4, 밝아짐 0.4 : 밝아짐이 끝나는 스텝이 c+48 이다
   S.tick(); assert.equal(S.g.lock.move, false); // c+47... 이 스텝이 c+48 이고 잠금이 풀렸다
   S.run(28); S.tick(['KeyE']); // 대기 29 스텝째(0.48초)
   assert.equal(S.g.lock.faceTo, null); assert.equal(S.g.screen, 'play');
@@ -98,7 +100,7 @@ test('다시 말 걸기: 닫힌 뒤 0.5초 안의 E 는 버리고 0.5초 뒤에�
 test('다시 말 걸기: 정확히 0.5초(30 스텝)에는 열고 한 스텝 모자라면 버린다', () => {
   for (const [wait, opens] of [[29, false], [30, true]]) {
     const S = make(); S.tap('Enter'); S.open('guard_captain');
-    S.tick(['KeyQ']); S.tick([], ['KeyQ']); S.run(24 + 24 - 2);
+    S.holdQ(); S.run(24 + 24 - 2);
     S.tick(); // 밝아짐이 끝난 스텝: 대기 0
     S.run(wait - 1); S.tick(['KeyE']);
     assert.equal(S.g.lock.faceTo !== null, opens, `${wait} 스텝`);
@@ -110,7 +112,7 @@ test('순서: 수비대장을 먼저 보고 호위대장을 나중에 보면 둘
   S.open('guard_captain'); S.finish();
   assert.deepEqual(S.node().talked, { escort_captain: false, guard_captain: true }); assert.equal(S.g.screen, 'play');
   S.open('escort_captain'); S.pass(); // 둘째 대화를 읽다가 Q
-  S.tick(['KeyQ']); S.tick([], ['KeyQ']); S.run(22);
+  S.holdQ(); S.run(22);
   assert.equal(S.g.screen, 'dialogue'); assert.equal(S.g.flow.dialogue.phase, 'out');
   S.run(2);
   assert.equal(S.g.flow.dialogue.phase, 'in'); assert.equal(S.node().dialogue.id, 'closing'); assert.equal(S.node().dialogue.lineCount, 2);
@@ -124,7 +126,7 @@ test('순서: 호위대장을 먼저 보고 수비대장을 나중에 봐도 같
   assert.equal(S.node().dialogue.id, 'talk_escort_again');
   S.pass(); S.run(24 + 24); assert.equal(S.g.screen, 'play'); // 둘 다 본 것이 아니므로 닫는 대화로 가지 않는다
   assert.deepEqual(S.node().talked, { escort_captain: true, guard_captain: false });
-  S.run(30); S.open('guard_captain'); S.tick(['KeyQ']); S.tick([], ['KeyQ']); S.run(24);
+  S.run(30); S.open('guard_captain'); S.holdQ(); S.run(24);
   assert.equal(S.node().dialogue.id, 'closing');
   S.run(24 + 18); S.pass(); S.pass(); // 닫는 대화 두 줄
   S.run(24); assert.equal(S.g.screen, 'end'); assert.equal(S.node().scene.ended, true);
@@ -135,11 +137,11 @@ test('다시 하기: 걷는 화면과 대화 화면의 R 은 아무 일도 없�
   const S = make(); S.tap('Enter'); S.run(3);
   S.tap('KeyR'); assert.equal(S.g.screen, 'play');
   S.open('escort_captain'); S.tap('KeyR'); assert.equal(S.g.screen, 'dialogue'); assert.equal(S.line(), 1);
-  S.tick(['KeyQ']); S.tick([], ['KeyQ']); S.run(24 + 24 + 30);
-  S.open('guard_captain'); S.tick(['KeyQ']); S.tick([], ['KeyQ']); S.run(24 + 24 + 18);
+  S.holdQ(); S.run(24 + 24 + 30);
+  S.open('guard_captain'); S.holdQ(); S.run(24 + 24 + 18);
   assert.equal(S.node().dialogue.id, 'closing'); assert.equal(S.g.flow.dialogue.phase, 'show');
   S.tap('KeyR'); assert.equal(S.node().dialogue.id, 'closing');
-  S.tick(['KeyQ']); S.tick([], ['KeyQ']); S.run(24);
+  S.holdQ(); S.run(24);
   assert.equal(S.g.screen, 'end');
   S.tap('Space'); S.tap('Enter'); S.tap('KeyQ'); assert.equal(S.g.screen, 'end'); // end 에서는 R 만
   S.tap('KeyR');
@@ -164,4 +166,17 @@ test('불러오는 중: 눌린 키는 버리고 불러오기가 끝나도 그 �
   keyUp(inp, 'Enter'); keyDown(inp, 'Enter');
   f = stepFlow(f, DT, env());
   assert.equal(f.screen, 'play');
+});
+
+test('Q 짧게 누름(시스템): 줄이 떠 있을 때 Q 를 한 번 눌렀다 떼면 대화가 닫히지 않고, 반쯤 누르면 진행만 보이다 떼면 0 이 된다', () => {
+  const S = make(); S.tap('Enter'); S.open('escort_captain');
+  const hold = Math.round(S.ctx.cfg.dialogue.skip_hold_s * 60);
+  S.tap('KeyQ'); S.run(30);
+  assert.equal(S.g.screen, 'dialogue'); assert.equal(S.g.flow.dialogue.phase, 'show'); assert.equal(S.node().talked.escort_captain, false);
+  S.tick(['KeyQ']); S.run(Math.floor(hold / 2) - 1);
+  assert.ok(S.g.flow.skipHold > 0.4 && S.g.flow.skipHold < 0.6, String(S.g.flow.skipHold));
+  S.tick([], ['KeyQ']);
+  assert.equal(S.g.flow.skipHold, 0); assert.equal(S.g.flow.dialogue.phase, 'show');
+  S.tick(['KeyQ']); S.run(hold - 2); assert.equal(S.g.flow.dialogue.phase, 'show'); // 한 스텝 모자라다
+  S.tick(); assert.equal(S.g.flow.dialogue.phase, 'out'); assert.equal(S.node().talked.escort_captain, true);
 });

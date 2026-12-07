@@ -32,8 +32,11 @@
   "camera": { "follow": 4.5 },
   "move": { "walk": 1.3, "run": 2.9, "accel": 9, "turn": 7, "blocked_damp": 30, "stop_eps": 0.01, "player_r": 0.3, "npc_r": 0.4 },
   "interact": { "on_m": 2.0, "off_m": 2.4, "turn_s": 0.2, "cooldown_s": 0.5 },
-  "dialogue": { "fade_out_s": 0.4, "fade_in_s": 0.4, "line_in_s": 0.2, "lock_s": 0.3, "cut_cross_s": 0.25, "cut_grow": 0.03 },
+  "dialogue": { "fade_out_s": 0.4, "fade_in_s": 0.4, "line_in_s": 0.2, "lock_s": 0.3, "cut_cross_s": 0.25, "cut_grow": 0.03, "skip_hold_s": 0.6 },
   "hint": { "more_s": 8 },
   "watch": { "window_steps": 120, "pose_eps": 0.00001, "cloth_eps_m": 0.0001 },
-  "fonts": { "serif": null, "sans": null }
+  "fonts": {
+    "serif": [ { "url": "assets/fonts/bridge-serif-semibold.woff2", "weight": 600 }, { "url": "assets/fonts/bridge-serif-bold.woff2", "weight": 700 } ],
+    "sans": [ { "url": "assets/fonts/bridge-sans-medium.woff2", "weight": 500 } ]
+  }
 }

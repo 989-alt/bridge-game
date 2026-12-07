@@ -1,5 +1,5 @@
 {
- "note": "P12(TDD 6.4절): 호위대장에게 말을 걸고 한 번 넘긴 뒤 Q. 대화가 바로 닫히고 본 것으로 친다",
+ "note": "P12(TDD 6.4절): 호위대장에게 말을 걸고 한 번 넘긴 뒤 Q. 대화가 바로 닫히고 본 것으로 친다 — T15: Q 는 길게 누르기(0.6초 = 36프레임)라 누름·뗌으로 바꾸고 그 뒤 프레임을 35씩 밀었다. 1455 에 Q 를 짧게 한 번 눌러도 닫히지 않음을 l2 에서 본다",
  "steps": [
   {
    "frame": 5,
@@ -78,23 +78,31 @@
    "tap": "advance"
   },
   {
+   "frame": 1455,
+   "tap": "skip"
+  },
+  {
    "frame": 1465,
    "dump": "l2"
   },
   {
    "frame": 1466,
-   "tap": "skip"
+   "press": "skip"
   },
   {
-   "frame": 1556,
+   "frame": 1502,
+   "release": "skip"
+  },
+  {
+   "frame": 1591,
    "dump": "out"
   }
  ],
- "end_frame": 1566,
+ "end_frame": 1601,
  "asserts": [
   {
    "at": "l2",
-   "expr": "n('dialogue').line === 2"
+   "expr": "s.scene === 'dialogue' && n('dialogue').line === 2 && n('talked').escort_captain === false"
   },
   {
    "at": "out",

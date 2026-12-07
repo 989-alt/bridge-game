@@ -1,5 +1,5 @@
 {
- "note": "P14(TDD 6.4절): 배율을 바꿔 두고 수비대장·호위대장·닫는 대화를 Q 로 넘겨 끝 화면에 간다. 끝 화면에서 Space(advance)와 E(interact)는 아무 일도 하지 않는다. R 로 제목, 시작하면 전부 처음 값이고 배율도 1 이다",
+ "note": "P14(TDD 6.4절): 배율을 바꿔 두고 수비대장·호위대장·닫는 대화를 Q 로 넘겨 끝 화면에 간다. 끝 화면에서 Space(advance)와 E(interact)는 아무 일도 하지 않는다. R 로 제목, 시작하면 전부 처음 값이고 배율도 1 이다 — T15: 배율 기대값을 T14 의 배율 범위(config.zoom start 0.6·max 1.2)에 맞췄다(바꿔 둔 배율 = 1.2±0.01, 처음 배율 = 0.6). 또 Q 는 길게 누르기(0.6초 = 36프레임)라 누름·뗌으로 바꾸고 그 뒤 프레임을 35씩 밀었다",
  "steps": [
   {
    "frame": 5,
@@ -83,122 +83,134 @@
   },
   {
    "frame": 1101,
-   "tap": "skip"
+   "press": "skip"
   },
   {
-   "frame": 1191,
+   "frame": 1137,
+   "release": "skip"
+  },
+  {
+   "frame": 1226,
    "press": "move_down"
   },
   {
-   "frame": 1191,
+   "frame": 1226,
    "press": "move_right"
   },
   {
-   "frame": 1191,
+   "frame": 1226,
    "press": "run"
   },
   {
-   "frame": 2890,
+   "frame": 2925,
    "release": "move_down"
   },
   {
-   "frame": 2890,
+   "frame": 2925,
    "release": "move_right"
   },
   {
-   "frame": 2890,
+   "frame": 2925,
    "release": "run"
   },
   {
-   "frame": 2935,
+   "frame": 2970,
    "press": "move_right"
   },
   {
-   "frame": 3150,
+   "frame": 3185,
    "release": "move_right"
   },
   {
-   "frame": 3174,
+   "frame": 3209,
    "press": "move_down"
   },
   {
-   "frame": 3174,
+   "frame": 3209,
    "press": "move_right"
   },
   {
-   "frame": 3254,
+   "frame": 3289,
    "release": "move_down"
   },
   {
-   "frame": 3254,
+   "frame": 3289,
    "release": "move_right"
   },
   {
-   "frame": 3305,
+   "frame": 3340,
    "press": "move_down"
   },
   {
-   "frame": 3305,
+   "frame": 3340,
    "press": "move_right"
   },
   {
-   "frame": 3365,
+   "frame": 3400,
    "release": "move_down"
   },
   {
-   "frame": 3365,
+   "frame": 3400,
    "release": "move_right"
   },
   {
-   "frame": 3426,
+   "frame": 3461,
    "tap": "interact"
   },
   {
-   "frame": 3516,
-   "tap": "skip"
+   "frame": 3551,
+   "press": "skip"
   },
   {
-   "frame": 3606,
-   "tap": "skip"
+   "frame": 3587,
+   "release": "skip"
   },
   {
-   "frame": 3696,
+   "frame": 3676,
+   "press": "skip"
+  },
+  {
+   "frame": 3712,
+   "release": "skip"
+  },
+  {
+   "frame": 3801,
    "dump": "end"
   },
   {
-   "frame": 3697,
+   "frame": 3802,
    "tap": "advance"
   },
   {
-   "frame": 3707,
+   "frame": 3812,
    "tap": "interact"
   },
   {
-   "frame": 3737,
+   "frame": 3842,
    "dump": "still"
   },
   {
-   "frame": 3738,
+   "frame": 3843,
    "tap": "restart"
   },
   {
-   "frame": 3768,
+   "frame": 3873,
    "dump": "title"
   },
   {
-   "frame": 3769,
+   "frame": 3874,
    "tap": "start"
   },
   {
-   "frame": 3799,
+   "frame": 3904,
    "dump": "p0"
   }
  ],
- "end_frame": 3806,
+ "end_frame": 3911,
  "asserts": [
   {
    "at": "end",
-   "expr": "s.scene === 'end' && n('camera').zoom > 1.5"
+   "expr": "s.scene === 'end' && Math.abs(n('camera').zoom - 1.2) <= 0.01"
   },
   {
    "at": "still",
@@ -210,7 +222,7 @@
   },
   {
    "at": "p0",
-   "expr": "s.scene === 'play' && Math.abs(n('player').x - 60) <= 0.1 && Math.abs(n('player').y) <= 0.1 && n('camera').zoom === 1 && n('hint').move === true && n('collision').overlap === 0 && n('npc').count === 14"
+   "expr": "s.scene === 'play' && Math.abs(n('player').x - 60) <= 0.1 && Math.abs(n('player').y) <= 0.1 && n('camera').zoom === 0.6 && n('hint').move === true && n('collision').overlap === 0 && n('npc').count === 14"
   }
  ]
 }
