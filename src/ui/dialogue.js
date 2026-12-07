@@ -28,7 +28,7 @@ export function showDialogue(u, v) {
   u.name.textContent = on ? v.name : '';
   u.text.textContent = on ? v.text : '';
   u.text.style.opacity = String(v.alpha);
-  u.text.style.transform = `translateY(calc(${(1 - v.alpha) * 4} * var(--px)))`; // 줄이 뜨는 0.2초 동안 아래에서 4화소 올라온다
+  u.text.style.setProperty('--rise', String(1 - v.alpha)); // 줄이 뜨는 0.2초 동안 아래에서 올라온다. 거리는 hud.css #ui 의 --line-rise
   u.next.hidden = !(on && v.next);
   u.ring.style.setProperty('--hold', String(v.hold || 0));
   u.ring.classList.toggle('on', (v.hold || 0) > 0);

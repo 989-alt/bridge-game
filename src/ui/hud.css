@@ -1,5 +1,5 @@
 /* 걷는 화면 위의 화면 요소: 불러오기, 제목, 조작 안내, 말 걸기 표시, 목표 패널, 키캡. GDD 8절. 크기는 calc(<화소> * var(--px)), --px 는 stage.css.
-   UI 의 색·글꼴·크기 숫자는 이 #ui 한 곳에 모은다(dialogue.css 도 여기 변수를 쓴다). 값의 출처: tokens.json palette(ui.*), type(family·scale·min_screen_px).
+   UI 의 색·글꼴·크기·자리·투명도·움직임 숫자는 이 #ui 한 곳에만 적는다(dialogue.css·dialogue.js 도 여기 변수를 쓴다). 아래 규칙에는 숫자를 적지 않는다(가운데 맞춤 50%·100% 만 예외). 값의 출처: tokens.json palette(ui.*), type(family·scale·min_screen_px).
    글자 크기는 max(<실제 화면 최소>, calc(<안쪽 해상도 화소> * var(--px))) 꼴이다: 1280×720 창에서도 대사 20px·작은 안내 15px 밑으로 내려가지 않는다.
    그림은 전부 Sol 부품(assets/ui). CSS 도형·그라데이션으로 그림을 대신하지 않는다(글자 그림자·투명도만 쓴다). CSS 는 JSON 을 읽지 못해 여기 옮겨 적는다. */
 #ui {
@@ -31,6 +31,84 @@
   --key-h-sm: max(22px, calc(30 * var(--px)));
   --shadow: 0 calc(1 * var(--px)) calc(3 * var(--px)) var(--ui-panel), 0 0 calc(10 * var(--px)) var(--ui-panel);
   --halo: 0 0 calc(2 * var(--px)) var(--ui-panel), 0 0 calc(2 * var(--px)) var(--ui-panel), 0 0 calc(5 * var(--px)) var(--ui-panel), 0 0 calc(10 * var(--px)) var(--ui-panel);
+  /* 자리·크기: 안쪽 해상도(1672×941) 화소. calc(<화소> * var(--px)) 로 창에 맞춰 늘어난다. 자리·크기 값은 여기에만 있다 */
+  --key-gap: calc(10 * var(--px));
+  --key-sep-gap: calc(10 * var(--px));
+  --key-lift: calc(3 * var(--px)); /* 키캡 그림은 옆면이 아래로 보여 윗면이 조금 위에 있다 */
+  --key-wide-end: calc(16 * var(--px));
+  --key-wide-slice: 44; /* keycap_wide.png 원본(448×100)의 끝 폭 */
+  --key-wide-pad: calc(4 * var(--px));
+  --key-shadow: 0 calc(1 * var(--px)) calc(2 * var(--px)) #000;
+  --smoke-pad-x: calc(220 * var(--px));
+  --smoke-pad-y: calc(110 * var(--px));
+  --loading-gap: calc(10 * var(--px));
+  --title-right: calc(36 * var(--px));
+  --title-top: calc(34 * var(--px));
+  --title-w: calc(556 * var(--px));
+  --title-gap: calc(8 * var(--px));
+  --title-smoke-x: calc(200 * var(--px));
+  --title-smoke-y: calc(140 * var(--px));
+  --title-divider-w: calc(440 * var(--px));
+  --title-logo-w: calc(540 * var(--px));
+  --tagline-w: calc(470 * var(--px));
+  --lh-tagline: 1.5;
+  --ls-tagline: 0.02em;
+  --press-bottom: calc(70 * var(--px));
+  --hint-bottom: calc(40 * var(--px));
+  --marker-lift: calc(8 * var(--px));
+  --marker-gap: calc(6 * var(--px));
+  --marker-smoke-x: calc(120 * var(--px));
+  --marker-smoke-y: calc(60 * var(--px));
+  --goals-top: calc(40 * var(--px));
+  --goals-left: calc(28 * var(--px));
+  --goals-slice: 42 44 46; /* objective_frame.png 원본(803×421)의 9조각 위·오른(왼 같음)·아래 */
+  --goals-border: calc(21 * var(--px)) calc(22 * var(--px)) calc(23 * var(--px)); /* 조각을 화면에서 절반으로 */
+  --goals-pad: calc(16 * var(--px)) calc(14 * var(--px)) calc(4 * var(--px)) calc(8 * var(--px));
+  --goals-tab-top: calc(-31 * var(--px));
+  --goals-tab-w: calc(124 * var(--px));
+  --goals-tab-drop: calc(2 * var(--px));
+  --goals-tab-shadow: 0 calc(1 * var(--px)) 0 rgba(255, 236, 190, 0.45);
+  --goals-row-gap: calc(10 * var(--px));
+  --goals-mark: calc(26 * var(--px));
+  --goals-seal-out: calc(3 * var(--px));
+  --ls-goal-head: 0.3em;
+  --lh-goal: 1.6;
+  /* 대화씬(dialogue.css) */
+  --dlg-smoke-h: calc(420 * var(--px));
+  --dlg-left: calc(128 * var(--px));
+  --dlg-bottom: calc(66 * var(--px));
+  --dlg-w: calc(1340 * var(--px));
+  --ls-name: 0.14em;
+  --dlg-rule-w: calc(580 * var(--px));
+  --dlg-rule-margin: calc(2 * var(--px)) 0 calc(8 * var(--px)) calc(-30 * var(--px));
+  --lh-line: 1.45;
+  --ls-line: 0.01em;
+  --line-max: 2;
+  --line-rise: calc(4 * var(--px)); /* 줄이 뜨는 동안 아래에서 올라오는 거리. dialogue.js 가 --rise(1→0)를 곱한다 */
+  --next-right: calc(78 * var(--px));
+  --next-bottom: calc(96 * var(--px));
+  --next-w: calc(36 * var(--px));
+  --skip-right: calc(46 * var(--px));
+  --skip-bottom: calc(22 * var(--px));
+  --hold-ring: 165%; /* Q 키캡에 대한 누르기 고리의 크기 */
+  --end-top: calc(40 * var(--px));
+  --end-gap: calc(6 * var(--px));
+  --end-divider-w: calc(420 * var(--px));
+  --lh-end: 1.2;
+  --ls-end: 0.12em;
+  --end-restart-bottom: calc(30 * var(--px));
+  --lh-name: 1.2;
+  /* 굵기: 글꼴 파일이 있는 세 굵기뿐(config.json fonts) */
+  --w-sans: 500;
+  --w-serif: 600;
+  --w-serif-bold: 700;
+  /* 투명도·움직임: tokens.json motion */
+  --op-sep: 0.7;
+  --op-marker: 0.9;
+  --breathe-s: 2.4s;
+  --breathe-op: 0.45;
+  --breathe-dim: 0.8;
+  --breathe-bright: 1.25;
   color: var(--ui-text);
   text-shadow: var(--shadow);
   font-synthesis: none;
@@ -49,14 +127,14 @@
 #ui .keys {
   display: flex;
   align-items: center;
-  gap: calc(10 * var(--px));
+  gap: var(--key-gap);
   white-space: nowrap;
-  font: 500 var(--fs-small) var(--sans);
+  font: var(--w-sans) var(--fs-small) var(--sans);
 }
 
 #ui .keys .sep {
-  margin: 0 calc(10 * var(--px));
-  opacity: 0.7;
+  margin: 0 var(--key-sep-gap);
+  opacity: var(--op-sep);
 }
 
 #ui kbd.key {
@@ -67,19 +145,19 @@
   justify-content: center;
   min-width: var(--key-h);
   height: var(--key-h);
-  padding-bottom: calc(3 * var(--px)); /* 키캡 그림은 옆면이 아래로 보여 윗면이 조금 위에 있다 */
+  padding-bottom: var(--key-lift); /* 키캡 그림은 옆면이 아래로 보여 윗면이 조금 위에 있다 */
   background: url(../../assets/ui/keycap.png) center / 100% 100% no-repeat;
-  font: 500 var(--fs-key) var(--sans);
+  font: var(--w-sans) var(--fs-key) var(--sans);
   color: var(--ui-key);
-  text-shadow: 0 calc(1 * var(--px)) calc(2 * var(--px)) #000;
+  text-shadow: var(--key-shadow);
 }
 
 #ui kbd.key.wide {
   background: none;
   border-style: solid;
-  border-width: 0 calc(16 * var(--px));
-  border-image: url(../../assets/ui/keycap_wide.png) 0 44 fill / 0 calc(16 * var(--px)) stretch;
-  padding: 0 calc(4 * var(--px)) calc(3 * var(--px));
+  border-width: 0 var(--key-wide-end);
+  border-image: url(../../assets/ui/keycap_wide.png) 0 var(--key-wide-slice) fill / 0 var(--key-wide-end) stretch;
+  padding: 0 var(--key-wide-pad) var(--key-lift);
 }
 
 /* 연기 깔개(smoke_patch): 글자 묶음 뒤에 크게 깐다. 가운데 주황 빛이 튀지 않게 조금 흐리게 둔다 */
@@ -88,8 +166,8 @@
   left: 50%;
   top: 50%;
   z-index: -1;
-  width: calc(100% + 220 * var(--px));
-  height: calc(100% + 110 * var(--px));
+  width: calc(100% + var(--smoke-pad-x));
+  height: calc(100% + var(--smoke-pad-y));
   transform: translate(-50%, -50%);
 }
 
@@ -102,9 +180,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(10 * var(--px));
+  gap: var(--loading-gap);
   background: var(--letterbox);
-  font: 500 var(--fs-loading) var(--sans);
+  font: var(--w-sans) var(--fs-loading) var(--sans);
 }
 
 /* 제목: 뒤에 실제 장면이 보인다. 제목 묶음은 오른쪽 위 협곡 쪽에, 위아래 장식선 사이에 둔다.
@@ -116,33 +194,33 @@
 
 #hud-title .head {
   position: absolute;
-  right: calc(36 * var(--px));
-  top: calc(34 * var(--px));
-  width: calc(556 * var(--px));
+  right: var(--title-right);
+  top: var(--title-top);
+  width: var(--title-w);
   isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: calc(8 * var(--px));
+  gap: var(--title-gap);
 }
 
 #hud-title .head > .smoke {
-  width: calc(100% + 200 * var(--px));
-  height: calc(100% + 140 * var(--px));
+  width: calc(100% + var(--title-smoke-x));
+  height: calc(100% + var(--title-smoke-y));
 }
 
 #hud-title .divider {
-  width: calc(440 * var(--px));
+  width: var(--title-divider-w);
 }
 
 #hud-title .logo {
-  width: calc(540 * var(--px));
+  width: var(--title-logo-w);
 }
 
 #hud-title .tagline {
-  max-width: calc(470 * var(--px));
-  font: 600 var(--fs-tagline) / 1.5 var(--serif);
-  letter-spacing: 0.02em;
+  max-width: var(--tagline-w);
+  font: var(--w-serif) var(--fs-tagline) / var(--lh-tagline) var(--serif);
+  letter-spacing: var(--ls-tagline);
   text-align: center;
   word-break: keep-all;
 }
@@ -150,10 +228,10 @@
 #hud-title .press {
   position: absolute;
   left: 50%;
-  bottom: calc(70 * var(--px));
+  bottom: var(--press-bottom);
   isolation: isolate;
   transform: translateX(-50%);
-  font: 500 var(--fs-press) var(--sans);
+  font: var(--w-sans) var(--fs-press) var(--sans);
   white-space: nowrap;
 }
 
@@ -162,7 +240,7 @@
 #hint-more {
   position: absolute;
   left: 50%;
-  bottom: calc(40 * var(--px));
+  bottom: var(--hint-bottom);
   isolation: isolate;
   transform: translateX(-50%);
 }
@@ -171,12 +249,12 @@
 #marker {
   position: absolute;
   isolation: isolate;
-  transform: translate(-50%, calc(-100% - 8 * var(--px)));
-  opacity: 0.9;
+  transform: translate(-50%, calc(-100% - var(--marker-lift)));
+  opacity: var(--op-marker);
 }
 
 #marker .keys {
-  gap: calc(6 * var(--px));
+  gap: var(--marker-gap);
   color: var(--ui-text-soft);
 }
 
@@ -186,20 +264,20 @@
 }
 
 #marker .smoke {
-  width: calc(100% + 120 * var(--px));
-  height: calc(100% + 60 * var(--px));
+  width: calc(100% + var(--marker-smoke-x));
+  height: calc(100% + var(--marker-smoke-y));
 }
 
 /* 목표 패널: objective_frame 9조각(틀 원본 803×421, 조각 위 42·오른 44·아래 46·왼 44 = 화면에서 그 절반) + 머리 탭 objective_tab(늘지 않음, 위로 약 10화소 솟음) */
 #hud-goals {
   position: absolute;
-  top: calc(40 * var(--px));
-  left: calc(28 * var(--px));
+  top: var(--goals-top);
+  left: var(--goals-left);
   box-sizing: border-box;
   border-style: solid;
-  border-width: calc(21 * var(--px)) calc(22 * var(--px)) calc(23 * var(--px));
-  border-image: url(../../assets/ui/objective_frame.png) 42 44 46 fill / calc(21 * var(--px)) calc(22 * var(--px)) calc(23 * var(--px)) stretch;
-  padding: calc(16 * var(--px)) calc(14 * var(--px)) calc(4 * var(--px)) calc(8 * var(--px));
+  border-width: var(--goals-border);
+  border-image: url(../../assets/ui/objective_frame.png) var(--goals-slice) fill / var(--goals-border) stretch;
+  padding: var(--goals-pad);
   color: var(--ui-ink);
   text-shadow: none;
 }
@@ -207,8 +285,8 @@
 #hud-goals .tab {
   position: absolute;
   left: 50%;
-  top: calc(-31 * var(--px));
-  width: calc(124 * var(--px));
+  top: var(--goals-tab-top);
+  width: var(--goals-tab-w);
   transform: translateX(-50%);
 }
 
@@ -222,12 +300,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: calc(2 * var(--px));
-  font: 700 var(--fs-goal-head) var(--serif);
-  letter-spacing: 0.3em;
-  text-indent: 0.3em;
+  padding-top: var(--goals-tab-drop);
+  font: var(--w-serif-bold) var(--fs-goal-head) var(--serif);
+  letter-spacing: var(--ls-goal-head);
+  text-indent: var(--ls-goal-head);
   color: var(--ui-ink);
-  text-shadow: 0 calc(1 * var(--px)) 0 rgba(255, 236, 190, 0.45);
+  text-shadow: var(--goals-tab-shadow);
 }
 
 #hud-goals ul {
@@ -239,16 +317,16 @@
 #hud-goals li {
   display: flex;
   align-items: center;
-  gap: calc(10 * var(--px));
-  font: 600 var(--fs-goal) / 1.6 var(--serif);
+  gap: var(--goals-row-gap);
+  font: var(--w-serif) var(--fs-goal) / var(--lh-goal) var(--serif);
   white-space: nowrap;
 }
 
 #hud-goals .mark {
   position: relative;
   flex: none;
-  width: calc(26 * var(--px));
-  height: calc(26 * var(--px));
+  width: var(--goals-mark);
+  height: var(--goals-mark);
 }
 
 #hud-goals .mark img {
@@ -260,9 +338,9 @@
 
 #hud-goals .mark .seal {
   display: none;
-  inset: calc(-3 * var(--px));
-  width: calc(100% + 6 * var(--px));
-  height: calc(100% + 6 * var(--px));
+  inset: calc(-1 * var(--goals-seal-out));
+  width: calc(100% + 2 * var(--goals-seal-out));
+  height: calc(100% + 2 * var(--goals-seal-out));
 }
 
 #hud-goals li.done .mark .seal {
