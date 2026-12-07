@@ -11,8 +11,9 @@ const threeUrl = pathToFileURL(path.join(root, 'vendor/three/build/three.module.
 register('data:text/javascript,' + encodeURIComponent(
   `export async function resolve(s, c, n) { return s === 'three' ? { url: ${JSON.stringify(threeUrl)}, shortCircuit: true } : n(s, c); }`));
 const THREE = await import(threeUrl);
-const { Cloth } = await import(pathToFileURL(path.join(root, 'src/render/cloth.js')).href);
-const { Garment } = await import(pathToFileURL(path.join(root, 'src/render/garment.js')).href);
+const src = process.env.T13_SRC_DIR ?? path.join(root, 'src/render');   // 고치기 전 코드로 시험해 볼 때만 바꾼다
+const { Cloth } = await import(pathToFileURL(path.join(src, 'cloth.js')).href);
+const { Garment } = await import(pathToFileURL(path.join(src, 'garment.js')).href);
 
 const finite = a => Array.from(a).every(Number.isFinite);
 const same = (a, b) => a.length === b.length && Array.from(a).every((v, i) => Object.is(v, b[i]));
@@ -54,6 +55,14 @@ for (const [name, make, extra] of [['Cloth', makeCloth, o => o.geo.attributes.po
     assert.ok(finite(o.x) && finite(o.p) && finite(extra(o)));
     o.step(1 / 60, WIND, 1 / 60);
     assert.ok(finite(o.x) && finite(o.p) && finite(extra(o)), '다음 스텝(dt=1/60)도 유한수');
+  });
+  test(`${name} 첫 step dt=0 뒤 x·p 는 초기 자세 tg 와 요소별로 정확히 같다`, () => {
+    const o = make(); o.step(0, WIND, 0);
+    assert.ok(same(o.x, o.tg) && same(o.p, o.tg));
+    for (const dt of [0, NaN, -1, Infinity]) {
+      const b = snap(o); o.step(dt, WIND, 0.1);
+      assert.ok(same(o.x, b.x) && same(o.p, b.p), `dt=${dt} 뒤 x·p 가 앞 값과 같다`);
+    }
   });
   test(`${name} 한 번 돈 뒤 dt=0 은 위치를 바꾸지 않는다`, () => {
     const o = make(); for (let i = 0; i < 5; i++) o.step(1 / 60, WIND, i / 60);
