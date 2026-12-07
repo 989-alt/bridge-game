@@ -1,5 +1,5 @@
 {
- "note": "P5(TDD 6.4절): 화면 가운데에서 휠 -100 을 40번+5번(최대 1.2배, T14), 100 을 80번+5번(최소 0.3배, T14)",
+ "note": "P5(TDD 6.4절): 화면 가운데에서 휠 -100 을 40번+5번(최대 1.2배, T14), 100 을 80번+5번(최소 0.45배, T14 수정 1회차). 그 뒤 최소 배율에서 휠 없이 다리를 따라 뛰어도 배율이 그대로이고 화면 밖이 안 보이는지 본다",
  "steps": [
   {
    "frame": 5,
@@ -1060,9 +1060,49 @@
   {
    "frame": 380,
    "dump": "out2"
+  },
+  {
+   "frame": 500,
+   "dump": "rest"
+  },
+  {
+   "frame": 510,
+   "press": "move_down"
+  },
+  {
+   "frame": 510,
+   "press": "move_right"
+  },
+  {
+   "frame": 510,
+   "press": "run"
+  },
+  {
+   "frame": 700,
+   "dump": "run1"
+  },
+  {
+   "frame": 900,
+   "dump": "run2"
+  },
+  {
+   "frame": 1100,
+   "release": "move_down"
+  },
+  {
+   "frame": 1100,
+   "release": "move_right"
+  },
+  {
+   "frame": 1100,
+   "release": "run"
+  },
+  {
+   "frame": 1110,
+   "dump": "run3"
   }
  ],
- "end_frame": 390,
+ "end_frame": 1120,
  "asserts": [
   {
    "at": "in",
@@ -1074,11 +1114,27 @@
   },
   {
    "at": "out",
-   "expr": "Math.abs(n('camera').zoom - 0.3) <= 0.006 && Math.abs(n('camera').viewWidthM - 66.6667) <= 0.6667 && Math.abs(n('camera').yawDeg - 45) < 0.01 && Math.abs(n('camera').pitchDeg - 55) < 0.01 && n('camera').outside === false"
+   "expr": "Math.abs(n('camera').zoom - 0.45) <= 0.00225 && Math.abs(n('camera').viewWidthM - 44.4444) <= 0.4444 && Math.abs(n('camera').yawDeg - 45) < 0.01 && Math.abs(n('camera').pitchDeg - 55) < 0.01 && n('camera').outside === false"
   },
   {
    "at": "out2",
-   "expr": "n('camera').zoomTarget === 0.3 && Math.abs(n('camera').zoom - 0.3) <= 0.006 && n('camera').outsideEver === false"
+   "expr": "n('camera').zoomTarget === 0.45 && Math.abs(n('camera').zoom - 0.45) <= 0.00225 && n('camera').outsideEver === false"
+  },
+  {
+   "at": "rest",
+   "expr": "n('camera').zoomTarget === 0.45 && Math.abs(n('camera').zoom - 0.45) < 1e-6 && n('camera').outside === false"
+  },
+  {
+   "at": "run1",
+   "expr": "n('camera').zoom === n('camera','rest').zoom && n('camera').outside === false && n('player').x > n('player','rest').x + 3"
+  },
+  {
+   "at": "run2",
+   "expr": "n('camera').zoom === n('camera','rest').zoom && n('camera').outside === false && n('player').x > n('player','run1').x + 3"
+  },
+  {
+   "at": "run3",
+   "expr": "n('camera').zoom === n('camera','rest').zoom && n('camera').outsideEver === false"
   }
  ]
 }

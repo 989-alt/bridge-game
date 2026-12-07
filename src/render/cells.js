@@ -90,7 +90,7 @@ void main(){
   { vec2 s = vec2(uCell.x + vUv.x * uCell.z, uCell.y + vUv.y * uCell.z); float below = smoothstep(uParZ.x, uParZ.y, pz);
     for (int i = 0; i < ${PAR}; i++) {
       vec2 q = (s - (1.0 - uPar[i].x) * uCamUV) * uPar[i].y + uParDrift[i] * uTime;
-      float n = fbm(q + float(i) * 23.0);
+      float n = fbm(q + uPar[i].w); // w = 층마다 무늬를 어긋내는 offset(config)
       col = mix(col, uParCol[i], below * smoothstep(uParEdge.x, uParEdge.y, n) * uPar[i].z);
     } }
   gl_FragColor = vec4(col, 1.0);
@@ -103,7 +103,7 @@ export function cellUniforms(st, mapCam, lp, moonTo, rig) {
   return Object.assign({
     uFogCol: { value: new THREE.Vector3(...ab.fog_col) }, uFogMix: { value: ab.fog_mix }, uFogZ: { value: V2(ab.fog_z) }, uDarkZ: { value: V2(ab.dark_z) }, uDarkMin: { value: ab.dark_min }, uFarZ: { value: ab.far_z }, uCrush: { value: new THREE.Vector2(ab.crush.ref, ab.crush.gamma) }, uMipBias: { value: LOOK.mip_bias ?? 0 }, uKeepHi: { value: V2(ab.keep_hi) }, uFarTeal: { value: V2(ab.far_teal) }, uFarDark: { value: V2(ab.far_dark) }, uNearGate: { value: V2(ab.near_gate) },
     uParZ: { value: V2(pa.z) }, uParEdge: { value: V2(pa.edge) }, uCamUV: { value: st.camUV },
-    uPar: { value: pa.layers.map((l) => new THREE.Vector4(l.k, l.scale, l.alpha, 0)) }, uParCol: { value: pa.layers.map((l) => new THREE.Vector3(...l.col)) }, uParDrift: { value: pa.layers.map((l) => V2(l.drift)) },
+    uPar: { value: pa.layers.map((l) => new THREE.Vector4(l.k, l.scale, l.alpha, l.offset)) }, uParCol: { value: pa.layers.map((l) => new THREE.Vector3(...l.col)) }, uParDrift: { value: pa.layers.map((l) => V2(l.drift)) },
     uRight: { value: st.RIGHT }, uUp: { value: st.UP }, uFwd: { value: st.FWD }, uRefW: { value: st.refW }, uEnc: { value: new THREE.Vector2(mapCam.near, mapCam.far) },
     uBias: { value: 0.07 }, uTime: { value: 0 }, uGust: { value: 0 }, uFlick: { value: [1, 1, 1, 1, 1, 1] }, uLp: { value: lp }, uMoonTo: { value: moonTo },
     uAO: { value: Array.from({ length: AO_SLOTS }, () => new THREE.Vector4()) }, uAOr: { value: new Array(AO_SLOTS).fill(0.2) },
