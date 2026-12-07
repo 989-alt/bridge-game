@@ -6,10 +6,16 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { charMaterial } from './lighting.js';
 import { Cloth } from './cloth.js';
 import { Garment } from './garment.js';
+import { LOOK } from './stage.js';
 
 // 재질 기본값(시험 main.js:138 몸, :141 천). char.json 의 material 이 모델마다 덮어쓴다(TDD 3절 표, 4.6절)
 const BODY = { gain: 2.7, gamma: 1.32, sat: 1.3, sheen: 1.3, snow: 0.06, hero: 0.8, rimc: 0.9, despeck: 1.0, cavity: 0.5 };
 const CLOTH = { twoSided: true, gain: 1.75, gamma: 1.25, sat: 1.25, sheen: 1.3, trans: 0.30, snow: 0.06 * 0.7, hero: 0.8, rimc: 0.9 };
+// 인물이 배경보다 먼저 읽히게(T14): config view.look.actor 의 hero(주인공 빛, 옷 색을 띤 밝기 띄움)·rimc(찬 테두리빛)로 재질 기본값을 덮고,
+// expo(인물 노출)를 인물 재질에만 준다 — 배경과 같은 밝기로 맞추는 것이 아니라 인물만 띄운다. 재질 끝의 밝기 누르기는 색 비율을 지키므로 옷 색이 바래지 않는다.
+// 몸·천·부품이 같은 값을 쓴다. 빛 유니폼(lightU)은 나눠 쓰되 uExpo 만 인물 몫으로 바꾼 사본을 쓴다(world.js 의 공용 값은 건드리지 않는다)
+const lift = () => { const { hero, rimc } = LOOK.actor ?? {}; return { ...(hero !== undefined && { hero }), ...(rimc !== undefined && { rimc }) }; };
+const liftU = (lightU) => (LOOK.actor?.expo !== undefined ? Object.assign({}, lightU, { uExpo: { value: LOOK.actor.expo } }) : lightU);
 export const MOVE_CLIPS = ['Idle', 'Walk', 'Run']; // 전령의 서기·걷기·뛰기(TDD 1.3절)
 const STAND = { idle: 1, walk: 0, run: 0, phase: 0 };
 
@@ -45,13 +51,13 @@ function ownGeometry(src) {
 }
 
 // 인물 하나를 세운다. lightU = ctx.three.lightU. 장면에 넣는 것은 부르는 쪽이 한다(group, cloths[].mesh).
-export function createActor(model, lightU) {
-  const mat0 = model.char.material ?? {};
+export function createActor(model, lightU0) {
+  const mat0 = model.char.material ?? {}, lightU = liftU(lightU0);
   if (!model.ready) { // 부품 재질은 원본에서 한 번 바꾼다. 복제는 재질을 나눠 쓴다
     model.scene.traverse((o) => {
       if (!o.isMesh || o.isSkinnedMesh || !o.material) return;
       const m = o.material;
-      o.material = charMaterial(lightU, { ...BODY, ...mat0, map: m.map, twoSided: m.side === THREE.DoubleSide });
+      o.material = charMaterial(lightU, { ...BODY, ...lift(), ...mat0, map: m.map, twoSided: m.side === THREE.DoubleSide });
       if (m.map) model.partMaps.push(m.map);
     });
     model.ready = true;
@@ -61,11 +67,11 @@ export function createActor(model, lightU) {
   let skinned = null;
   root.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.layers.enable(1); if (o.isSkinnedMesh) skinned = o; });
   skinned.geometry = ownGeometry(skinned.geometry);
-  const mat = skinned.material = charMaterial(lightU, { ...BODY, ...mat0, map: model.skins[0] });
+  const mat = skinned.material = charMaterial(lightU, { ...BODY, ...lift(), ...mat0, map: model.skins[0] });
   const garment = model.char.garment ? new Garment(skinned, { wind: model.char.garment.wind }) : null;
   const cloths = model.cloth.map((c) => {
     const cl = new Cloth(c.data, skinned, c.map, model.char.caps ?? []);
-    cl.mesh.material = charMaterial(lightU, { ...CLOTH, map: c.map, uvScale: c.uvScale });
+    cl.mesh.material = charMaterial(lightU, { ...CLOTH, ...lift(), map: c.map, uvScale: c.uvScale });
     cl.mesh.layers.enable(1);
     return cl;
   });

@@ -11,7 +11,7 @@
   "end_frame": 70,
   "asserts": [
     { "at": "t0", "expr": "s.scene === 'title'" },
-    { "at": "p0", "expr": "s.scene === 'play' && Math.abs(n('player').x - 60) <= 0.1 && Math.abs(n('player').y) <= 0.1 && n('camera').zoom === 1 && n('hint').move === true" },
+    { "at": "p0", "expr": "s.scene === 'play' && Math.abs(n('player').x - 60) <= 0.1 && Math.abs(n('player').y) <= 0.1 && Math.abs(n('camera').zoom - 0.6) < 1e-9 && n('hint').move === true" },
     { "at": "p1", "expr": "n('hint').move === false" }
   ]
 }

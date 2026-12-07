@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { GLSL_NOISE } from './cells.js';
 import { snowBox, SNOW_BOX } from '../logic/wind.js';
+import { LOOK } from './stage.js';
 
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -47,7 +48,8 @@ export function createFx(scene, camera, lp, pits) {
     const m = new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: THREE.NormalBlending, vertexShader: POINT_VERT_SNOW, fragmentShader: POINT_FRAG_SNOW });
     const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 20; scene.add(pts); return { pts, u };
   }
-  const SNOW = [snowLayer(26000, 0.010, 0.034, 0.60, 1.0, 0.25), snowLayer(2400, 0.028, 0.070, 0.38, 1.25, 0.10), snowLayer(130, 0.12, 0.30, 0.10, 1.8, 0.0)];
+  // 눈 겹(config.view.look.snow.layers, T14): 작은 눈 수·알파·빠르기를 줄이고 큰 눈송이는 거의 뺐다(화면 전체가 흐르는 자극을 줄인다). 수가 0 인 겹은 만들지 않는다
+  const SNOW = LOOK.snow.layers.filter((l) => l.count > 0).map((l) => snowLayer(l.count, l.size[0], l.size[1], l.alpha, l.speed, l.soft));
 
   // 화롯불·횃불: 불꽃, 불티, 빛무리. 자리마다 불꽃 70, 불티 26, 빛무리 1
   const NP = pits.length, PIT = pits.map((p) => new THREE.Vector4(p.pos[0], p.pos[1], p.pos[2], p.scale));
@@ -102,12 +104,17 @@ void main(){ vec2 p = uOff + (vUv - 0.5) * 2.0 * uHalf; float al = dot(p, uDir),
   gl_FragColor = vec4(0.47, 0.57, 0.71, a * (0.020 + 0.075*uGust)); }` }));
   haze.position.set(0, 0, -(camera.near + 1)); haze.frustumCulled = false; haze.renderOrder = 30; camera.add(haze);
 
-  return { SNOW, box, fireI, fireU, pitFlick, pits, hazeU, haze, fire, hazePhase: 0 };
+  return { SNOW, box, fireI, fireU, pitFlick, pits, hazeU, haze, fire, hazePhase: 0, snowOff: [0, 0], snowPhase: 0 };
 }
 
-// 스텝마다: 눈안개 위상을 dt 로 쌓는다. 화면에서 본 바람의 방향과 빠르기는 시험 main.js:326 그대로다.
+// 스텝마다: 눈이 밀린 거리·눈 띠 위상·눈안개 위상을 dt 로 쌓는다. 화면에서 본 바람의 방향과 빠르기는 시험 main.js:326 식이다.
+// 눈이 타는 바람은 돌풍 몫을 gust_k 배로 누른 것이다(T14): 평균 빠르기 wind_mean_mps 는 두고 돌풍에 따른 가속·감속 폭만 줄인다. 방향은 바람 그대로.
+// 다시 하기(바람 시간 0)에서 쌓은 값을 0 으로 돌린다.
 export function stepFx(fx, st, wind, dt) {
-  const { RIGHT, UP } = st, wv = wind.vec, fall = 1.25;
+  const { RIGHT, UP } = st, sn = LOOK.snow, fall = 1.25;
+  if (wind.t === 0) { fx.snowOff = [0, 0]; fx.snowPhase = 0; }
+  const v = sn.wind_mean_mps + (wind.spd - sn.wind_mean_mps) * sn.gust_k, wv = [Math.cos(wind.wa) * v, Math.sin(wind.wa) * v];
+  fx.snowOff[0] += wv[0] * dt; fx.snowOff[1] += wv[1] * dt; fx.snowPhase += v * dt;
   const sx = wv[0] * RIGHT.x + wv[1] * RIGHT.y, sy = -(wv[0] * UP.x + wv[1] * UP.y - fall * UP.z), sv = Math.hypot(sx, sy);
   fx.hazePhase += sv * dt * 1.25;
   fx.screenWind = { sx, sy, sv, ang: Math.atan2(sy, sx), streak: sv * 0.014 };
@@ -122,8 +129,8 @@ export function updateFx(fx, st, wind, char, zoom) {
   for (const s of fx.SNOW) {
     const u = s.u;
     u.uPx.value = st.pxPerM; u.uZk.value = (zoom * 0.85) / 1.15; // 시험 장면의 확대 = 게임 배율 × 0.85(TDD 1.1절)
-    u.uChar.value.copy(char); u.uTime.value = t; u.uWindOff.value.set(wind.off[0], wind.off[1], wind.off[2]); u.uFocus.value.copy(center);
-    u.uAng.value = w.ang; u.uStreak.value = w.streak; u.uGust.value = wind.gust; u.uBandDir.value.set(Math.cos(wind.wa), Math.sin(wind.wa)); u.uBandPhase.value = wind.phase * 0.40;
+    u.uChar.value.copy(char); u.uTime.value = t; u.uWindOff.value.set(fx.snowOff[0], fx.snowOff[1], 0); u.uFocus.value.copy(center);
+    u.uAng.value = w.ang; u.uStreak.value = w.streak; u.uGust.value = wind.gust; u.uBandDir.value.set(Math.cos(wind.wa), Math.sin(wind.wa)); u.uBandPhase.value = fx.snowPhase * 0.40;
   }
   fx.haze.scale.set(st.vw, st.vh, 1);
   fx.hazeU.uHalf.value.set(st.vw / 2, st.vh / 2); fx.hazeU.uOff.value.set(st.cu, st.cv); fx.hazeU.uDir.value.set(w.sx / w.sv, -w.sy / w.sv);

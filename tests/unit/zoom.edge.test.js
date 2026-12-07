@@ -6,30 +6,30 @@ import { createZoom, stepZoom } from '../../src/logic/zoom.js';
 const cfg = JSON.parse(fs.readFileSync(new URL('../../data/config.json', import.meta.url), 'utf8')), Z = cfg.zoom, DT = 1 / 60;
 const roll = (s, dy, n = 1) => { for (let i = 0; i < n; i++) s = stepZoom(s, dy, DT, Z, false); return s; };
 
-test('한계(0.5, 2)에서 같은 쪽으로 더 굴려도 목표가 그대로고 반대쪽 한 칸이 바로 벗어난다', () => {
-  let s = roll(createZoom(1), -100, 60);
-  assert.equal(s.target, 2);
+test('한계(min, max)에서 같은 쪽으로 더 굴려도 목표가 그대로고 반대쪽 한 칸이 바로 벗어난다', () => {
+  let s = roll(createZoom(Z.start), -100, 60);
+  assert.equal(s.target, Z.max);
   s = roll(s, -100, 5);
-  assert.equal(s.target, 2);
+  assert.equal(s.target, Z.max);
   s = roll(s, 100);
-  assert.ok(s.target < 2 && Math.abs(s.target - 2 * Math.exp(-0.12)) < 1e-12);
-  s = roll(createZoom(1), 100, 60);
-  assert.equal(s.target, 0.5);
+  assert.ok(s.target < Z.max && Math.abs(s.target - Z.max * Math.exp(-0.12)) < 1e-12);
+  s = roll(createZoom(Z.start), 100, 60);
+  assert.equal(s.target, Z.min);
   s = roll(s, 100, 5);
-  assert.equal(s.target, 0.5);
+  assert.equal(s.target, Z.min);
   s = roll(s, -100);
-  assert.ok(s.target > 0.5);
+  assert.ok(s.target > Z.min);
 });
 
-test('한 프레임에 휠 값 5000 이 들어와도 목표는 0.5 에 갇히고 배율은 유한하다', () => {
-  const s = roll(createZoom(1), 5000, 120);
-  assert.equal(s.target, 0.5); assert.ok(Number.isFinite(s.zoom)); assert.equal(s.zoom, 0.5);
-  const t = roll(createZoom(1), -5000, 120);
-  assert.equal(t.target, 2);
+test('한 프레임에 휠 값 5000 이 들어와도 목표는 min 에 갇히고 배율은 유한하다', () => {
+  const s = roll(createZoom(Z.start), 5000, 120);
+  assert.equal(s.target, Z.min); assert.ok(Number.isFinite(s.zoom)); assert.equal(s.zoom, Z.min);
+  const t = roll(createZoom(Z.start), -5000, 120);
+  assert.equal(t.target, Z.max);
 });
 
 test('당기는 휠을 굴리다 따라가는 도중에 미는 쪽으로 뒤집으면 목표가 바로 반대로 가고 지금 배율은 튀지 않는다', () => {
-  let s = roll(createZoom(1), -100, 5);
+  let s = roll(createZoom(Z.start), -100, 5);
   const before = s;
   s = roll(s, 1000);
   assert.ok(s.target < before.target, '목표가 바로 내려가야 한다');

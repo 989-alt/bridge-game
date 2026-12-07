@@ -1,5 +1,5 @@
 {
- "note": "P6(TDD 6.4절): 북서 끝 세 곳, 남동 끝 세 곳에서 배율 0.5, 1, 2 로 dump 와 shot. 마지막에 outsideEver",
+ "note": "P6(TDD 6.4절): 북서 끝 세 곳, 남동 끝 세 곳에서 배율 0.6(처음), 0.3(최소), 1.2(최대) 로 dump 와 shot. 마지막에 outsideEver. T14 에서 배율이 0.6/0.3~1.2 로 바뀌어 같은 휠 값(×0.5, ×4, ×0.25, ×2)이 0.6→0.3→1.2→0.3→0.6 이 된다 — 라벨을 그 배율로 고쳤다. 각 자리에서 휠 목표가 한계(0.3·1.2)나 처음 값(0.6)에 서고 지금 배율이 거기에 닿았는지도 본다(T14)",
  "steps": [
   {
    "frame": 5,
@@ -79,11 +79,11 @@
   },
   {
    "frame": 1600,
-   "dump": "nw_n_z10"
+   "dump": "nw_n_z06"
   },
   {
    "frame": 1600,
-   "shot": "nw_n_z10"
+   "shot": "nw_n_z06"
   },
   {
    "frame": 1601,
@@ -95,11 +95,11 @@
   },
   {
    "frame": 1701,
-   "dump": "nw_n_z05"
+   "dump": "nw_n_z03"
   },
   {
    "frame": 1701,
-   "shot": "nw_n_z05"
+   "shot": "nw_n_z03"
   },
   {
    "frame": 1702,
@@ -111,11 +111,11 @@
   },
   {
    "frame": 1802,
-   "dump": "nw_n_z2"
+   "dump": "nw_n_z12"
   },
   {
    "frame": 1802,
-   "shot": "nw_n_z2"
+   "shot": "nw_n_z12"
   },
   {
    "frame": 1803,
@@ -143,11 +143,11 @@
   },
   {
    "frame": 2088,
-   "dump": "nw_c_z2"
+   "dump": "nw_c_z12"
   },
   {
    "frame": 2088,
-   "shot": "nw_c_z2"
+   "shot": "nw_c_z12"
   },
   {
    "frame": 2089,
@@ -159,11 +159,11 @@
   },
   {
    "frame": 2189,
-   "dump": "nw_c_z05"
+   "dump": "nw_c_z03"
   },
   {
    "frame": 2189,
-   "shot": "nw_c_z05"
+   "shot": "nw_c_z03"
   },
   {
    "frame": 2190,
@@ -175,11 +175,11 @@
   },
   {
    "frame": 2290,
-   "dump": "nw_c_z1"
+   "dump": "nw_c_z06"
   },
   {
    "frame": 2290,
-   "shot": "nw_c_z1"
+   "shot": "nw_c_z06"
   },
   {
    "frame": 2291,
@@ -207,11 +207,11 @@
   },
   {
    "frame": 2651,
-   "dump": "nw_s_z1"
+   "dump": "nw_s_z06"
   },
   {
    "frame": 2651,
-   "shot": "nw_s_z1"
+   "shot": "nw_s_z06"
   },
   {
    "frame": 2652,
@@ -223,11 +223,11 @@
   },
   {
    "frame": 2752,
-   "dump": "nw_s_z05"
+   "dump": "nw_s_z03"
   },
   {
    "frame": 2752,
-   "shot": "nw_s_z05"
+   "shot": "nw_s_z03"
   },
   {
    "frame": 2753,
@@ -239,11 +239,11 @@
   },
   {
    "frame": 2853,
-   "dump": "nw_s_z2"
+   "dump": "nw_s_z12"
   },
   {
    "frame": 2853,
-   "shot": "nw_s_z2"
+   "shot": "nw_s_z12"
   },
   {
    "frame": 2854,
@@ -415,11 +415,11 @@
   },
   {
    "frame": 5614,
-   "dump": "se_s_z2"
+   "dump": "se_s_z12"
   },
   {
    "frame": 5614,
-   "shot": "se_s_z2"
+   "shot": "se_s_z12"
   },
   {
    "frame": 5615,
@@ -431,11 +431,11 @@
   },
   {
    "frame": 5715,
-   "dump": "se_s_z05"
+   "dump": "se_s_z03"
   },
   {
    "frame": 5715,
-   "shot": "se_s_z05"
+   "shot": "se_s_z03"
   },
   {
    "frame": 5716,
@@ -447,11 +447,11 @@
   },
   {
    "frame": 5816,
-   "dump": "se_s_z1"
+   "dump": "se_s_z06"
   },
   {
    "frame": 5816,
-   "shot": "se_s_z1"
+   "shot": "se_s_z06"
   },
   {
    "frame": 5817,
@@ -479,11 +479,11 @@
   },
   {
    "frame": 6087,
-   "dump": "se_m_z1"
+   "dump": "se_m_z06"
   },
   {
    "frame": 6087,
-   "shot": "se_m_z1"
+   "shot": "se_m_z06"
   },
   {
    "frame": 6088,
@@ -495,11 +495,11 @@
   },
   {
    "frame": 6188,
-   "dump": "se_m_z05"
+   "dump": "se_m_z03"
   },
   {
    "frame": 6188,
-   "shot": "se_m_z05"
+   "shot": "se_m_z03"
   },
   {
    "frame": 6189,
@@ -511,11 +511,11 @@
   },
   {
    "frame": 6289,
-   "dump": "se_m_z2"
+   "dump": "se_m_z12"
   },
   {
    "frame": 6289,
-   "shot": "se_m_z2"
+   "shot": "se_m_z12"
   },
   {
    "frame": 6290,
@@ -663,11 +663,11 @@
   },
   {
    "frame": 7735,
-   "dump": "se_n_z2"
+   "dump": "se_n_z12"
   },
   {
    "frame": 7735,
-   "shot": "se_n_z2"
+   "shot": "se_n_z12"
   },
   {
    "frame": 7736,
@@ -679,11 +679,11 @@
   },
   {
    "frame": 7836,
-   "dump": "se_n_z05"
+   "dump": "se_n_z03"
   },
   {
    "frame": 7836,
-   "shot": "se_n_z05"
+   "shot": "se_n_z03"
   },
   {
    "frame": 7837,
@@ -695,11 +695,11 @@
   },
   {
    "frame": 7937,
-   "dump": "se_n_z1"
+   "dump": "se_n_z06"
   },
   {
    "frame": 7937,
-   "shot": "se_n_z1"
+   "shot": "se_n_z06"
   },
   {
    "frame": 7938,
@@ -709,76 +709,76 @@
  "end_frame": 7948,
  "asserts": [
   {
-   "at": "nw_n_z10",
-   "expr": "n('camera').outside === false && n('player').x <= 12.5"
+   "at": "nw_n_z06",
+   "expr": "n('camera').outside === false && n('player').x <= 12.5 && Math.abs(n('camera').zoomTarget - 0.6) < 1e-6 && Math.abs(n('camera').zoom - 0.6) <= 0.006"
   },
   {
-   "at": "nw_n_z05",
-   "expr": "n('camera').outside === false && n('player').x <= 12.5"
+   "at": "nw_n_z03",
+   "expr": "n('camera').outside === false && n('player').x <= 12.5 && Math.abs(n('camera').zoomTarget - 0.3) < 1e-6 && Math.abs(n('camera').zoom - 0.3) <= 0.006"
   },
   {
-   "at": "nw_n_z2",
-   "expr": "n('camera').outside === false && n('player').x <= 12.5"
+   "at": "nw_n_z12",
+   "expr": "n('camera').outside === false && n('player').x <= 12.5 && Math.abs(n('camera').zoomTarget - 1.2) < 1e-6 && Math.abs(n('camera').zoom - 1.2) <= 0.006"
   },
   {
-   "at": "nw_c_z2",
-   "expr": "n('camera').outside === false && n('player').x <= 12.5"
+   "at": "nw_c_z12",
+   "expr": "n('camera').outside === false && n('player').x <= 12.5 && Math.abs(n('camera').zoomTarget - 1.2) < 1e-6 && Math.abs(n('camera').zoom - 1.2) <= 0.006"
   },
   {
-   "at": "nw_c_z05",
-   "expr": "n('camera').outside === false && n('player').x <= 12.5"
+   "at": "nw_c_z03",
+   "expr": "n('camera').outside === false && n('player').x <= 12.5 && Math.abs(n('camera').zoomTarget - 0.3) < 1e-6 && Math.abs(n('camera').zoom - 0.3) <= 0.006"
   },
   {
-   "at": "nw_c_z1",
-   "expr": "n('camera').outside === false && n('player').x <= 12.5"
+   "at": "nw_c_z06",
+   "expr": "n('camera').outside === false && n('player').x <= 12.5 && Math.abs(n('camera').zoomTarget - 0.6) < 1e-6 && Math.abs(n('camera').zoom - 0.6) <= 0.006"
   },
   {
-   "at": "nw_s_z1",
-   "expr": "n('camera').outside === false && n('player').x <= 12.5"
+   "at": "nw_s_z06",
+   "expr": "n('camera').outside === false && n('player').x <= 12.5 && Math.abs(n('camera').zoomTarget - 0.6) < 1e-6 && Math.abs(n('camera').zoom - 0.6) <= 0.006"
   },
   {
-   "at": "nw_s_z05",
-   "expr": "n('camera').outside === false && n('player').x <= 12.5"
+   "at": "nw_s_z03",
+   "expr": "n('camera').outside === false && n('player').x <= 12.5 && Math.abs(n('camera').zoomTarget - 0.3) < 1e-6 && Math.abs(n('camera').zoom - 0.3) <= 0.006"
   },
   {
-   "at": "nw_s_z2",
-   "expr": "n('camera').outside === false && n('player').x <= 12.5"
+   "at": "nw_s_z12",
+   "expr": "n('camera').outside === false && n('player').x <= 12.5 && Math.abs(n('camera').zoomTarget - 1.2) < 1e-6 && Math.abs(n('camera').zoom - 1.2) <= 0.006"
   },
   {
-   "at": "se_s_z2",
-   "expr": "n('camera').outside === false && n('player').x >= 107"
+   "at": "se_s_z12",
+   "expr": "n('camera').outside === false && n('player').x >= 107 && Math.abs(n('camera').zoomTarget - 1.2) < 1e-6 && Math.abs(n('camera').zoom - 1.2) <= 0.006"
   },
   {
-   "at": "se_s_z05",
-   "expr": "n('camera').outside === false && n('player').x >= 107"
+   "at": "se_s_z03",
+   "expr": "n('camera').outside === false && n('player').x >= 107 && Math.abs(n('camera').zoomTarget - 0.3) < 1e-6 && Math.abs(n('camera').zoom - 0.3) <= 0.006"
   },
   {
-   "at": "se_s_z1",
-   "expr": "n('camera').outside === false && n('player').x >= 107"
+   "at": "se_s_z06",
+   "expr": "n('camera').outside === false && n('player').x >= 107 && Math.abs(n('camera').zoomTarget - 0.6) < 1e-6 && Math.abs(n('camera').zoom - 0.6) <= 0.006"
   },
   {
-   "at": "se_m_z1",
-   "expr": "n('camera').outside === false && n('player').x >= 107"
+   "at": "se_m_z06",
+   "expr": "n('camera').outside === false && n('player').x >= 107 && Math.abs(n('camera').zoomTarget - 0.6) < 1e-6 && Math.abs(n('camera').zoom - 0.6) <= 0.006"
   },
   {
-   "at": "se_m_z05",
-   "expr": "n('camera').outside === false && n('player').x >= 107"
+   "at": "se_m_z03",
+   "expr": "n('camera').outside === false && n('player').x >= 107 && Math.abs(n('camera').zoomTarget - 0.3) < 1e-6 && Math.abs(n('camera').zoom - 0.3) <= 0.006"
   },
   {
-   "at": "se_m_z2",
-   "expr": "n('camera').outside === false && n('player').x >= 107"
+   "at": "se_m_z12",
+   "expr": "n('camera').outside === false && n('player').x >= 107 && Math.abs(n('camera').zoomTarget - 1.2) < 1e-6 && Math.abs(n('camera').zoom - 1.2) <= 0.006"
   },
   {
-   "at": "se_n_z2",
-   "expr": "n('camera').outside === false && n('player').x >= 107"
+   "at": "se_n_z12",
+   "expr": "n('camera').outside === false && n('player').x >= 107 && Math.abs(n('camera').zoomTarget - 1.2) < 1e-6 && Math.abs(n('camera').zoom - 1.2) <= 0.006"
   },
   {
-   "at": "se_n_z05",
-   "expr": "n('camera').outside === false && n('player').x >= 107"
+   "at": "se_n_z03",
+   "expr": "n('camera').outside === false && n('player').x >= 107 && Math.abs(n('camera').zoomTarget - 0.3) < 1e-6 && Math.abs(n('camera').zoom - 0.3) <= 0.006"
   },
   {
-   "at": "se_n_z1",
-   "expr": "n('camera').outside === false && n('player').x >= 107"
+   "at": "se_n_z06",
+   "expr": "n('camera').outside === false && n('player').x >= 107 && Math.abs(n('camera').zoomTarget - 0.6) < 1e-6 && Math.abs(n('camera').zoom - 0.6) <= 0.006"
   },
   {
    "at": "end",
