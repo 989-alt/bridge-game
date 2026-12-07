@@ -99,3 +99,27 @@ test('상한: 탭을 오래 비웠다 돌아온 dt(수 초)는 하위 스텝 상
   // 음수·NaN dt 는 스텝을 돌지 않는다
   for (const bad of [-1, NaN, Infinity]) assert.equal(planSteps(bad, LOOP).n, 0, `dt ${bad}`);
 });
+
+// 수정 2회차: 가속·감속 중에도 거리가 스텝 크기와 무관하다(move.js 가 한 스텝 안의 지수 접근을 해석적으로 적분한다)
+const FPS5 = [4, 10, 15, 30, 60], COSTS = [0, 25];
+test('fps: 정지에서 출발해 1초 걷기·뛰기 거리가 4·10·15·30·60fps(하위 스텝 예산 있음·없음)에서 60fps 와 2 % 안', () => {
+  for (const [inp, name] of [[WALK, '걷기'], [RUN, '뛰기']]) {
+    const m0 = createMover(60, 0, 0), ref = dist(m0, play(m0, inp, 60, 1).m);
+    for (const fps of FPS5) for (const c of COSTS) {
+      const d = dist(m0, play(m0, inp, fps, 1, 1 / fps, c).m);
+      assert.ok(Math.abs(d - ref) / ref < 0.02, `${name} ${fps}fps·cost ${c}ms ${d.toFixed(4)} m, 60fps ${ref.toFixed(4)} m (${(100 * (d - ref) / ref).toFixed(2)} %)`);
+    }
+  }
+});
+
+test('fps: 감속(뛰다가 걷기로) 1초 거리와 키를 뗀 뒤 정지가 4·10·15·30·60fps 에서 60fps 와 2 % 안', () => {
+  const running = play(createMover(60, 0, 0), RUN, 60, 2).m;
+  const ref = dist(running, play(running, WALK, 60, 1).m);
+  const stop = { ix: 0, iy: 0, run: false };
+  for (const fps of FPS5) for (const c of COSTS) {
+    const r = play(running, WALK, fps, 1, 1 / fps, c), d = dist(running, r.m);
+    assert.ok(Math.abs(d - ref) / ref < 0.02, `뛰기→걷기 ${fps}fps·cost ${c}ms ${d.toFixed(4)} m, 60fps ${ref.toFixed(4)} m`);
+    const s = play(r.m, stop, fps, 1, 1 / fps, c);
+    assert.ok(dist(r.m, s.m) < 1e-12 && s.m.speed === 0, `키를 뗀 뒤 ${fps}fps·cost ${c}ms 속도 ${s.m.speed}`);
+  }
+});

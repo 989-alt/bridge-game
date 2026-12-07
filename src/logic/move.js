@@ -32,14 +32,18 @@ export function blendOf(speed, phase) {
 export function stepMove(m, inp, dt, { mv, cam, cycle, lock = {} }) {
   const live = !lock.move && typeof lock.faceTo !== 'number', ix = live ? inp.ix : 0, iy = live ? inp.iy : 0, moving = ix !== 0 || iy !== 0;
   const target = moving ? (live && inp.run ? mv.run : mv.walk) : 0;
-  let speed = m.speed + (target - m.speed) * (1 - Math.exp(-dt * mv.accel));
+  // 속도는 목표로 지수 접근한다: v(t) = target + (v0 - target)·e^(-accel·t). 한 스텝의 거리는 그 식을 dt 동안 해석적으로 적분한 값이다(T16 수정 2회차).
+  // 예전에는 스텝 끝 속도 × dt 였다 — 가속·감속 중에는 스텝이 클수록 거리가 커져 fps 마다 달랐다(15 fps 하위 스텝 1/15 s 에서 1초 출발 거리 +2.4 %).
+  const decay = Math.exp(-dt * mv.accel), gain = mv.accel > 0 ? (1 - decay) / mv.accel : dt;
+  const travel = target * dt + (m.speed - target) * gain;
+  let speed = m.speed + (target - m.speed) * (1 - decay);
   if (!moving && speed < mv.stop_eps) speed = 0;
   let { ang, facingDeg, x, y } = m, dist = 0;
   if (moving) {
     const { dx, dy } = screenDirToGdd(ix, iy, cam), th = Math.atan2(dy, dx);
     facingDeg = norm360(round6(th * DEG));
     ang += shortestArc(ang, th) * (1 - Math.exp(-dt * mv.turn));
-    dist = speed * dt; x += dx * dist; y += dy * dist;
+    dist = travel; x += dx * dist; y += dy * dist;
   } else if (typeof lock.faceTo === 'number') {
     const goal = (lock.faceTo * Math.PI) / 180, da = shortestArc(ang, goal), step = (Math.PI / 0.2) * dt; // 반 바퀴도 0.2초
     ang = Math.abs(da) <= step + 1e-9 ? goal : ang + Math.sign(da) * step;
