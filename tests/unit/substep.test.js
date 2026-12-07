@@ -13,11 +13,11 @@ const cfg = read('../../data/config.json'), map = read('../../assets/map/manifes
 const env = { mv: cfg.move, cam: map.camera, cycle: { walkSec: 1.1, runSec: 0.76, walkMps: 1.205, runMps: 2.56 } };
 const LOOP = cfg.loop;
 
-// 화면 주사율 루프 흉내: 프레임마다 실제 간격 frameDt 가 들어오고, 핵처럼 계획대로 하위 스텝을 돈다
-function play(m, inp, fps, sec, frameDt = 1 / fps) {
+// 화면 주사율 루프 흉내: 프레임마다 실제 간격 frameDt 가 들어오고, 핵처럼 계획대로 하위 스텝을 돈다. costMs = 하위 스텝 하나의 CPU 시간(핵이 잰 값)
+function play(m, inp, fps, sec, frameDt = 1 / fps, costMs = 0) {
   let w = windStart(), steps = 0;
   for (let f = 0; f < Math.round(sec * fps); f++) {
-    const p = planSteps(frameDt, LOOP);
+    const p = planSteps(frameDt, LOOP, costMs);
     for (let i = 0; i < p.n; i++) {
       const next = stepMove(m, inp, p.h, env);
       m = settleMove(m, next, p.h, env);
@@ -49,6 +49,18 @@ test('fps: 이미 걷는 중이면 1초에 1.3 m, 뛰는 중이면 2.9 m(2 % 안
   }
 });
 
+test('fps: CPU 가 느려 예산이 걸려도(15·10·4fps, 하위 스텝 하나 25 ms) 최고 속도로 1초에 걷기 1.3 m·뛰기 2.9 m(2 % 안), 바람 시계도 실제 1초', () => {
+  for (const [inp, v] of [[WALK, cfg.move.walk], [RUN, cfg.move.run]]) {
+    const warm = play(createMover(60, 0, 0), inp, 60, 2).m;
+    for (const fps of [15, 10, 4]) {
+      const r = play(warm, inp, fps, 1, 1 / fps, 25), d = dist(warm, r.m);
+      assert.ok(Math.abs(d - v) / v < 0.02, `${fps}fps·25ms ${inp.run ? '뛰기' : '걷기'} ${d.toFixed(4)} m, 기대 ${v} m`);
+      assert.ok(Math.abs(r.t - 1) < 1e-9, `${fps}fps·25ms 바람 시계 ${r.t} 초`);
+      assert.ok(r.steps <= Math.round(fps) * Math.max(1, Math.floor(LOOP.budget_ms / 25)), `스텝 수 ${r.steps}`);
+    }
+  }
+});
+
 test('fps: 하위 스텝 하나는 sub_dt 를 넘지 않고, 60fps 고정 dt(재생 도구)는 나누지 않는다', () => {
   for (const fps of [10, 15, 20, 24, 30, 45, 60, 120, 144]) {
     const dt = 1 / fps, p = planSteps(dt, LOOP);
@@ -74,13 +86,16 @@ test('상한: 탭을 오래 비웠다 돌아온 dt(수 초)는 하위 스텝 상
   assert.ok(dist(warm, r.m) <= cap * cfg.move.run + 1e-9, `멈춤 뒤 ${dist(warm, r.m)} m`);
   assert.ok([r.m.x, r.m.y, r.m.speed, r.m.phase].every(Number.isFinite));
   assert.equal(r.steps, LOOP.max_sub);
-  // CPU 가 느려 하위 스텝 하나가 비싸면(costMs) 한 프레임 로직이 budget_ms 를 넘지 않게 상한을 낮춘다 — 하위 스텝이 프레임을 더 늘리는 악순환을 막는다
+  // CPU 가 느려 하위 스텝 하나가 비싸면(costMs) 한 프레임 로직이 budget_ms 를 넘지 않게 스텝 수를 줄이고 스텝 크기를 키운다 — 시간은 잃지 않는다
   const slow = planSteps(1 / 4, LOOP, 15);                      // 하위 스텝 하나 15 ms
   assert.equal(slow.n, Math.floor(LOOP.budget_ms / 15));
-  assert.ok(slow.n * 15 <= LOOP.budget_ms && slow.dropped > 0);
-  assert.equal(planSteps(1 / 4, LOOP, 500).n, 1);               // 아무리 느려도 한 번은 돈다
+  assert.ok(Math.abs(slow.n * slow.h - 1 / 4) < 1e-12 && slow.dropped === 0, '상한 전까지 경과 시간을 다 쓴다');
+  const one = planSteps(1 / 4, LOOP, 500);                      // 아무리 느려도 한 번은 돈다
+  assert.equal(one.n, 1); assert.equal(one.h, 1 / 4); assert.equal(one.dropped, 0);
   assert.deepEqual(planSteps(1 / 15, LOOP, 3), planSteps(1 / 15, LOOP)); // 빠르면 그대로
   assert.deepEqual(planSteps(1 / 60, LOOP, 500), { n: 1, h: 1 / 60, dropped: 0 });
+  const long = planSteps(5, LOOP, 25);                          // 예산이 걸려도 긴 멈춤은 상한에서 끊는다
+  assert.ok(Math.abs(long.n * long.h - cap) < 1e-9 && Math.abs(long.dropped - (5 - cap)) < 1e-9);
   // 음수·NaN dt 는 스텝을 돌지 않는다
   for (const bad of [-1, NaN, Infinity]) assert.equal(planSteps(bad, LOOP).n, 0, `dt ${bad}`);
 });

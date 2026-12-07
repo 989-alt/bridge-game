@@ -4,7 +4,7 @@
 
 export const QUALITY_NAMES = ['high', 'low'];
 const TIER_NUMS = ['scale', 'msaa', 'snow', 'parallax_layers', 'shadow_tile', 'cloth_sub', 'garment_sub'];
-const AUTO_NUMS = ['skip_s', 'probe_s', 'slow_ms', 'min_frames', 'max_gap_ms'];
+const AUTO_NUMS = ['skip_s', 'probe_s', 'slow_ms', 'min_frames'];
 
 // q = config.quality. param = 주소의 quality 값, stored = 저장값, qa = 재생 도구인가.
 // 돌려주는 것: { name, source: 'url'|'qa'|'stored'|'default', probe: 자동 측정을 할까 }
@@ -17,12 +17,13 @@ export function pickQuality({ param, stored, qa }, q) {
 
 export const median = (a) => { if (!a.length) return NaN; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
-// 자동 측정. 걷는 화면(playing)인 프레임만 센다. 처음 skip_s 초(셰이더 첫 컴파일·그림 첫 업로드)는 버리고 그 뒤 probe_s 초의 프레임 간격을 모은다.
-// max_gap_ms 를 넘는 간격(탭 전환, 창 숨김)은 표본에도 시간에도 넣지 않는다. 표본이 min_frames 에 못 미치면 더 모은다.
+// 자동 측정. 셀 프레임(count)만 센다: 걷는 화면이고, 탭이 보이고, 숨김에서 돌아온 직후 첫 프레임이 아닌 것(부르는 쪽 world.frame 이 정한다).
+// 처음 skip_s 초(셰이더 첫 컴파일·그림 첫 업로드)는 버리고 그 뒤 probe_s 초의 프레임 간격을 모은다. 표본이 min_frames 에 못 미치면 더 모은다.
+// 보이는 상태의 긴 프레임(250 ms 를 넘어도)은 그대로 센다 — 아주 느린 기기도 끝내 판정이 나야 한다(수정 1회차).
 // 끝나면 done = true, median(ms), verdict = 중앙값 > slow_ms 이면 'low', 아니면 'high'. 표본 배열을 고쳐 쓰므로 같은 객체를 돌려준다.
 export const createProbe = () => ({ t: 0, samples: [], done: false, median: NaN, verdict: null });
-export function probeFrame(p, ms, playing, a) {
-  if (p.done || !playing || !(ms > 0) || ms > a.max_gap_ms) return p;
+export function probeFrame(p, ms, count, a) {
+  if (p.done || !count || !(ms > 0) || !Number.isFinite(ms)) return p;
   p.t += ms / 1000;
   if (p.t <= a.skip_s) return p;
   p.samples.push(ms);

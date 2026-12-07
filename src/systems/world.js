@@ -3,6 +3,7 @@
 // ctx.game.cover 가 참이면 장면을 그리지 않는다(컷이 화면을 다 덮는 동안).
 // 품질 단계(T16): load 에서 logic/quality.js 로 고른 단계를 ctx.quality = { name, source, tier } 에 두고 렌더러·눈·조각·그림자에 건다(옷자락은 actors 가 tier 를 읽는다).
 // 자동 측정: 저장값도 ?quality 도 없는 첫 실행이면 frame 에서 걷는 화면의 프레임 간격을 재어 느리면 low 로 바꾸고 결과를 localStorage 에 적는다.
+// 탭 숨김은 document.visibilityState 로 가리고, 보이기 바뀐(visibilitychange) 뒤 첫 프레임(숨긴 동안이 들어간 간격)은 세지 않는다.
 // ?fps=1 이면 왼쪽 위에 fps·프레임 시간·CPU·GPU(EXT_disjoint_timer_query_webgl2 가 있으면)·품질 단계를 보이고, 측정용으로 window.__bridge 를 연다.
 import * as THREE from 'three';
 import { createStage, placeCamera, setRenderScale, V3 } from '../render/stage.js';
@@ -48,7 +49,8 @@ export default {
     });
     const [probeJ] = await Promise.all([loader.json(MAP + map.probe), ...jobs]);
     const probe = makeProbeTexture(probeJ); up(probe.tex, 8);
-    S = { st, files, probe, texBytes, auto: pick.probe ? createProbe() : null, fpsOn: url.get('fps') === '1' };
+    S = { st, files, probe, texBytes, auto: pick.probe ? createProbe() : null, fpsOn: url.get('fps') === '1', shown: false };
+    if (S.auto) addEventListener('visibilitychange', () => { S.shown = true; }); // 다음 프레임 간격에 숨긴 시간이 들어 있다
   },
   init(ctx) {
     const map = ctx.data.map, { st } = S, scene = st.scene;
@@ -70,7 +72,7 @@ export default {
     setCellQuality(U, ctx.quality.tier); setFxQuality(fx, ctx.quality.tier);
     if (S.fpsOn) {
       const gl = st.renderer.getContext(), ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
-      S.meter = createFpsMeter(document.getElementById('ui'));
+      S.meter = createFpsMeter(document.getElementById('ui'), ctx.cfg.debug.fps_style);
       S.gpuT = ext ? { gl, ext, active: null, pending: [], free: [], sum: 0, n: 0 } : null;
       S.win = { t: 0, frames: 0, ms: 0, msMax: 0, cpu: 0 };
       window.__bridge = { ctx, setQuality: (name) => applyQuality(ctx, name, 'debug'), gpuTimer: !!ext, stats: () => S.lastWin, auto: () => S.autoResult ?? null };
@@ -131,7 +133,9 @@ export default {
   frame(ctx, info) {
     const g = ctx.game;
     if (S.auto && !S.auto.done) {
-      const a = probeFrame(S.auto, info.ms, g.screen === 'play' && !g.cover && !document.hidden, ctx.cfg.quality.auto);
+      const visible = document.visibilityState === 'visible', fresh = S.shown;
+      if (visible) S.shown = false;
+      const a = probeFrame(S.auto, info.ms, g.screen === 'play' && !g.cover && visible && !fresh, ctx.cfg.quality.auto);
       if (a.done) {
         try { localStorage.setItem(ctx.cfg.quality.storage_key, a.verdict); } catch { /* 저장 못 하면 다음 실행에 다시 잰다 */ }
         S.autoResult = { median: a.median, frames: a.samples.length, verdict: a.verdict };

@@ -35,10 +35,17 @@ test('자동 측정: 걷는 화면 프레임 간격 중앙값이 slow_ms 를 넘
   assert.ok(p.samples.length <= Math.ceil((A.probe_s + 0.1) * 60) + 1, '처음 skip_s 초는 버린다');
 });
 
-test('자동 측정: 제목 화면·긴 멈춤(탭 전환)은 세지 않고, 끝난 뒤에는 바뀌지 않는다', () => {
+test('자동 측정: 보이는 상태에서 매 프레임 300 ms 인 아주 느린 기기도 판정이 끝나 low 가 된다', () => {
+  const p = feed(300, 30);
+  assert.ok(p.done, `표본 ${p.samples.length}, 시간 ${p.t}`);
+  assert.equal(p.verdict, 'low'); assert.equal(p.median, 300);
+  assert.equal(feed(1000, 60).verdict, 'low');
+});
+
+test('자동 측정: 세지 않는 프레임(제목 화면·탭 숨김·숨김에서 돌아온 첫 프레임)은 넣지 않고, 끝난 뒤에는 바뀌지 않는다', () => {
   assert.equal(feed(50, 20, false).done, false);
   const p = createProbe();
-  for (let i = 0; i < 50; i++) probeFrame(p, 5000, true, A);
+  for (let i = 0; i < 50; i++) probeFrame(p, 5000, false, A);
   assert.equal(p.done, false); assert.equal(p.t, 0);
   feed(1000 / 60, 10, true, p); assert.equal(p.verdict, 'high');
   feed(100, 10, true, p); assert.equal(p.verdict, 'high');
